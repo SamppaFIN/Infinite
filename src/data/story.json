@@ -1,5 +1,5 @@
 {
- "total": 2421,
+ "total": 3343,
  "months": [
   67,
   6,
@@ -20,8 +20,9 @@
   0,
   347,
   613,
-  623,
-  5
+  616,
+  563,
+  371
  ],
  "chapters": [
   {
@@ -138,44 +139,46 @@
    },
    "paras": {
     "fi": [
-     "Toni1.0, Glow ja SpotifyPlaylistTherapist alkoivat samana päivänä 3.8.2026. Toni1.0:sta tuli koko historian suurin repo (652 commitia).",
+     "Toni1.0, Glow ja SpotifyPlaylistTherapist alkoivat samana päivänä 3.8.2026. Toni1.0:sta tuli koko historian suurin repo (948 commitia, joista marraskuun jälkeiset 292 ovat ajastetun botin).",
      "Harakka toi Cloudflare Workerin, R2:n ja ensimmäisen tuotanto-osoitteen. Eldritch kirjoitettiin uudelleen monorepona: WCAG 2.2 AA, mobiili-ensin Playwright ja Claude Code. Sen claude.md:tä on muutettu vähintään 100 kertaa.",
-     "Syyskuussa tehtiin 613 committia, ja mukaan tuli BandRock."
+     "Syyskuussa tehtiin 613 committia, ja mukaan tulivat BandRock ja Koodikoulu, jossa tekoälymentori suunnittelee oppitunnit."
     ],
     "en": [
-     "Toni1.0, Glow and SpotifyPlaylistTherapist all started on 3 August 2026. Toni1.0 became the largest repo in the whole history (652 commits).",
+     "Toni1.0, Glow and SpotifyPlaylistTherapist all started on 3 August 2026. Toni1.0 became the largest repo in the whole history (948 commits, and the 292 since November are by a scheduled bot).",
      "Harakka brought a Cloudflare Worker, R2 and the first production address. Eldritch was rewritten as a monorepo: WCAG 2.2 AA, mobile-first Playwright and Claude Code. Its claude.md has been changed at least 100 times.",
-     "September saw 613 commits, and BandRock joined."
+     "September saw 613 commits, and BandRock joined, as did Koodikoulu, where an AI mentor plans the lessons."
     ]
    },
    "ai": {
-    "fi": "Agenttitiedosto on 15 repossa. Uudet parit ovat Kajo, Psyko ja Sol (DeepSeek V4 Pro, GitHub Copilot), Aavistus Harakassa ja Eldritchissä sekä Roudari (Claude Sonnet 5).",
-    "en": "15 repos have an agent file. New partners are Kajo, Psyko and Sol (DeepSeek V4 Pro, GitHub Copilot), Aavistus in Harakka and Eldritch, and Roudari (Claude Sonnet 5)."
+    "fi": "Agenttitiedosto on 16 repossa. Uudet parit ovat Kajo, Psyko ja Sol (DeepSeek V4 Pro, GitHub Copilot), Aavistus Harakassa ja Eldritchissä sekä Roudari (Claude Sonnet 5).",
+    "en": "16 repos have an agent file. New partners are Kajo, Psyko and Sol (DeepSeek V4 Pro, GitHub Copilot), Aavistus in Harakka and Eldritch, and Roudari (Claude Sonnet 5)."
    }
   },
   {
    "n": 6,
    "from": 19,
-   "to": 20,
-   "period": "10–11/2026",
+   "to": 21,
+   "period": "10–12/2026",
    "key": "globeciv3",
    "title": {
-    "fi": "Kiireisin kuukausi ja yhteiset palikat",
-    "en": "The busiest month and shared building blocks"
+    "fi": "Kiireisin syksy ja yhteiset palikat",
+    "en": "The busiest autumn and shared building blocks"
    },
    "paras": {
     "fi": [
-     "Lokakuu on historian kiireisin kuukausi (623 commitia). Kolme uutta projektia alkoi viikon sisällä: Lihastohtori (React Three Fiber ja glTF-putki), Vaihtokaupat (Worker ja R2, axe-testit) ja GlobeCiv3, sarjan kolmas versio, jossa on 241 committia kuukaudessa.",
-     "Projektit alkoivat kytkeytyä toisiinsa: Vaihtokaupat käyttää samaa Worker + R2 -mallia kuin BandRock ja Harakka. Marraskuussa tämä sivu saa uuden ilmeen."
+     "Lokakuu on historian kiireisin kuukausi (616 committia). Neljä uutta projektia alkoi viikon sisällä: Lihastohtori (React Three Fiber ja glTF-putki), Vaihtokaupat (Worker ja R2, axe-testit), Nekapool 2 (joukkueen kotisivu, live-pöytäkirja ntfy.sh:n kautta) ja GlobeCiv3, sarjan kolmas versio.",
+     "Marraskuussa tämä sivu sai uuden ilmeen, AI-Koulu kirjoitettiin uusiksi ja käännettiin englanniksi, ja alkoi Ihanus1.0, vakioveikkauksen arvomoottori ja Toni1.0:n sisarprojekti. GlobeCiv3 sai viiden tekoälyagentin tiimin, joka on nimetty sumerilaisten jumalien mukaan.",
+     "Joulukuussa Eldritchistä tuli myös Android-sovellus (Capacitor), ja GlobeCiv3:n keksintöpuu ylsi teollisuusaikaan. Osa loppuvuoden commiteista on ajastettujen bottien tekemiä: ne hakevat ottelut, kertoimet ja sarjataulukot, kun muut nukkuvat."
     ],
     "en": [
-     "October is the busiest month in the history (623 commits). Three new projects started within a week: Lihastohtori (React Three Fiber and a glTF pipeline), Vaihtokaupat (Worker and R2, axe tests) and GlobeCiv3, the third version of the series, with 241 commits in a month.",
-     "The projects started to connect: Vaihtokaupat uses the same Worker + R2 pattern as BandRock and Harakka. In November this site gets a new look."
+     "October is the busiest month in the history (616 commits). Four new projects started within a week: Lihastohtori (React Three Fiber and a glTF pipeline), Vaihtokaupat (Worker and R2, axe tests), Nekapool 2 (a team’s home page with a live score sheet over ntfy.sh) and GlobeCiv3, the third version of the series.",
+     "In November this site got a new look, AI-Koulu was rewritten and translated into English, and Ihanus1.0 began: a value engine for football pools and a sister project to Toni1.0. GlobeCiv3 got a team of five AI agents named after Sumerian gods.",
+     "In December Eldritch also became an Android app (Capacitor), and GlobeCiv3’s science tree reached the industrial age. Some of the late-year commits were made by scheduled bots: they fetch matches, odds and league tables while everyone else sleeps."
     ]
    },
    "ai": {
-    "fi": "Agenttitiedosto on 18 repossa. Delta, Hermes ja Linssi ovat kaikki Claude Opus 5.5 -pareja. GlobeCiv3:n CLAUDE.md:n mukaan AI-parit nimetään suomenkielisillä aistimus- ja ilmiösanoilla (Aavistus, Syvyys, Kipinä).",
-    "en": "18 repos have an agent file. Delta, Hermes and Linssi are all Claude Opus 5.5 partners. According to GlobeCiv3’s CLAUDE.md, AI partners are named with Finnish words for sensations and phenomena (Aavistus, Syvyys, Kipinä)."
+    "fi": "Agenttitiedosto on 20 repossa. Delta, Hermes ja Väinämöinen ovat Claude Opus 5.5 -pareja. GlobeCiv3:ssa työ on jaettu rooleihin: Enki kehittää (Opus 5.5), Utu testaa ja Inanna pelaa sokkona (Sonnet 5.5), Nisaba kirjaa (Haiku 5.5) ja Anu ratkoo vaikeimmat kohdat (Fable 5.2).",
+    "en": "20 repos have an agent file. Delta, Hermes and Väinämöinen are Claude Opus 5.5 partners. In GlobeCiv3 the work is split into roles: Enki develops (Opus 5.5), Utu tests and Inanna plays blind (Sonnet 5.5), Nisaba keeps the records (Haiku 5.5) and Anu solves the hardest parts (Fable 5.2)."
    }
   }
  ],
@@ -302,6 +305,10 @@
    "harakka",
    "bandrock",
    "vaihtokaupat"
+  ],
+  [
+   "toni1-0",
+   "ihanus1-0"
   ]
  ],
  "lanes": [
@@ -412,8 +419,35 @@
    "src": "A",
    "uses": [
     {
+     "id": "toni1-0",
+     "date": "2026-08-03"
+    },
+    {
      "id": "bandrock",
      "date": "2026-09-21"
+    }
+   ],
+   "note": {
+    "fi": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "m-opus5",
+   "group": "model",
+   "label": {
+    "fi": "Claude Opus 5",
+    "en": "Claude Opus 5"
+   },
+   "src": "A",
+   "uses": [
+    {
+     "id": "toni1-0",
+     "date": "2026-08-03"
+    },
+    {
+     "id": "koodikoulu",
+     "date": "2026-09-09"
     }
    ],
    "note": {
@@ -439,12 +473,77 @@
      "date": "2026-10-05"
     },
     {
+     "id": "nekapool-2",
+     "date": "2026-10-06"
+    },
+    {
      "id": "globeciv3",
      "date": "2026-10-09"
     },
     {
      "id": "ai-koulu",
      "date": "2026-11-04"
+    }
+   ],
+   "note": {
+    "fi": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "m-sonnet55",
+   "group": "model",
+   "label": {
+    "fi": "Claude Sonnet 5.5",
+    "en": "Claude Sonnet 5.5"
+   },
+   "src": "A, G",
+   "uses": [
+    {
+     "id": "ihanus1-0",
+     "date": "2026-11-09"
+    },
+    {
+     "id": "globeciv3",
+     "date": "2026-11-19"
+    }
+   ],
+   "note": {
+    "fi": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "m-haiku55",
+   "group": "model",
+   "label": {
+    "fi": "Claude Haiku 5.5",
+    "en": "Claude Haiku 5.5"
+   },
+   "src": "A",
+   "uses": [
+    {
+     "id": "globeciv3",
+     "date": "2026-11-19"
+    }
+   ],
+   "note": {
+    "fi": "",
+    "en": ""
+   }
+  },
+  {
+   "id": "m-fable52",
+   "group": "model",
+   "label": {
+    "fi": "Claude Fable 5.2",
+    "en": "Claude Fable 5.2"
+   },
+   "src": "A",
+   "uses": [
+    {
+     "id": "globeciv3",
+     "date": "2026-11-19"
     }
    ],
    "note": {
@@ -484,6 +583,10 @@
     {
      "id": "glow",
      "date": "2026-08-03"
+    },
+    {
+     "id": "koodikoulu",
+     "date": "2026-09-09"
     }
    ],
    "note": {
@@ -503,6 +606,10 @@
     {
      "id": "eldritch",
      "date": "2026-09-01"
+    },
+    {
+     "id": "koodikoulu",
+     "date": "2026-09-09"
     },
     {
      "id": "bandrock",
@@ -710,6 +817,10 @@
      "date": "2026-09-01"
     },
     {
+     "id": "koodikoulu",
+     "date": "2026-09-09"
+    },
+    {
      "id": "bandrock",
      "date": "2026-09-21"
     },
@@ -724,6 +835,10 @@
     {
      "id": "globeciv3",
      "date": "2026-10-09"
+    },
+    {
+     "id": "ihanus1-0",
+     "date": "2026-11-09"
     }
    ],
    "note": {
@@ -841,6 +956,10 @@
     {
      "id": "globeciv3",
      "date": "2026-10-09"
+    },
+    {
+     "id": "ihanus1-0",
+     "date": "2026-11-09"
     }
    ],
    "note": {
@@ -927,6 +1046,10 @@
     {
      "id": "globeciv3",
      "date": "2026-10-09"
+    },
+    {
+     "id": "ihanus1-0",
+     "date": "2026-11-09"
     }
    ],
    "note": {
@@ -958,6 +1081,10 @@
     {
      "id": "newsscaper",
      "date": "2026-06-07"
+    },
+    {
+     "id": "nekapool-2",
+     "date": "2026-10-06"
     }
    ],
    "note": {
@@ -1086,6 +1213,10 @@
     {
      "id": "globeciv3",
      "date": "2026-10-09"
+    },
+    {
+     "id": "ihanus1-0",
+     "date": "2026-11-09"
     }
    ],
    "note": {
@@ -1137,6 +1268,10 @@
     {
      "id": "globeciv3",
      "date": "2026-10-09"
+    },
+    {
+     "id": "ihanus1-0",
+     "date": "2026-11-09"
     }
    ],
    "note": {
@@ -1233,10 +1368,6 @@
     {
      "id": "globeciv2-0",
      "date": "2026-06-14"
-    },
-    {
-     "id": "globeciv3",
-     "date": "2026-10-09"
     }
    ],
    "note": {
@@ -1283,6 +1414,10 @@
     {
      "id": "vaihtokaupat",
      "date": "2026-10-05"
+    },
+    {
+     "id": "ihanus1-0",
+     "date": "2026-11-09"
     }
    ],
    "note": {
@@ -1302,6 +1437,10 @@
     {
      "id": "sein",
      "date": "2026-06-04"
+    },
+    {
+     "id": "nekapool-2",
+     "date": "2026-10-06"
     }
    ],
    "note": {
@@ -1329,5 +1468,5 @@
    }
   }
  ],
- "fetched": "2026-11-01"
+ "fetched": "2026-12-22"
 }

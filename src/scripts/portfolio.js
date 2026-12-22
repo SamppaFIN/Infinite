@@ -25,7 +25,7 @@
   const nf = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, L === 'fi' ? ' ' : ',');
   const fdate = (d) => (L === 'fi' ? `${+d.slice(8, 10)}.${+d.slice(5, 7)}.${d.slice(0, 4)}`
     : new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }));
-  const mIdx = (d) => (+d.slice(0, 4) - 2025) * 12 + (+d.slice(5, 7)) - 3; // 03/2025 = 0 … 11/2026 = 20
+  const mIdx = (d) => (+d.slice(0, 4) - 2025) * 12 + (+d.slice(5, 7)) - 3; // 03/2025 = 0 … 12/2026 = 21
   const mulberry = (a) => () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
   // Värit canvasille: CSS-tokenit (oklch) muunnetaan RGB:ksi piirtämällä 1 px.
@@ -516,7 +516,7 @@ void main(){
 
   /* ---------- Projektit: luku ja aiheet rajaavat samaa korttilistaa, luvut ovat suljettavia otsikoita ---------- */
   const finder = (() => {
-    const root = $('#finder'), chips = $$('.chip[data-tag]', root), chs = $$('.chip[data-ch]', root), tl = $('#finder-tl'), count = $('#finder-count'), clear = $('#finder-clear'), selN = $('#topics-sel'), NM = 21;
+    const root = $('#finder'), chips = $$('.chip[data-tag]', root), chs = $$('.chip[data-ch]', root), tl = $('#finder-tl'), count = $('#finder-count'), clear = $('#finder-clear'), selN = $('#topics-sel'), NM = 22;
     const cards = Object.fromEntries($$('.acard[data-card]', root).map((c) => [c.dataset.card, c])), groups = $$('.pch', root), C = D.story.chapters;
     const PS = D.projects.slice().sort((a, b) => a.start.localeCompare(b.start));
     const CH = Object.fromEntries(PS.map((p) => [p.id, C.findIndex((c) => mIdx(p.start) >= c.from && mIdx(p.start) <= c.to)]));
@@ -564,13 +564,13 @@ void main(){
 
   /* ---------- Neuvonantajat: avaruusmadot, huomiokenttä ja ajatukset ---------- */
   const personas = (() => {
-    const cv = $('#bugs'), ctx = cv.getContext('2d'), bubble = $('#bubble'), lineEl = $('#crew-line'), toggle = $('#crew-toggle'), hero = $('[data-attn="hero"]');
+    const cv = $('#bugs'), ctx = cv.getContext('2d'), bubble = $('#bubble'), lineEl = $('#crew-line'), toggle = $('#crew-toggle'), hero = $('[data-attn="hero"]'), taps = $$('.advisor');
     // notice: uuden kohteen huomaaminen (ms), dwell: kuinka kauan uuden kohteen pitää olla paras ennen siirtymää (ms)
     const TH = { engage: 0.35, speak: 0.55, hold: 600, release: 0.25, hyst: 0.12, tauUp: 0.35, tauDown: 1.2, arrive: 28, notice: 600, dwell: 450 };
     const WHO = ['loiste', 'hionta', 'kirkkaus'];
     const SLOT = [[-44, 16], [42, 12], [0, -32]]; // levossa päät kolmiossa oikeassa alakulmassa
-    // Kohteessa madot kiertävät pyöristettyä kehää jonossa (px ja px/s, puhuessa hitaammin) ja väistävät osoitinta
-    const RING = { pad: 16, round: 26, gap: 58, v: 16, vTalk: 6, dodge: 110 };
+    // Kohteessa madot kiertävät pyöristettyä kehää jonossa (px ja px/s, puhuessa hitaammin) ja odottavat paikallaan, kun osoitin on lähempänä kuin wait
+    const RING = { pad: 16, round: 26, gap: 58, v: 16, vTalk: 6, wait: 32 };
     // Jokaisella madolla oma muoto ja liike: Loiste pomppii, Hionta kulkee suoraan, Kirkkaus aaltoilee hitaasti.
     // Loiste johtaa jonoa, joten sen sp on matkanopeus; muut seuraavat sen jälkeä.
     const FORM = {
@@ -579,8 +579,8 @@ void main(){
       kirkkaus: { n: 13, gap: 4.6, r: (k) => 5.2 - k * 0.3, sp: 140, wig: 0.75, freq: 2.6 },
     };
     const AV = new WeakMap(); // elementti → huomioarvo A
-    const st = { focus: null, focusEl: null, speaking: false, spoken: false, line: null, lines: [], fact: 0, log: [], hidden: store.get('infinite-crew') === 'off', aboveSince: 0, mode: 'focus', arrived: false, welcome: true, ring: null, u: 0, orbit: false, notice: -1e9, cand: null, candSince: 0 };
-    let pointer = null, last = 0, lineTimer = 0, W = 0, H = 0, dpr = 1, S = 1, blank = false;
+    const st = { focus: null, focusEl: null, speaking: false, spoken: false, line: null, lines: [], turn: 0, log: [], hidden: store.get('infinite-crew') === 'off', aboveSince: 0, mode: 'focus', arrived: false, welcome: true, ring: null, u: 0, orbit: false, notice: -1e9, cand: null, candSince: 0 };
+    let pointer = null, last = 0, lineTimer = 0, W = 0, H = 0, dpr = 1, S = 1, blank = true; // blank: hahmot ja niiden painikkeet eivät ole vielä näkyvissä
     const box = { x: 0, y: 0, w: 0, h: 0 };
     const worms = WHO.map((who, i) => ({ who, i, f: FORM[who], x: 0, y: 0, vx: 0, vy: 0, phase: i * 2, hop: 0, lift: 0, moving: false, dir: [0, -1], face: 1, segs: [] }));
     const trail = []; // johtajan jälki uusimmasta vanhimpaan; seuraajat kulkevat sitä pitkin
@@ -633,6 +633,8 @@ void main(){
       for (const q of trail) { const L = Math.hypot(q[0] - p[0], q[1] - p[1]); if (L >= dist) { const k = dist / L; return [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k]; } dist -= L; p = q; }
       return p;
     };
+    // Osoitin on neuvonantajan kohdalla: jono odottaa eikä vaihda kohdetta, jotta sitä ehtii klikata
+    const near = () => !!pointer && worms.some((w) => Math.hypot(w.x - pointer[0], w.y - pointer[1]) < RING.wait * S);
     const shift = (dy) => { for (const w of worms) { w.y += dy; for (const s of w.segs) s[1] += dy; } for (const p of trail) p[1] += dy; };
     // Tervetulossa madot ovat rinnakkain yläpalkin ja hero-kortin välissä päät oikealle. Rivi vierii sivun mukana.
     const stage = () => {
@@ -652,14 +654,12 @@ void main(){
       // Saman kohteen kehä siirtyi vierityksen takia: madot kulkevat sivun mukana eivätkä jää jälkeen
       if (P && P.el === e && P.free && R.free && R.y0 !== P.y0 && Math.abs(R.y0 - P.y0) < 400) shift(R.y0 - P.y0);
       st.ring = R;
-      // Uuden kohteen huomattuaan madot pysähtyvät hetkeksi ja kääntyvät sitä kohti
-      if (now - st.notice < TH.notice) return worms.map((w) => [w.x, w.y]);
+      // Uuden kohteen huomattuaan madot pysähtyvät hetkeksi ja kääntyvät sitä kohti. Klikattu puhuja ei lähde osoittimen alta kesken lauseen.
+      if (now - st.notice < TH.notice || (st.line && near())) return worms.map((w) => [w.x, w.y]);
       const gu = Math.min(RING.gap * S / R.L, 1 / 3);
       return worms.map((w) => {
         // Matkalla muut seuraavat Loisteen jälkeä jonossa. Kun Loiste on kehällä, muut asettuvat kehälle sen taakse.
-        let [x, y] = !w.i || st.orbit || reduced() ? at(R, st.u - w.i * gu) : trailAt(w.i * RING.gap * S);
-        // Osoitin väistetään: kohde siirtyy siitä suoraan poispäin, kunnes väli on RING.dodge
-        if (pointer) { const dx = x - pointer[0], dy = y - pointer[1], d = Math.hypot(dx, dy), k = RING.dodge - d; if (k > 0 && d > 0.5) { x += dx / d * k; y += dy / d * k; } }
+        const [x, y] = !w.i || st.orbit || reduced() ? at(R, st.u - w.i * gu) : trailAt(w.i * RING.gap * S);
         return [clampX(x), clampY(y)];
       });
     };
@@ -675,11 +675,29 @@ void main(){
     const clearLine = () => { clearTimeout(lineTimer); st.speaking = false; st.line = null; renderLine(); };
     const engage = (e, now) => { clearLine(); st.focusEl = e; st.focus = e.dataset.attn; st.spoken = false; st.aboveSince = 0; st.cand = null; st.u = nearestU(ringOf(e), worms[0].x, worms[0].y); st.notice = reduced() ? -1e9 : now; st.orbit = false; };
     const release = () => { clearLine(); st.focusEl = null; st.focus = null; st.spoken = false; st.aboveSince = 0; st.orbit = false; };
+    // Jokaisella neuvonantajalla on kohtaa kohden oma jono, joka alkaa satunnaisesta kohdasta: sama repliikki toistuu vasta, kun muut on kuultu.
+    // Kun kohdan omat kommentit on kuultu, väliin tulee hahmon oma juttu. Ilman kohtaa puhutaan pelkkiä omia juttuja.
+    const heard = {}, told = new Set();
+    const quip = (who, point) => {
+      const cast = theme.cast(), own = D.comments[point], key = `${own ? point : cast}-${who}`, L = own ? own[who] : D.casts[cast][who];
+      const h = heard[key] || (heard[key] = { from: Math.floor(Math.random() * L.length), n: 0 }), k = h.n++ % (own ? L.length + 1 : L.length);
+      return k < L.length ? { who, text: L[(h.from + k) % L.length], point: own ? point : 'infinite' } : quip(who, null);
+    };
+    // Ensikäynnillä osio esitellään sen omilla repliikeillä. Joukolla voi olla kohtaan omansa (welcomeB, heroE …): linnut esittelevät itsensä linnuiksi, tontut tontuiksi.
+    // Muuten jokainen sanoo yhden kommentin vuorollaan, ja projektin luona keskustelun päättää jonkun oma juttu.
+    const compose = () => {
+      const cast = SUF[theme.cast()], key = D.points[st.focus + cast] ? st.focus + cast : st.focus, script = D.points[key] ? D.points[key].lines : [];
+      lineEl.setAttribute('aria-live', 'off');
+      if (script.length && !told.has(key)) { told.add(key); return script.map((x) => ({ ...x, point: st.focus })); }
+      const turn = st.turn++, lines = WHO.map((_, i) => quip(WHO[(turn + i) % 3], st.focus));
+      return st.focus.startsWith('p-') ? [...lines, quip(WHO[turn % 3], null)] : lines;
+    };
+    // Klikattu neuvonantaja kertoo heti uuden kommentin, ja muu keskustelu jää kesken
+    const tell = (who) => {
+      clearTimeout(lineTimer); if (st.welcome) { endWelcome(); st.focus = st.focusEl && st.focusEl.dataset.attn; }
+      lineEl.setAttribute('aria-live', 'polite'); st.speaking = st.spoken = true; st.lines = [quip(who, st.focus)]; say(0);
+    };
     const say = (i) => {
-      // Projektin keskustelun päättää vaihtuva huomio Infinitestä
-      // Joukolla voi olla kohtaan omat repliikkinsa (welcomeB, heroE …): linnut esittelevät itsensä linnuiksi, tontut tontuiksi
-      if (!i) { st.lines = (D.points[st.focus + SUF[theme.cast()]] || D.points[st.focus] || { lines: [] }).lines.map((x) => ({ ...x, point: st.focus }));
-        if (st.focus.startsWith('p-')) { const F = D.points.infinite.lines; st.lines.push({ ...F[st.fact++ % F.length], point: 'infinite' }); } }
       const lines = st.lines;
       if (i >= lines.length) { st.speaking = false; st.line = null; renderLine(); if (st.focus === 'welcome') { endWelcome(); st.focus = st.focusEl.dataset.attn; } return; }
       const ln = lines[i]; st.line = { who: ln.who, text: ln.text, point: ln.point, index: i, total: lines.length };
@@ -1004,9 +1022,9 @@ void main(){
     const tick = (now) => {
       requestAnimationFrame(tick);
       const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now; // hitaalla laitteella madot etenevät isommin askelin
-      if (st.hidden) { if (!blank) { cv.hidden = true; bubble.hidden = true; blank = true; } return; }
-      if (blank) { cv.hidden = false; blank = false; }
-      const vh = innerHeight; let best = null, bestA = 0;
+      if (st.hidden) { if (!blank) { cv.hidden = true; bubble.hidden = true; for (const b of taps) b.hidden = true; blank = true; } return; }
+      if (blank) { cv.hidden = false; for (const b of taps) b.hidden = false; blank = false; }
+      const vh = innerHeight, wait = near(); let best = null, bestA = 0;
       // Huomion voi saada vain kohta, joka näkyy tai on osoittimen lähellä (I > 0); näkymättömän A vain vaimenee.
       for (const e of $$('[data-attn]')) {
         const I = intensity(e, vh), A0 = AV.get(e) || 0, A = A0 + (I - A0) * (1 - Math.exp(-dt / (I > A0 ? TH.tauUp : TH.tauDown)));
@@ -1023,7 +1041,7 @@ void main(){
         // Kohta katosi tai poistui näkyvistä: huomio on siirtynyt, joten ajatus poistuu heti.
         if (f && (!document.contains(f) || (AV.get(f) || 0) < TH.release || f._I === 0)) release();
         // Uusi kohde otetaan vasta, kun se on pysynyt parhaana hetken, joten madot eivät lähde jokaisen ohi vieritetyn kortin perään
-        const cur = st.focusEl, want = best && best !== cur && bestA >= TH.engage && (!cur || bestA > (AV.get(cur) || 0) + TH.hyst) ? best : null;
+        const cur = st.focusEl, want = !wait && best && best !== cur && bestA >= TH.engage && (!cur || bestA > (AV.get(cur) || 0) + TH.hyst) ? best : null;
         if (want !== st.cand) { st.cand = want; st.candSince = now; }
         if (want && now - st.candSince >= TH.dwell * (st.mode === 'pointer' ? 1 : 1.6)) engage(want, now);
       }
@@ -1032,21 +1050,27 @@ void main(){
       if (st.ring && !st.orbit && now - st.notice >= TH.notice) { const [x, y] = at(st.ring, st.u); st.orbit = Math.hypot(worms[0].x - x, worms[0].y - y) < TH.arrive; }
       const h = worms[0];
       if (!trail.length || Math.hypot(h.x - trail[0][0], h.y - trail[0][1]) > 3) { trail.unshift([h.x, h.y]); if (trail.length > 160) trail.pop(); }
-      if (st.arrived && st.orbit && st.ring && !reduced()) st.u += dt * (st.line ? RING.vTalk : RING.v) * S / st.ring.L;
+      if (st.arrived && st.orbit && st.ring && !wait && !reduced()) st.u += dt * (st.line ? RING.vTalk : RING.v) * S / st.ring.L;
       const g = st.focusEl;
       if (g) {
         if (st.welcome || (AV.get(g) || 0) >= TH.speak) { if (!st.aboveSince) st.aboveSince = now; } else st.aboveSince = 0;
         // Keskustelu alkaa vasta, kun madot ovat perillä.
-        if (!st.speaking && !st.spoken && st.arrived && (st.orbit || st.welcome) && st.aboveSince && now - st.aboveSince >= TH.hold) { st.speaking = true; st.spoken = true; say(0); }
+        if (!st.speaking && !st.spoken && st.arrived && (st.orbit || st.welcome) && st.aboveSince && now - st.aboveSince >= TH.hold) { st.speaking = true; st.spoken = true; st.lines = compose(); say(0); }
       }
       draw(now); placeBubble();
+      for (const w of worms) taps[w.i].style.transform = `translate(${Math.round(w.x - 24)}px, ${Math.round(w.y - 24)}px)`;
     };
-    const label = () => { const b = SUF[theme.cast()]; $('.lbl', toggle).textContent = st.hidden ? T['show' + b] : T['hide' + b]; };
+    const label = () => { const b = SUF[theme.cast()]; $('.lbl', toggle).textContent = st.hidden ? T['show' + b] : T['hide' + b]; for (const t of taps) t.setAttribute('aria-label', `${pname(t.dataset.who)}: ${T.tellMore}`); };
     const setHidden = (h) => {
       st.hidden = h; toggle.setAttribute('aria-pressed', String(h)); label();
       store.set('infinite-crew', h ? 'off' : 'on'); if (h) { endWelcome(); release(); }
     };
     toggle.addEventListener('click', () => setHidden(!st.hidden));
+    // Neuvonantajat ovat canvasilla, joten niiden päällä kulkee näkymätön painike. Sen alle jäänyt sivun linkki tai painike saa klikkauksen.
+    for (const b of taps) b.addEventListener('click', (e) => {
+      const under = e.detail ? document.elementsFromPoint(e.clientX, e.clientY).map((n) => n.closest('a, button:not(.advisor), input, select, textarea, label')).find(Boolean) : null;
+      if (under) { under.focus(); under.click(); } else tell(b.dataset.who);
+    });
     document.addEventListener('pf:theme', label);
     $('#log-btn').addEventListener('click', (e) => {
       const list = $('#log-list'); list.replaceChildren();

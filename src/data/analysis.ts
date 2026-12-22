@@ -10,7 +10,7 @@ export const ANALYSIS: Record<string, Analysis> = {
     philo: x('Tekoälyä opettava sivu, jonka ihminen ja tekoäly tekivät yhdessä. Opettaja ja oppiaine ovat samaa ainetta.', 'A site that teaches AI, made by a human and an AI together. The teacher and the subject are made of the same stuff.'),
     fun: x('Ainoa koulu, jossa kukaan ei ole jäänyt luokalle. Toisaalta oppilaita ei ole vielä laskettu.', 'The only school where nobody has been held back a year. Then again, nobody has counted the pupils yet.') },
   globeciv3: {
-    tech: x('Three.js piirtää planeetan, Svelte käyttöliittymän ja Zustand pitää tilan. Zoom kulkee planeetalta ruutuun ilman näkymän vaihtoa, ja testit ovat Vitestillä ja Playwrightilla.', 'Three.js draws the planet, Svelte the UI and Zustand holds the state. The zoom goes from planet to tile without a view change, and the tests run on Vitest and Playwright.'),
+    tech: x('Three.js piirtää planeetan, käyttöliittymä on tavallista TypeScriptiä ja Zustand pitää tilan. Zoom kulkee planeetalta ruutuun ilman näkymän vaihtoa, ja testit ovat Vitestillä ja Playwrightilla.', 'Three.js draws the planet, the UI is plain TypeScript and Zustand holds the state. The zoom goes from planet to tile without a view change, and the tests run on Vitest and Playwright.'),
     philo: x('Maailma on olemassa vasta, kun sitä katsoo. Kartta toimii kuin havainto: tuntematon pysyy tyhjänä, kunnes joku käy siellä.', 'A world that exists only once you look at it. The map works like perception: the unknown stays blank until someone goes there.'),
     fun: x('Kolmas yritys rakentaa sivilisaatio. Ihmiskunnalta meni siihen vähän kauemmin, ja sekin tarvitsi useamman version.', 'The third attempt at building a civilisation. Humanity took a bit longer, and it also needed a few versions.') },
   '3dihminen': {
@@ -18,7 +18,7 @@ export const ANALYSIS: Record<string, Analysis> = {
     philo: x('Kipu on yksityinen kokemus, lihas julkista anatomiaa. Sovellus kääntää toisen toiseksi ja sanoo rehellisesti, ettei se ole diagnoosi.', 'Pain is a private experience, a muscle is public anatomy. The app translates one into the other and honestly says it is not a diagnosis.'),
     fun: x('Ensimmäinen lääkäri, jolle ei tarvitse jonottaa. Reseptiä se ei tosin kirjoita.', 'The first doctor with no queue. It does not write prescriptions, though.') },
   bandrock: {
-    tech: x('Staattinen GitHub Pages -sivu ja Cloudflare Worker + R2 -tallennus. Sivua muokataan viisimerkkisellä koodilla, ja CLAUDE.md:tä on muutettu 29 kertaa.', 'A static GitHub Pages site with Cloudflare Worker + R2 storage. A page is edited with a five-character code, and CLAUDE.md has been changed 29 times.'),
+    tech: x('Staattinen GitHub Pages -sivu ja Cloudflare Worker + R2 -tallennus. Sivua muokataan viisimerkkisellä koodilla, ja CLAUDE.md:tä on muutettu 30 kertaa.', 'A static GitHub Pages site with Cloudflare Worker + R2 storage. A page is edited with a five-character code, and CLAUDE.md has been changed 30 times.'),
     philo: x('Ilman kirjautumista identiteetti on viisi merkkiä. Bändille se riittää: tärkeintä on, että joku kuulee.', 'Without login, identity is five characters. For a band that is enough: what matters is that someone listens.'),
     fun: x('AI-avustaja Roudari kantaa nyt koodia vahvistimien sijaan. Selkä kiittää.', 'The AI assistant Roudari, the roadie, now carries code instead of amplifiers. Much easier on the back.') },
   eldritch: {
@@ -26,9 +26,9 @@ export const ANALYSIS: Record<string, Analysis> = {
     philo: x('Omistaminen syntyy liikkeestä. Maata ei osteta vaan kierretään, ja kartta muistaa jokaisen askeleen.', 'Ownership comes from movement. Land is not bought but walked around, and the map remembers every step.'),
     fun: x('Peli, joka saa koodarin ulos. Jo se on kosminen ihme.', 'A game that gets a coder outdoors. That alone is a cosmic wonder.') },
   'toni1-0': {
-    tech: x('Poisson-malli arvioi todennäköisyydet ja Kelly-kaava panoksen koon. Taustalla ovat skrapperi, Supabase ja Express, ja commiteja on 652, eniten kaikista.', 'A Poisson model estimates the probabilities and the Kelly formula the stake size. Behind it are a scraper, Supabase and Express, and 652 commits, the most of all.'),
+    tech: x('Poisson-malli arvioi todennäköisyydet ja Kelly-kaava panoksen koon. Taustalla ovat skrapperi, Supabase ja Express, ja marraskuusta alkaen kierrokset on arvioinut ajastettu botti.', 'A Poisson model estimates the probabilities and the Kelly formula the stake size. Behind it are a scraper, Supabase and Express, and since November a scheduled bot has reviewed the rounds.'),
     philo: x('Kelly-kaava on nöyryyden matematiikkaa: se kertoo, kuinka vähän omaan näkemykseen kannattaa luottaa.', 'The Kelly formula is the mathematics of humility: it tells you how little to trust your own view.'),
-    fun: x('652 committia vedonlyöntiin. Todennäköisyys, että tämä on portfolion ahkerin repo: 1,00.', '652 commits on betting. Probability that this is the hardest-working repo in the portfolio: 1.00.') },
+    fun: x('Kaikki muut veikkaavat fiiliksellä. Tämä laskee ensin, kuinka huono fiilis on.', 'Everyone else bets on a feeling. This one first calculates how bad the feeling is.') },
   harakka: {
     tech: x('Sivu ja API ovat yksi Cloudflare Worker, ja data on R2:ssa. Muokkauskoodit suojataan HMAC-SHA256:lla, ja kirjoitukset ovat optimistisia etagilla.', 'The page and API are one Cloudflare Worker, and the data is in R2. Edit codes are protected with HMAC-SHA256, and writes are optimistic with etags.'),
     philo: x('Äänestys ilman kirjautumista luottaa ihmisiin. Se on yhtä aikaa tekninen ratkaisu ja pieni kannanotto.', 'Voting without login trusts people. It is a technical choice and a small statement at the same time.'),
@@ -64,9 +64,9 @@ export const ANALYSIS: Record<string, Analysis> = {
   globeciv: {
     tech: x('Kaupungit, teknologiapuu ja tekoälyvastustajat, 4X-mekaniikka ja proseduraalinen Web Audio. README on hyvä.', 'Cities, a tech tree and AI opponents, 4X mechanics and procedural Web Audio. The README is good.'),
     philo: x('Jokainen sarja alkaa versiosta, joka ei tiedä olevansa ensimmäinen.', 'Every series begins with a version that does not know it is the first.'),
-    fun: x('Sivilisaatio kahdeksassa commitissa. Raamatussa siihen meni kuusi päivää ja lepopäivä.', 'A civilisation in eight commits. In Genesis it took six days and a day of rest.') },
+    fun: x('Löysin mantereen, perustin kaupungin ja unohdin ruokkia sen. Historia toistaa itseään, nyt myös 3D:nä.', 'I found a continent, founded a city and forgot to feed it. History repeats itself, now also in 3D.') },
   glow: {
-    tech: x('27 committia kahdessa päivässä, ja silti mukana ovat Vitest ja Playwright. AI-avustajana oli Sol (DeepSeek V4 Pro).', '27 commits in two days, and still with Vitest and Playwright. The AI assistant was Sol (DeepSeek V4 Pro).'),
+    tech: x('27 committia kahdessa päivässä, ja silti mukana on Playwright-savutesti. AI-avustajana oli Sol (DeepSeek V4 Pro).', '27 commits in two days, and still with a Playwright smoke test. The AI assistant was Sol (DeepSeek V4 Pro).'),
     philo: x('Rytmipeli opettaa, että oikea hetki on taito. Liian aikaisin ja liian myöhään ovat yhtä väärin.', 'A rhythm game teaches that the right moment is a skill. Too early and too late are equally wrong.'),
     fun: x('Testit rytmipelille. Ainakin koodi pysyy tahdissa.', 'Tests for a rhythm game. At least the code keeps time.') },
   'nlp-ai': {
@@ -84,15 +84,15 @@ export const ANALYSIS: Record<string, Analysis> = {
   newsscaper: {
     tech: x('Se on käyttöliittymä last30days-työkalulle, ja taustalla on FastAPI.', 'It is a UI for the last30days tool, with FastAPI behind it.'),
     philo: x('Viisi lähdettä, viisi totuutta. Työkalu ei valitse puolta vaan näyttää, miltä sama asia kuulostaa eri huoneissa.', 'Five sources, five truths. The tool does not take sides but shows how the same thing sounds in different rooms.'),
-    fun: x('Viisi committia, viisi lähdettä. Tasapuolisuus näkyy jopa git-historiassa.', 'Five commits, five sources. Even the git history is balanced.') },
+    fun: x('Se lukee Redditin puolestasi. Vaarallisten töiden lisää olisi kohtuullinen.', 'It reads Reddit for you. Hazard pay would be reasonable.') },
   hallituspaatokset: {
     tech: x('Commiteja on viisi toukokuulta 2026, ja README:ssä on 88 merkkiä.', 'There are five commits from May 2026, and the README has 88 characters.'),
     philo: x('Lupaus on puhetta tulevaisuudelle. Infografiikka tuo sen takaisin nykyhetkeen ja kysyy, mitä tapahtui.', 'A promise is speech addressed to the future. The infographic brings it back to the present and asks what happened.'),
     fun: x('Ainoa projekti, jonka kohteet voi äänestää ulos. Neljän vuoden välein.', 'The only project whose subjects can be voted out. Every four years.') },
   'globeciv2-0': {
-    tech: x('Svelte, Phaser, Comlink ja Dexie. AI-avustajana oli Syvyys (DeepSeek V4 Pro).', 'Svelte, Phaser, Comlink and Dexie. The AI assistant was Syvyys (DeepSeek V4 Pro).'),
+    tech: x('Svelte ja Phaser. Comlink ja Dexie on asennettu mutta vielä käyttämättä. AI-avustajana oli Syvyys (DeepSeek V4 Pro).', 'Svelte and Phaser. Comlink and Dexie are installed but not yet used. The AI assistant was Syvyys (DeepSeek V4 Pro).'),
     philo: x('Autonominen sivilisaatio ei tarvitse pelaajaa. Se kysyy, mitä varten pelaaja sitten on.', 'An autonomous civilisation does not need a player. It asks what the player is for, then.'),
-    fun: x('Yksi commit. Sivilisaatio, joka syntyi ja lepää samana päivänä.', 'One commit. A civilisation that was born and went to rest on the same day.') },
+    fun: x('Kansalaiset hoitavat kaiken itse. Pelaajan tehtävä on nyökytellä ja näyttää viisaalta.', 'The citizens handle everything themselves. The player’s job is to nod and look wise.') },
   resonance: {
     tech: x('Ääni syntyy Web Audiolla, ja kuva on geometrista. AI-avustajana oli Aavistus (DeepSeek V4 Pro).', 'The sound is made with Web Audio, and the visuals are geometric. The AI assistant was Aavistus (DeepSeek V4 Pro).'),
     philo: x('Taajuus on vain luku, kunnes joku kuuntelee sitä. Meditaatio tekee luvusta kokemuksen.', 'A frequency is just a number until someone listens to it. Meditation turns the number into an experience.'),
@@ -108,7 +108,7 @@ export const ANALYSIS: Record<string, Analysis> = {
   'factory-ultra': {
     tech: x('README on yli 20 000 merkkiä, ja BRDC-työnkulku näkyy myöhemmin Eldritchin tiketeissä.', 'The README is over 20,000 characters, and the BRDC workflow later shows up in Eldritch’s tickets.'),
     philo: x('Tehdas, joka tekee tehtaita. Kun prosessi kirjoitetaan auki, sen voi antaa eteenpäin, myös tekoälylle.', 'A factory that makes factories. Once a process is written down, you can hand it on, even to an AI.'),
-    fun: x('Kolme committia ja 20 000 merkkiä README:tä. Tehtaan johto on selvästi palaverissa.', 'Three commits and 20,000 characters of README. Factory management is clearly in a meeting.') },
+    fun: x('Tehtaassa on ohjekirja, vartija ja kirjanpitäjä. Puuttuu enää se, joka kysyy, mitä täällä valmistetaan.', 'The factory has a manual, a guard and a bookkeeper. All that is missing is someone asking what it makes.') },
   'insurance-gap-review': {
     tech: x('Tiedostot pysyvät selaimen muistissa eivätkä lähde koneelta. PDF.js ladataan CDN:stä.', 'Files stay in browser memory and never leave the machine. PDF.js is loaded from a CDN.'),
     philo: x('Vakuutus on lupaus pahan päivän varalle. Aukkoanalyysi kysyy, mitä lupaus jättää sanomatta.', 'Insurance is a promise for a bad day. Gap analysis asks what the promise leaves unsaid.'),
@@ -133,4 +133,16 @@ export const ANALYSIS: Record<string, Analysis> = {
     tech: x('TypeScript-kokeilu toukokuulta 2025, ja commiteja on 15.', 'A TypeScript experiment from May 2025, with 15 commits.'),
     philo: x('Terveyskysymys on usein huoli kysymyksen muodossa. Vastaus tarvitsee lähteen mutta myös myötätuntoa.', 'A health question is often a worry in the shape of a question. The answer needs a source, but also compassion.'),
     fun: x('Kysy tekoälyltä, mikä sinua vaivaa. Älä kuitenkaan kysy, miksi README puuttuu.', 'Ask an AI what ails you. Just do not ask why the README is missing.') },
+  'ihanus1-0': {
+    tech: x('Odotusarvo lasketaan tarkasti käymällä kaikki tulokset läpi. Peliprosentit tulevat Teksti-TV:n sivulta 479, kertoimet BetExploreristä, ja Cloudflare Worker ajastaa haut. Moottori on testattua TypeScriptiä.', 'The expected value is computed exactly by going through every outcome. The crowd percentages come from teletext page 479 and the odds from BetExplorer, and a Cloudflare Worker schedules the fetches. The engine is tested TypeScript.'),
+    philo: x('Yleisöä vastaan pelatessa ei riitä olla oikeassa. Pitää olla oikeassa yksin.', 'When you play against the crowd, being right is not enough. You have to be right alone.'),
+    fun: x('Nimi on Ihanus, sävy on tilastotiede. Kuin ruusukimppu, jossa on hajontaluku.', 'The name means “loveliness”, the tone is statistics. Like a bouquet of roses with a standard deviation.') },
+  'nekapool-2': {
+    tech: x('Staattinen sivu ilman kehystä. Live-pöytäkirja ja vetokassa kulkevat ntfy.sh:n kautta, ja GitHub Actions hakee liigadatan Python-skriptillä kolmen tunnin välein.', 'A static page without a framework. The live score sheet and the betting pot go through ntfy.sh, and GitHub Actions fetches the league data with a Python script every three hours.'),
+    philo: x('Joukkue on tarina, jota kerrotaan yhdessä. Pöytäkirja muistaa tuloksen, sivu muistaa illan.', 'A team is a story told together. The score sheet remembers the result, the page remembers the evening.'),
+    fun: x('Kasipallo kulmaan ja raportti nettiin. Kaikki muu on selittelyä.', 'Eight ball in the corner and the report online. Everything else is excuses.') },
+  koodikoulu: {
+    tech: x('Kaksi oppituntia on valmiina tavallisena HTML:nä. Testit ajetaan Web Workerissa kahden sekunnin aikarajalla, ja tekoälymentorin 18 tikettiä odottavat tekijää.', 'Two lessons are ready as plain HTML. The tests run in a Web Worker with a two-second limit, and the AI mentor’s 18 tickets await their maker.'),
+    philo: x('Opettaja, joka aloittaa kysymällä, on jo puolet perillä.', 'A teacher who starts by asking is already halfway there.'),
+    fun: x('Ensimmäinen koulu, jossa opettaja tekee läksyt ensin itse ja tarkistaa, että ne menevät läpi.', 'The first school where the teacher does the homework first and checks that it passes.') },
 };

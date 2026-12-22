@@ -4,34 +4,34 @@
   "repo": "Eldritch",
   "name": "Eldritch",
   "top": 5,
-  "score": 98,
+  "score": 100,
   "parts": {
-   "R": 0.97,
+   "R": 0.98,
    "L": 1,
    "D": 1.0,
    "Doc": 1.0,
    "T": 1.0,
-   "K": 0.9
+   "K": 1
   },
   "review": {
-   "fi": "Kurinalaisin työ: pnpm-monorepo, testattu puhdas ydin, mobiili-ensin Playwright ja WCAG 2.2 AA. 473 committia kahdessa kuukaudessa ja ainoa mitattu tulos (CSS 11 204 → 372 riviä). Heikkous: README ei merkitse vaiheita 1–3 (MapLibre, H3, Supabase) vielä valmiiksi, eikä pelaajadataa ole.",
-   "en": "The most disciplined work: a pnpm monorepo, a tested pure core, mobile-first Playwright and WCAG 2.2 AA. 473 commits in two months and the only measured result (CSS 11,204 → 372 lines). Weakness: the README does not yet mark phases 1–3 (MapLibre, H3, Supabase) as done, and there is no player data."
+   "fi": "Kurinalaisin työ: pnpm-monorepo, testattu puhdas ydin, mobiili-ensin Playwright ja WCAG 2.2 AA. Joulukuussa peli kasvoi neljänteen kauteen ja sai Android-version Capacitorilla. Oma pelitestiraportti antoi versiolle 0.33 arvosanan 4,2/5. Heikkous: README väittää yhä, että vasta vaihe 0 on valmis ja kartta puuttuu, vaikka versio on jo 0.41.",
+   "en": "The most disciplined work: a pnpm monorepo, a tested pure core, mobile-first Playwright and WCAG 2.2 AA. In December the game grew into its fourth season and got an Android version with Capacitor. Its own playtest report gave version 0.33 a grade of 4.2/5. Weakness: the README still claims that only phase 0 is done and the map is missing, although the version is already 0.41."
   },
   "recs": {
    "fi": [
-    "Merkitse README:hen läpäistyt vaiheportit ja julkaise vaiheiden 1–2 demo.",
+    "Päivitä README:n tila: kartta, valtaus, kaudet ja Android-versio ovat jo olemassa.",
     "Kerää testipelaajilta mitattu tulos, esim. kävellyt lenkit ja vallatut alueet viikossa.",
-    "Anna Claude Code -agentin ajaa vaiheportit ja kirjata tulokset suoraan tiketteihin."
+    "Kokeile akun kulutus oikealla kävelyllä nyt, kun taustasijainti toimii Android-versiossa."
    ],
    "en": [
-    "Mark the passed phase gates in the README and publish a demo of phases 1–2.",
+    "Update the status in the README: the map, the claiming, the seasons and the Android version already exist.",
     "Collect a measured result from test players, e.g. loops walked and areas claimed per week.",
-    "Let a Claude Code agent run the phase gates and log results straight into the tickets."
+    "Test the battery drain on a real walk now that background location works in the Android version."
    ]
   },
   "start": "2026-08-26",
-  "last": "2026-10-19",
-  "commits": 473,
+  "last": "2026-12-15",
+  "commits": 542,
   "techAt": "2026-08-26",
   "one": {
    "fi": "GPS-valtauspeli: kävele suljettu lenkki, ja sen sisään jäävä alue on sinun.",
@@ -82,8 +82,8 @@
   "pair": "Aavistus · Claude Code",
   "agent": "1.9.2026",
   "agentEdits": {
-   "fi": "vähintään 100",
-   "en": "at least 100"
+   "fi": "112",
+   "en": "112"
   },
   "firstTech": {
    "fi": [
@@ -112,34 +112,34 @@
   "repo": "GlobeCiv3",
   "name": "GlobeCiv3",
   "top": 2,
-  "score": 92,
+  "score": 100,
   "parts": {
    "R": 1.0,
-   "L": 0.96,
+   "L": 1,
    "D": 1.0,
    "Doc": 1.0,
    "T": 1.0,
-   "K": 0.33
+   "K": 1
   },
   "review": {
-   "fi": "Sarjan kypsin versio: Three.js, Svelte ja Zustand, saumaton zoom planeetalta ruutuun sekä Vitest- ja Playwright-testit. 241 committia kolmessa viikossa, ja README kertoo pelin kulun ja ohjauksen. Heikkous: suorituskyvystä ja pelattavuudesta ei ole mittauksia.",
-   "en": "The most mature version of the series: Three.js, Svelte and Zustand, seamless zoom from planet to tile, and Vitest and Playwright tests. 241 commits in three weeks, and the README explains the gameplay and controls. Weakness: there are no measurements of performance or playability."
+   "fi": "Sarjan kypsin versio: Three.js ja Zustand, saumaton zoom planeetalta ruutuun ja keksintöpuu, joka ylsi joulukuussa renessanssiin ja teollisuusaikaan. Kehitystä tekee viiden tekoälyagentin tiimi, jossa yksi on sokea pelitestaaja, ja Vitest ja Playwright vahtivat jokaista muutosta. Heikkous: README kertoo yhä aloituksen ja kartoituksen, ei tiedettä, laivoja eikä hallitusmuotoja.",
+   "en": "The most mature version of the series: Three.js and Zustand, a seamless zoom from planet to tile, and a science tree that reached the renaissance and the industrial age in December. A team of five AI agents does the development, one of them a blind playtester, and Vitest and Playwright guard every change. Weakness: the README still describes the start and the mapping, not science, ships or governments."
   },
   "recs": {
    "fi": [
-    "Mittaa ruudunpäivitys puhelimessa ja kirjaa tulos README:hen.",
-    "Kokoa GlobeCiv-sarjan opit (1 → 2.0 → 3) yhdeksi kehityskertomukseksi.",
-    "Kokeile Claude-pohjaista neuvonantajaa, joka selittää löytöjen vaihtoehdot pelaajalle."
+    "Päivitä README: tiede, laivat, hallitusmuodot ja neuvonantaja puuttuvat siitä.",
+    "Julkaise sokean pelitestaajan raporttien arvosanat aikajanana, jotta näkee, paraneeko peli.",
+    "Anna yhden oikean pelaajan pelata tunti ja vertaa muistiinpanoja Inannan raporttiin."
    ],
    "en": [
-    "Measure the frame rate on a phone and record it in the README.",
-    "Write up the lessons of the GlobeCiv series (1 → 2.0 → 3) as one development story.",
-    "Try a Claude-based advisor that explains the choices of a discovery to the player."
+    "Update the README: science, ships, governments and the advisor are missing.",
+    "Publish the blind playtester’s ratings as a timeline to show whether the game is getting better.",
+    "Let one real player play for an hour and compare the notes with Inanna’s report."
    ]
   },
   "start": "2026-10-09",
-  "last": "2026-10-30",
-  "commits": 241,
+  "last": "2026-12-22",
+  "commits": 469,
   "techAt": "2026-10-09",
   "one": {
    "fi": "Sivilisaatiosimulaatio heksaplaneetalla. Kartta piirtyy sitä mukaa kuin tutkit, ja zoom vie planeetalta yksittäiseen ruutuun.",
@@ -150,13 +150,12 @@
    "en": ""
   },
   "note": {
-   "fi": "",
-   "en": ""
+   "fi": "Svelte poistettiin käyttämättömänä 19.11.2026.",
+   "en": "Svelte was removed as unused on 19 Nov 2026."
   },
   "tags": [
    "p-peli",
    "t-3d",
-   "t-svelte",
    "t-ts",
    "t-test",
    "t-mob",
@@ -170,10 +169,6 @@
    "t-3d": {
     "src": "P",
     "q": "three"
-   },
-   "t-svelte": {
-    "src": "P",
-    "q": "svelte"
    },
    "t-ts": {
     "src": "L",
@@ -192,11 +187,11 @@
     "q": "model: Claude Opus 5.5"
    }
   },
-  "pair": "Linssi · Claude Opus 5.5",
+  "pair": "Enki · Claude Opus 5.5 (+ Utu, Nisaba, Anu, Inanna)",
   "agent": "9.10.2026",
   "agentEdits": {
-   "fi": "64",
-   "en": "64"
+   "fi": "133",
+   "en": "133"
   },
   "firstTech": {
    "fi": [],
@@ -224,27 +219,27 @@
    "D": 1.0,
    "Doc": 0.01,
    "T": 1.0,
-   "K": 1.0
+   "K": 1
   },
   "review": {
-   "fi": "Repo, jossa on eniten työtä: 652 committia, skrapperi, Supabase, Express sekä Playwright- ja Vitest-testit, ja työ jatkuu yhä. Malli on Poisson ja panostus Kelly. Heikkous: README:ssä on 30 merkkiä, eikä mallin osumatarkkuutta tai tuottoa ole raportoitu.",
-   "en": "The repo with the most work: 652 commits, a scraper, Supabase, Express and Playwright and Vitest tests, and work is still ongoing. The model is Poisson and the staking Kelly. Weakness: the README has 30 characters, and neither hit rate nor return has been reported."
+   "fi": "Repo, jossa on eniten työtä: skrapperi, Supabase, Express sekä Playwright- ja Vitest-testit. Malli on Poisson ja panostus Kelly. Marraskuusta alkaen repoon on kirjoittanut vain ajastettu botti, joka hakee ottelut ja arvioi kierrokset. Heikkous: README:ssä on 30 merkkiä, joten mallia ja sen mittareita (osumatarkkuus, Brier ja CLV) ei selitetä lukijalle.",
+   "en": "The repo with the most work in it: a scraper, Supabase, Express and Playwright and Vitest tests. The model is Poisson and the staking Kelly. Since November only a scheduled bot has written to the repo, fetching matches and reviewing rounds. Weakness: the README has 30 characters, so the model and its metrics (hit rate, Brier and CLV) are not explained to the reader."
   },
   "recs": {
    "fi": [
     "Kirjoita README: datalähteet, malli ja miten value lasketaan.",
-    "Raportoi backtestin tulos (osumatarkkuus ja ROI) tunnetulta aikaväliltä.",
+    "Nosta jalkapallon mittarit (osumatarkkuus, Brier ja CLV) README:hen.",
     "Tuo vastuullisen pelaamisen huomautus ja mallin rajoitukset näkyviin."
    ],
    "en": [
     "Write a README: data sources, the model and how value is calculated.",
-    "Report a backtest result (hit rate and ROI) over a known period.",
+    "Bring the football metrics (hit rate, Brier and CLV) into the README.",
     "Show a responsible gambling notice and the model’s limits."
    ]
   },
   "start": "2026-08-03",
-  "last": "2026-11-01",
-  "commits": 652,
+  "last": "2026-12-22",
+  "commits": 948,
   "techAt": "2026-08-03",
   "one": {
    "fi": "BetTracker: kerää kertoimet ja tilastot ja laskee Poisson-mallilla ja Kelly-panostuksella, missä on todellista arvoa.",
@@ -287,7 +282,7 @@
     "q": "malli: DeepSeek V4 Pro · alusta: GitHub Copilot"
    }
   },
-  "pair": "Kajo · DeepSeek V4 Pro",
+  "pair": "Kajo · DeepSeek V4 Pro, Kipinä · Claude Sonnet 5, Syvyys · Claude Opus 5",
   "agent": "3.8.2026",
   "agentEdits": {
    "fi": "19",
@@ -306,8 +301,8 @@
    ]
   },
   "thread": {
-   "fi": "",
-   "en": ""
+   "fi": "Veikkausmallit",
+   "en": "Betting models"
   },
   "image": "toni1-0.jpg",
   "imageW": 1280,
@@ -320,9 +315,9 @@
   "repo": "3DIhminen",
   "name": "3DIhminen",
   "top": 3,
-  "score": 79,
+  "score": 75,
   "parts": {
-   "R": 0.97,
+   "R": 0.83,
    "L": 0.85,
    "D": 1.0,
    "Doc": 0.0,
@@ -428,27 +423,27 @@
   "repo": "Harakka",
   "name": "Harakka",
   "top": 0,
-  "score": 75,
+  "score": 87,
   "parts": {
-   "R": 0.92,
+   "R": 0.78,
    "L": 0.81,
    "D": 1.0,
    "Doc": 1.0,
-   "T": 0.0,
+   "T": 1.0,
    "K": 0.6
   },
   "review": {
-   "fi": "Siisti tuotantopalvelu yhdessä Cloudflare Workerissa: R2-tallennus, optimistiset kirjoitukset etagilla ja HMAC-SHA256 muokkauskoodeille. Heikkous: testejä ei ole, ja README mainitsee tunnetun rajoituksen R2-kirjoituksissa.",
-   "en": "A tidy production service in one Cloudflare Worker: R2 storage, optimistic writes with etags and HMAC-SHA256 for edit codes. Weakness: there are no tests, and the README mentions a known limitation in R2 writes."
+   "fi": "Siisti tuotantopalvelu yhdessä Cloudflare Workerissa: R2-tallennus, optimistiset kirjoitukset etagilla ja HMAC-SHA256 muokkauskoodeille. Heikkous: testit kattavat vain koodit ja syötteen tarkistuksen, ja README mainitsee tunnetun rajoituksen R2-kirjoituksissa.",
+   "en": "A tidy production service in one Cloudflare Worker: R2 storage, optimistic writes with etags and HMAC-SHA256 for edit codes. Weakness: the tests cover only the codes and input validation, and the README mentions a known limitation in R2 writes."
   },
   "recs": {
    "fi": [
-    "Lisää testit yhtäaikaisille äänille ja muokkauskoodin tarkistukselle.",
+    "Lisää testit yhtäaikaisille äänille.",
     "Dokumentoi, miten äänestyksen voi upottaa toiselle sivulle.",
     "Kokeile AI-avusteista moderointia Ilmoita asiaton -toiminnon tueksi."
    ],
    "en": [
-    "Add tests for concurrent votes and for checking the edit code.",
+    "Add tests for concurrent votes.",
     "Document how a poll can be embedded in another page.",
     "Try AI-assisted moderation to support the Report function."
    ]
@@ -475,6 +470,7 @@
    "t-ts",
    "t-back",
    "t-mob",
+   "t-test",
    "a-claude"
   ],
   "evidence": {
@@ -501,6 +497,10 @@
    "a-claude": {
     "src": "A",
     "q": "malli: claude-sonnet-4-6"
+   },
+   "t-test": {
+    "src": "P",
+    "q": "node --test"
    }
   },
   "pair": "Aavistus · Claude Sonnet 4.6",
@@ -534,9 +534,9 @@
   "repo": "RogueReborn",
   "name": "RogueReborn",
   "top": 0,
-  "score": 89,
+  "score": 85,
   "parts": {
-   "R": 0.59,
+   "R": 0.44,
    "L": 0.94,
    "D": 1.0,
    "Doc": 1.0,
@@ -614,9 +614,9 @@
   "repo": "WebShop",
   "name": "WebShop",
   "top": 0,
-  "score": 81,
+  "score": 78,
   "parts": {
-   "R": 0.61,
+   "R": 0.47,
    "L": 0.8,
    "D": 1.0,
    "Doc": 0.48,
@@ -727,14 +727,14 @@
   "repo": "Vaihtokaupat",
   "name": "Vaihtokaupat",
   "top": 0,
-  "score": 81,
+  "score": 88,
   "parts": {
-   "R": 0.99,
+   "R": 1.0,
    "L": 0.89,
    "D": 1.0,
    "Doc": 0.0,
    "T": 1.0,
-   "K": 0.35
+   "K": 1
   },
   "review": {
    "fi": "Tuore ja selkeä palvelu: staattinen sivu ja Worker + R2 -rajapinta sekä axe-saavutettavuustestit Playwrightilla. AI-avustajana on Hermes (Claude Opus 5.5). Heikkous: README puuttuu, eikä käyttöä ole mitattu.",
@@ -753,7 +753,7 @@
    ]
   },
   "start": "2026-10-05",
-  "last": "2026-10-26",
+  "last": "2026-12-21",
   "commits": 24,
   "techAt": "2026-10-05",
   "one": {
@@ -817,9 +817,9 @@
   "repo": "SpotifyPlaylistTherapist",
   "name": "SpotifyPlaylistTherapist",
   "top": 0,
-  "score": 77,
+  "score": 73,
   "parts": {
-   "R": 0.77,
+   "R": 0.62,
    "L": 0.84,
    "D": 1.0,
    "Doc": 0.52,
@@ -917,13 +917,13 @@
   "repo": "Spatial-3D-UI-framework",
   "name": "Spatial-3D-UI",
   "top": 0,
-  "score": 75,
+  "score": 87,
   "parts": {
-   "R": 0.6,
+   "R": 0.46,
    "L": 1,
    "D": 1.0,
    "Doc": 1.0,
-   "T": 0.0,
+   "T": 1.0,
    "K": 1.0
   },
   "review": {
@@ -1013,18 +1013,18 @@
   "repo": "BandRock",
   "name": "BandRock",
   "top": 4,
-  "score": 74,
+  "score": 97,
   "parts": {
-   "R": 0.95,
+   "R": 1.0,
    "L": 0.85,
    "D": 1.0,
    "Doc": 1.0,
-   "T": 0.0,
-   "K": 0.33
+   "T": 1.0,
+   "K": 1
   },
   "review": {
-   "fi": "Toimiva ja hyvin dokumentoitu palvelu: staattinen GitHub Pages -sivu ja Worker + R2 -tallennus ilman kirjautumista, muokkaus 5-merkkisellä koodilla. CLAUDE.md:tä on muutettu 29 kertaa, joten työtä on ohjattu järjestelmällisesti. Heikkous: automaattisia testejä ei ole, eikä käyttömääriä ole mitattu.",
-   "en": "A working, well-documented service: a static GitHub Pages site and Worker + R2 storage without login, edited with a 5-character code. CLAUDE.md has been changed 29 times, so the work has been steered systematically. Weakness: there are no automated tests, and usage has not been measured."
+   "fi": "Toimiva ja hyvin dokumentoitu palvelu: staattinen GitHub Pages -sivu ja Worker + R2 -tallennus ilman kirjautumista, muokkaus 5-merkkisellä koodilla. CLAUDE.md:tä on muutettu 30 kertaa, joten työtä on ohjattu järjestelmällisesti. Yksikkötestit kattavat koodit, kuvat ja syötteet. Heikkous: selaintestejä ei ole, eikä käyttömääriä ole mitattu.",
+   "en": "A working, well-documented service: a static GitHub Pages site and Worker + R2 storage without login, edited with a 5-character code. CLAUDE.md has been changed 30 times, so the work has been steered systematically. Unit tests cover the codes, images and input. Weakness: there are no browser tests, and usage has not been measured."
   },
   "recs": {
    "fi": [
@@ -1039,8 +1039,8 @@
    ]
   },
   "start": "2026-09-21",
-  "last": "2026-10-12",
-  "commits": 32,
+  "last": "2026-12-21",
+  "commits": 33,
   "techAt": "2026-09-21",
   "one": {
    "fi": "Ilmoitustaulu bändeille: oma sivu ilman kirjautumista, muokkaus 5-merkkisellä koodilla.",
@@ -1057,6 +1057,7 @@
   "tags": [
    "p-yht",
    "t-back",
+   "t-test",
    "a-claude"
   ],
   "evidence": {
@@ -1071,13 +1072,17 @@
    "a-claude": {
     "src": "A",
     "q": "malli: claude-sonnet-5 · alusta: Claude Code"
+   },
+   "t-test": {
+    "src": "P",
+    "q": "node --test"
    }
   },
   "pair": "Roudari · Claude Sonnet 5",
   "agent": "21.9.2026",
   "agentEdits": {
-   "fi": "29",
-   "en": "29"
+   "fi": "30",
+   "en": "30"
   },
   "firstTech": {
    "fi": [
@@ -1102,9 +1107,9 @@
   "repo": "NutriScan",
   "name": "NutriScan",
   "top": 0,
-  "score": 73,
+  "score": 69,
   "parts": {
-   "R": 0.61,
+   "R": 0.46,
    "L": 0.88,
    "D": 1.0,
    "Doc": 1.0,
@@ -1208,9 +1213,9 @@
   "repo": "Sein-",
   "name": "Seinä",
   "top": 0,
-  "score": 72,
+  "score": 69,
   "parts": {
-   "R": 0.59,
+   "R": 0.45,
    "L": 0.8,
    "D": 1.0,
    "Doc": 0.64,
@@ -1316,9 +1321,9 @@
   "repo": "GlobeCiv",
   "name": "GlobeCiv",
   "top": 0,
-  "score": 72,
+  "score": 68,
   "parts": {
-   "R": 0.59,
+   "R": 0.45,
    "L": 0.86,
    "D": 1.0,
    "Doc": 1.0,
@@ -1408,9 +1413,9 @@
   "repo": "Glow",
   "name": "Glow",
   "top": 0,
-  "score": 70,
+  "score": 67,
   "parts": {
-   "R": 0.76,
+   "R": 0.62,
    "L": 0.8,
    "D": 1.0,
    "Doc": 0.0,
@@ -1418,8 +1423,8 @@
    "K": 0.02
   },
   "review": {
-   "fi": "Nopea kokeilu (27 committia kahdessa päivässä), jossa on silti Vitest ja Playwright. Heikkous: README puuttuu, eikä pisteytystä tai tasoja ole kuvattu.",
-   "en": "A quick experiment (27 commits in two days) that still has Vitest and Playwright. Weakness: there is no README, and scoring and levels are not described."
+   "fi": "Nopea kokeilu (27 committia kahdessa päivässä), jossa on Playwright-savutesti. Heikkous: Vitest on asennettu mutta sen testikansio puuttuu, README:tä ei ole, eikä pisteytystä tai tasoja ole kuvattu.",
+   "en": "A quick experiment (27 commits in two days) with a Playwright smoke test. Weakness: Vitest is installed but its test folder is missing, there is no README, and scoring and levels are not described."
   },
   "recs": {
    "fi": [
@@ -1501,46 +1506,46 @@
   "repo": "AI-Koulu",
   "name": "AI-Koulu",
   "top": 1,
-  "score": 98,
+  "score": 99,
   "parts": {
    "R": 1.0,
-   "L": 0.89,
+   "L": 0.95,
    "D": 1.0,
    "Doc": 1.0,
    "T": 1.0,
-   "K": 1.0
+   "K": 1
   },
   "review": {
-   "fi": "Suomenkielinen opetussivusto insinööriopiskelijalle, uudistettu kokonaan 11/2026: 23 lukua nykytasolle lähteineen, WebGL-astrolabi, 28 käsitteen aikakehä ja kolme keskustelevaa insinööriä. Vitest tarkistaa lähteet ja datan, Playwright ja axe käyttöliittymän kahdella leveydellä, ja punainen testi estää julkaisun. Heikkous: koko uudistus on kolmessa isossa commitissa, joten sen vaiheet eivät näy historiassa.",
-   "en": "A Finnish-language course site for engineering students, fully overhauled in 11/2026: 23 chapters brought up to date with sources, a WebGL astrolabe, a time ring of 28 concepts and three engineers who talk it over. Vitest checks the sources and data, Playwright and axe check the UI at two widths, and a failing test blocks the deploy. Weakness: the whole overhaul is in three large commits, so its steps do not show in the history."
+   "fi": "Opetussivusto insinööriopiskelijalle, uudistettu kokonaan 11/2026 ja laajennettu sen jälkeen: 26 lukua lähteineen, demo jokaisessa luvussa, koko sivusto englanniksi ja uusina aiheina autonomiset agentit, botit ja OWASP Top 10. Vitest tarkistaa lähteet ja datan, Playwright ja axe käyttöliittymän, ja punainen testi estää julkaisun. Heikkous: sisältö vanhenee nopeasti, ja oppimista ei mitata.",
+   "en": "A course site for engineering students, fully overhauled in 11/2026 and extended since: 26 chapters with sources, a demo in every chapter, the whole site in English and new topics such as autonomous agents, bots and the OWASP Top 10. Vitest checks the sources and data, Playwright and axe check the UI, and a failing test blocks the deploy. Weakness: the content ages fast, and learning is not measured."
   },
   "recs": {
    "fi": [
-    "Tee jatkossa pienempiä committeja, jotta historiasta näkee, mitä muuttui ja miksi.",
     "Ajasta mallimaiseman ja hintojen tarkistus, koska ”tilanne 11/2026” vanhenee nopeasti.",
-    "Lisää lukuihin tehtävä, jonka tekoäly arvioi. Nyt Kysy toimii ilman kielimallia."
+    "Lisää lukuihin tehtävä, jonka tekoäly arvioi. Nyt Kysy toimii ilman kielimallia.",
+    "Kysy viideltä opiskelijalta, mihin lukuun he jäivät, ja korjaa se luku ensin."
    ],
    "en": [
-    "Make smaller commits from now on, so the history shows what changed and why.",
     "Schedule a check of the model landscape and prices, because “as of 11/2026” goes stale fast.",
-    "Add an exercise to the chapters that an AI assesses. For now, Ask works without a language model."
+    "Add an exercise to the chapters that an AI assesses. For now, Ask works without a language model.",
+    "Ask five students which chapter they stopped at, and fix that chapter first."
    ]
   },
   "start": "2026-05-30",
-  "last": "2026-11-04",
-  "commits": 42,
+  "last": "2026-12-22",
+  "commits": 54,
   "techAt": "2026-05-30",
   "one": {
-   "fi": "Suomenkielinen opetussivusto tekoälyjärjestelmien arkkitehtuurista ja UI/UX:stä: 23 lukua, demot ja kolme keskustelevaa insinööriä.",
-   "en": "Finnish-language course site on AI system architecture and UI/UX: 23 chapters, demos and three engineers who talk it over."
+   "fi": "Opetussivusto tekoälyjärjestelmien arkkitehtuurista ja UI/UX:stä suomeksi ja englanniksi: 26 lukua, demo jokaisessa ja kolme keskustelevaa insinööriä.",
+   "en": "Course site on AI system architecture and UI/UX in Finnish and English: 26 chapters, a demo in each and three engineers who talk it over."
   },
   "result": {
    "fi": "",
    "en": ""
   },
   "note": {
-   "fi": "Ensimmäinen versio 05–06/2026, täysi uudistus 11/2026.",
-   "en": "First version 05–06/2026, full overhaul 11/2026."
+   "fi": "Ensimmäinen versio 05–06/2026, täysi uudistus 11/2026, englanti 30.11.2026.",
+   "en": "First version 05–06/2026, full overhaul 11/2026, English added on 30 Nov 2026."
   },
   "tags": [
    "p-opp",
@@ -1589,8 +1594,8 @@
   "pair": "Väinämöinen · Claude Opus 5.5",
   "agent": "30.5.2026",
   "agentEdits": {
-   "fi": "5",
-   "en": "5"
+   "fi": "10",
+   "en": "10"
   },
   "firstTech": {
    "fi": [
@@ -1621,9 +1626,9 @@
   "repo": "NLP-AI",
   "name": "TerapiaAI",
   "top": 0,
-  "score": 66,
+  "score": 63,
   "parts": {
-   "R": 0.59,
+   "R": 0.44,
    "L": 0.81,
    "D": 1.0,
    "Doc": 0.56,
@@ -1707,9 +1712,9 @@
   "repo": "AI-pasianssi",
   "name": "AI-Pasianssi",
   "top": 0,
-  "score": 57,
+  "score": 53,
   "parts": {
-   "R": 0.48,
+   "R": 0.34,
    "L": 0.79,
    "D": 1.0,
    "Doc": 0.88,
@@ -1791,7 +1796,7 @@
   "top": 0,
   "score": 57,
   "parts": {
-   "R": 0.0,
+   "R": 0,
    "L": 0.83,
    "D": 1.0,
    "Doc": 1.0,
@@ -1869,9 +1874,9 @@
   "repo": "NewsScaper",
   "name": "NewsScaper",
   "top": 0,
-  "score": 57,
+  "score": 53,
   "parts": {
-   "R": 0.6,
+   "R": 0.46,
    "L": 0.77,
    "D": 1.0,
    "Doc": 0.61,
@@ -1957,9 +1962,9 @@
   "repo": "Hallituspaatokset",
   "name": "Hallituspäätökset",
   "top": 0,
-  "score": 53,
+  "score": 50,
   "parts": {
-   "R": 0.58,
+   "R": 0.43,
    "L": 0.8,
    "D": 1.0,
    "Doc": 0.03,
@@ -1967,16 +1972,16 @@
    "K": 0.25
   },
   "review": {
-   "fi": "Selkeä infografiikka hallituksen lupauksista. Heikkous: README:ssä on 88 merkkiä, eikä se kerro lähteitä tai päivitystapaa.",
-   "en": "A clear infographic of the government’s promises. Weakness: the README has 88 characters and says nothing about sources or how the data is updated."
+   "fi": "Selkeä infografiikka hallituksen lupauksista. Heikkous: README:ssä on 88 merkkiä, ja lähteet on nimetty ilman linkkejä. Lisäksi sivun Kysy analyytikolta -kutsusta puuttuu API-avain, joten se ei voi vastata.",
+   "en": "A clear infographic of the government’s promises. Weakness: the README has 88 characters and the sources are named without links. The page’s Ask the analyst call also lacks an API key, so it cannot answer."
   },
   "recs": {
    "fi": [
-    "Tuo lähteet ja päivityspäivä näkyviin.",
+    "Lisää linkit lähteisiin ja päivityspäivä.",
     "Automatisoi päivitys julkisista lähteistä."
    ],
    "en": [
-    "Show the sources and the update date.",
+    "Add links to the sources and an update date.",
     "Automate updates from public sources."
    ]
   },
@@ -2035,9 +2040,9 @@
   "repo": "GlobeCiv2.0",
   "name": "GlobeCiv2.0",
   "top": 0,
-  "score": 52,
+  "score": 48,
   "parts": {
-   "R": 0.62,
+   "R": 0.48,
    "L": 0.82,
    "D": 1.0,
    "Doc": 0.0,
@@ -2129,9 +2134,9 @@
   "repo": "Resonance",
   "name": "Resonance",
   "top": 0,
-  "score": 51,
+  "score": 47,
   "parts": {
-   "R": 0.6,
+   "R": 0.46,
    "L": 0.77,
    "D": 1.0,
    "Doc": 0.0,
@@ -2212,9 +2217,9 @@
   "repo": "J-rjestelm-nVarjot",
   "name": "Järjestelmän Varjot",
   "top": 0,
-  "score": 48,
+  "score": 45,
   "parts": {
-   "R": 0.58,
+   "R": 0.44,
    "L": 0.7,
    "D": 1.0,
    "Doc": 0.0,
@@ -2285,9 +2290,9 @@
   "repo": "Suomisimulaattori",
   "name": "Suomisimulaattori",
   "top": 0,
-  "score": 48,
+  "score": 44,
   "parts": {
-   "R": 0.53,
+   "R": 0.39,
    "L": 0.71,
    "D": 1.0,
    "Doc": 0.0,
@@ -2363,9 +2368,9 @@
   "repo": "factory-ultra",
   "name": "factory-ultra",
   "top": 0,
-  "score": 40,
+  "score": 36,
   "parts": {
-   "R": 0.48,
+   "R": 0.34,
    "L": 0.87,
    "D": 0.0,
    "Doc": 1.0,
@@ -2452,7 +2457,7 @@
   "top": 0,
   "score": 38,
   "parts": {
-   "R": 0.0,
+   "R": 0,
    "L": 0.7,
    "D": 1.0,
    "Doc": 0.39,
@@ -2529,7 +2534,7 @@
   "top": 0,
   "score": 32,
   "parts": {
-   "R": 0.0,
+   "R": 0,
    "L": 0.83,
    "D": 0.0,
    "Doc": 1.0,
@@ -2628,7 +2633,7 @@
   "top": 0,
   "score": 28,
   "parts": {
-   "R": 0.0,
+   "R": 0,
    "L": 0.91,
    "D": 0.0,
    "Doc": 1.0,
@@ -2706,27 +2711,27 @@
   "repo": "Aurora-security-dojo",
   "name": "Aurora-security-dojo",
   "top": 0,
-  "score": 27,
+  "score": 42,
   "parts": {
-   "R": 0.0,
+   "R": 0,
    "L": 0.86,
    "D": 0.0,
    "Doc": 1.0,
-   "T": 0.0,
+   "T": 1.0,
    "K": 0.0
   },
   "review": {
-   "fi": "Laaja README tietoturvatestaustyökalusta (Flask). Heikkous: kaikki 13 committia ovat samalta päivältä, eikä demoa tai testejä ole.",
-   "en": "An extensive README for a security testing tool (Flask). Weakness: all 13 commits are from the same day, and there is no demo and no tests."
+   "fi": "Laaja README tietoturvatestaustyökalusta (Flask). Heikkous: kaikki 13 committia ovat samalta päivältä, demoa ei ole, ja testejä on yksi tiedosto.",
+   "en": "An extensive README for a security testing tool (Flask). Weakness: all 13 commits are from the same day, there is no demo, and the tests are a single file."
   },
   "recs": {
    "fi": [
     "Lisää selkeä varoitus: käytä vain omiin tai luvallisiin kohteisiin.",
-    "Lisää testit ja esimerkkiraportti."
+    "Laajenna testejä ja lisää esimerkkiraportti."
    ],
    "en": [
     "Add a clear warning: use only against your own or authorised targets.",
-    "Add tests and a sample report."
+    "Extend the tests and add a sample report."
    ]
   },
   "start": "2025-10-01",
@@ -2748,7 +2753,8 @@
   "tags": [
    "p-tyo",
    "t-back",
-   "t-py"
+   "t-py",
+   "t-test"
   ],
   "evidence": {
    "p-tyo": {
@@ -2762,6 +2768,10 @@
    "t-py": {
     "src": "Q",
     "q": "Flask"
+   },
+   "t-test": {
+    "src": "G",
+    "q": "tests/test_basic.py"
    }
   },
   "pair": "",
@@ -2795,7 +2805,7 @@
   "top": 0,
   "score": 20,
   "parts": {
-   "R": 0.0,
+   "R": 0,
    "L": 0,
    "D": 1.0,
    "Doc": 0.01,
@@ -2871,7 +2881,7 @@
   "top": 0,
   "score": 17,
   "parts": {
-   "R": 0.0,
+   "R": 0,
    "L": 0.86,
    "D": 0.0,
    "Doc": 0.0,
@@ -2950,5 +2960,291 @@
   "imageH": 0,
   "demoUrl": "",
   "repoUrl": "https://github.com/SamppaFIN/HealthConnectAI"
+ },
+ {
+  "id": "ihanus1-0",
+  "repo": "Ihanus1.0",
+  "name": "Ihanus1.0",
+  "top": 0,
+  "score": 95,
+  "parts": {
+   "R": 1.0,
+   "L": 0.91,
+   "D": 1.0,
+   "Doc": 1.0,
+   "T": 1.0,
+   "K": 0.72
+  },
+  "review": {
+   "fi": "Laskee vakiorivin odotusarvon tarkasti käymällä läpi kaikki tulokset, ei arpomalla, ja laskenta on testattu raakaa läpikäyntiä vastaan. Peliprosentit tulevat Teksti-TV:n sivulta 479 ja kertoimet ilman API-avaimia. README erottelee poikkeuksellisen selvästi, mikä on vahvistettu ja mikä ei. Heikkous: mallin toimivuutta ei ole todistettu, kuten README itsekin sanoo.",
+   "en": "Computes the expected value of a pools line exactly by going through every outcome instead of sampling, and the calculation is tested against brute force. The crowd percentages come from teletext page 479 and the odds need no API keys. The README is exceptionally clear about what is confirmed and what is not. Weakness: the model has not been proven to work, as the README itself says."
+  },
+  "recs": {
+   "fi": [
+    "Kerää takautuvien kierrosten tulokset yhteen taulukkoon ja kalibroi luottamuskerroin niillä.",
+    "Näytä käyttöliittymässä, montako kierrosta malli on ollut oikeassa ja väärässä.",
+    "Siirrä ajastettu data omaan haaraansa, jotta kehityksen historia näkyy."
+   ],
+   "en": [
+    "Collect the results of past rounds into one table and calibrate the confidence factor with them.",
+    "Show in the UI how many rounds the model has got right and wrong.",
+    "Move the scheduled data to its own branch so that the development history stays visible."
+   ]
+  },
+  "start": "2026-11-09",
+  "last": "2026-12-22",
+  "commits": 249,
+  "techAt": "2026-11-09",
+  "one": {
+   "fi": "Vakio-arvomoottori: etsii veikkausrivin, jota kukaan muu ei ole pelannut, ja laskee sen odotetun voiton tarkasti.",
+   "en": "Football pools engine: finds the coupon line nobody else has played and computes its expected value exactly."
+  },
+  "result": {
+   "fi": "",
+   "en": ""
+  },
+  "note": {
+   "fi": "",
+   "en": ""
+  },
+  "tags": [
+   "p-data",
+   "t-ts",
+   "t-back",
+   "t-test",
+   "t-mob",
+   "a-claude"
+  ],
+  "evidence": {
+   "p-data": {
+    "src": "R",
+    "q": "peliprosentit, kertoimet, sarjataulukot+tulokset, loukkaantumiset"
+   },
+   "t-ts": {
+    "src": "L",
+    "q": "TypeScript GitHubin kielitilastossa"
+   },
+   "t-back": {
+    "src": "R",
+    "q": "Cloudflare Worker (workers/cron/) käynnistää samaa ajoa luotettavasti 30 min välein"
+   },
+   "t-test": {
+    "src": "R",
+    "q": "npm test – 97 testiä"
+   },
+   "t-mob": {
+    "src": "R",
+    "q": "mobile-first, Infinite-portfolion lasi/OKLCH-kieli"
+   },
+   "a-claude": {
+    "src": "G",
+    "q": "Co-Authored-By: Claude Sonnet 5.5"
+   }
+  },
+  "pair": "Claude Sonnet 5.5",
+  "agent": "9.11.2026",
+  "agentEdits": {
+   "fi": "3",
+   "en": "3"
+  },
+  "firstTech": {
+   "fi": [
+    "Claude Sonnet 5.5",
+    "esbuild",
+    "Teksti-TV-jäsennin"
+   ],
+   "en": [
+    "Claude Sonnet 5.5",
+    "esbuild",
+    "Teletext parser"
+   ]
+  },
+  "thread": {
+   "fi": "Veikkausmallit",
+   "en": "Betting models"
+  },
+  "image": "ihanus.jpg",
+  "imageW": 1280,
+  "imageH": 720,
+  "demoUrl": "https://samppafin.github.io/Ihanus1.0/",
+  "repoUrl": "https://github.com/SamppaFIN/Ihanus1.0"
+ },
+ {
+  "id": "nekapool-2",
+  "repo": "Nekapool-2",
+  "name": "Nekapool 2",
+  "top": 0,
+  "score": 83,
+  "parts": {
+   "R": 1.0,
+   "L": 0.93,
+   "D": 1.0,
+   "Doc": 0.95,
+   "T": 0.0,
+   "K": 1.0
+  },
+  "review": {
+   "fi": "Oikeassa käytössä oleva joukkuesivu: ottelupöytäkirja kulkee puhelimesta kaikille reaaliajassa ilmaisen ntfy.sh-palvelun kautta, ja liigadata päivittyy kolmen tunnin välein. Palvelinta ei ole. Heikkous: testejä ei ole, ja kuka tahansa aiheen nimen tietävä voi kirjoittaa pöytäkirjaan, minkä README sanoo suoraan.",
+   "en": "A team site in real use: the score sheet travels from a phone to everyone in real time through the free ntfy.sh service, and the league data updates every three hours. There is no server. Weakness: there are no tests, and anyone who knows the topic name can write to the score sheet, which the README says openly."
+  },
+  "recs": {
+   "fi": [
+    "Lisää pöytäkirjalle muutama testi: erän lisäys, peruutus ja ottelun päätös.",
+    "Siirrä kirjoitusoikeus pieneen Workeriin, kuten Harakassa ja BandRockissa.",
+    "Tee pohjasta malli muille joukkueille, sillä sarjassa on muitakin ilman sivua."
+   ],
+   "en": [
+    "Add a few tests to the score sheet: adding a rack, undoing it and ending the match.",
+    "Move write access to a small Worker, as in Harakka and BandRock.",
+    "Turn the base into a template for other teams."
+   ]
+  },
+  "start": "2026-10-06",
+  "last": "2026-12-21",
+  "commits": 95,
+  "techAt": "2026-10-06",
+  "one": {
+   "fi": "Biljardijoukkueen kotisivu: live-pöytäkirja puhelimesta, sarjataulukko, otteluraportit ja vetokassa kumikolikoilla.",
+   "en": "Home page of a pool team: a live score sheet from a phone, the league table, match reports and a betting pot with rubber coins."
+  },
+  "result": {
+   "fi": "",
+   "en": ""
+  },
+  "note": {
+   "fi": "",
+   "en": ""
+  },
+  "tags": [
+   "p-yht",
+   "t-back",
+   "t-py",
+   "a-claude"
+  ],
+  "evidence": {
+   "p-yht": {
+    "src": "R",
+    "q": "Biljardijoukkue Nekapool 2:n kotisivu"
+   },
+   "t-back": {
+    "src": "R",
+    "q": "pöytäkirjan tila välitetään ilmaisen ntfy.sh-palvelun kautta"
+   },
+   "t-py": {
+    "src": "R",
+    "q": "scripts/paivita_data.py hakee datan pirkanmaanpool.fi:stä"
+   },
+   "a-claude": {
+    "src": "G",
+    "q": "Co-Authored-By: Claude Opus 5.5"
+   }
+  },
+  "pair": "Claude Opus 5.5",
+  "agent": "",
+  "agentEdits": {
+   "fi": "",
+   "en": ""
+  },
+  "firstTech": {
+   "fi": [
+    "ntfy.sh-reaaliaika"
+   ],
+   "en": [
+    "ntfy.sh realtime"
+   ]
+  },
+  "thread": {
+   "fi": "",
+   "en": ""
+  },
+  "image": "nekapool-2.jpg",
+  "imageW": 1280,
+  "imageH": 720,
+  "demoUrl": "https://samppafin.github.io/Nekapool-2/",
+  "repoUrl": "https://github.com/SamppaFIN/Nekapool-2"
+ },
+ {
+  "id": "koodikoulu",
+  "repo": "Koodikoulu",
+  "name": "Koodikoulu",
+  "top": 0,
+  "score": 34,
+  "parts": {
+   "R": 0.72,
+   "L": 0.77,
+   "D": 0.0,
+   "Doc": 0.0,
+   "T": 0.0,
+   "K": 0.03
+  },
+  "review": {
+   "fi": "Selkeä idea ja laatuportti: generoidut testit ajetaan ensin mallivastausta vasten, ja oppijan koodi suoritetaan Web Workerissa kahden sekunnin aikarajalla. Kaksi oppituntia on valmiina. Heikkous: 18 rakennustikettiä on yhä auki, README ja demo puuttuvat, ja mentori itse on vielä suunnitelma.",
+   "en": "A clear idea and a quality gate: generated tests are first run against a model solution, and the learner’s code runs in a Web Worker with a two-second limit. Two lessons are ready. Weakness: 18 build tickets are still open, the README and the demo are missing, and the mentor itself is still a plan."
+  },
+  "recs": {
+   "fi": [
+    "Julkaise kaksi valmista oppituntia GitHub Pagesissa ja lisää linkki README:hen.",
+    "Toteuta ensin yksi generoitu oppitunti alusta loppuun ennen muita tikettejä.",
+    "Yhdistä AI-Kouluun: oppitunnit voisivat olla sen ensimmäinen käytännön osa."
+   ],
+   "en": [
+    "Publish the two finished lessons on GitHub Pages and link them from a README.",
+    "Build one generated lesson end to end before the other tickets.",
+    "Connect it to AI-Koulu: the lessons could be its first hands-on part."
+   ]
+  },
+  "start": "2026-09-09",
+  "last": "2026-09-11",
+  "commits": 2,
+  "techAt": "2026-09-09",
+  "one": {
+   "fi": "Koodauksen oppitunteja, jotka tekoälymentori rakentaa oppijan omien vastausten pohjalta. Suunnitteluvaihe, kaksi oppituntia valmiina.",
+   "en": "Coding lessons that an AI mentor builds from the learner’s own answers. Planning stage, two lessons ready."
+  },
+  "result": {
+   "fi": "",
+   "en": ""
+  },
+  "note": {
+   "fi": "",
+   "en": ""
+  },
+  "tags": [
+   "p-opp",
+   "a-claude"
+  ],
+  "evidence": {
+   "p-opp": {
+    "src": "A",
+    "q": "AI-mentori profiloi oppijan keskustelemalla ja generoi lennossa oppimateriaalin"
+   },
+   "a-claude": {
+    "src": "A",
+    "q": "malli: Claude Opus 5 · alusta: Claude Code + GitHub Copilot"
+   }
+  },
+  "pair": "Mentori · Claude Opus 5",
+  "agent": "9.9.2026",
+  "agentEdits": {
+   "fi": "1",
+   "en": "1"
+  },
+  "firstTech": {
+   "fi": [
+    "Web Worker -testiajuri"
+   ],
+   "en": [
+    "Web Worker test runner"
+   ]
+  },
+  "thread": {
+   "fi": "",
+   "en": ""
+  },
+  "image": "koodikoulu.jpg",
+  "imageW": 1280,
+  "imageH": 720,
+  "demoUrl": "",
+  "repoUrl": "https://github.com/SamppaFIN/Koodikoulu"
  }
 ]
