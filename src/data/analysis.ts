@@ -145,4 +145,8 @@ export const ANALYSIS: Record<string, Analysis> = {
     tech: x('Kaksi oppituntia on valmiina tavallisena HTML:nä. Testit ajetaan Web Workerissa kahden sekunnin aikarajalla, ja tekoälymentorin 18 tikettiä odottavat tekijää.', 'Two lessons are ready as plain HTML. The tests run in a Web Worker with a two-second limit, and the AI mentor’s 18 tickets await their maker.'),
     philo: x('Opettaja, joka aloittaa kysymällä, on jo puolet perillä.', 'A teacher who starts by asking is already halfway there.'),
     fun: x('Ensimmäinen koulu, jossa opettaja tekee läksyt ensin itse ja tarkistaa, että ne menevät läpi.', 'The first school where the teacher does the homework first and checks that it passes.') },
+  kali2030: {
+    tech: x('Seitsemän React Three Fiber -näkymää ladataan yksi kerrallaan. Eleet tunnistetaan geometrialla ilman tekoälyä, ja puhelimessa lasi vaihtuu kevyempään materiaaliin. Repossa on vain valmis build.', 'Seven React Three Fiber views load one at a time. Gestures are recognised with geometry, without AI, and on a phone the glass is swapped for a lighter material. The repo holds only the finished build.'),
+    philo: x('Käyttöliittymä on lupaus siitä, mihin huomio riittää. Täällä lupaus annetaan seitsemällä tavalla.', 'A user interface is a promise about what your attention can hold. Here the promise is made in seven ways.'),
+    fun: x('Tulevaisuudessa ei ole ikkunoita, valikoita eikä nappeja. Palaverit ovat yhä torstaisin kello 10.', 'The future has no windows, menus or buttons. The meetings are still on Thursdays at 10.') },
 };

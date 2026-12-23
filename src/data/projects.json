@@ -122,8 +122,8 @@
    "K": 1
   },
   "review": {
-   "fi": "Sarjan kypsin versio: Three.js ja Zustand, saumaton zoom planeetalta ruutuun ja keksintöpuu, joka ylsi joulukuussa renessanssiin ja teollisuusaikaan. Kehitystä tekee viiden tekoälyagentin tiimi, jossa yksi on sokea pelitestaaja, ja Vitest ja Playwright vahtivat jokaista muutosta. Heikkous: README kertoo yhä aloituksen ja kartoituksen, ei tiedettä, laivoja eikä hallitusmuotoja.",
-   "en": "The most mature version of the series: Three.js and Zustand, a seamless zoom from planet to tile, and a science tree that reached the renaissance and the industrial age in December. A team of five AI agents does the development, one of them a blind playtester, and Vitest and Playwright guard every change. Weakness: the README still describes the start and the mapping, not science, ships or governments."
+   "fi": "Sarjan kypsin versio: Three.js ja Zustand, saumaton zoom planeetalta ruutuun ja keksintöpuu, joka ylsi joulukuussa renessanssista atomiaikaan. Kehitystä tekee viiden tekoälyagentin tiimi, jossa yksi on sokea pelitestaaja, ja Vitest ja Playwright vahtivat jokaista muutosta. Heikkous: README kertoo yhä aloituksen ja kartoituksen, ei tiedettä, laivoja eikä hallitusmuotoja.",
+   "en": "The most mature version of the series: Three.js and Zustand, a seamless zoom from planet to tile, and a science tree that went from the renaissance to the atomic age in December. A team of five AI agents does the development, one of them a blind playtester, and Vitest and Playwright guard every change. Weakness: the README still describes the start and the mapping, not science, ships or governments."
   },
   "recs": {
    "fi": [
@@ -138,8 +138,8 @@
    ]
   },
   "start": "2026-10-09",
-  "last": "2026-12-22",
-  "commits": 469,
+  "last": "2026-12-23",
+  "commits": 477,
   "techAt": "2026-10-09",
   "one": {
    "fi": "Sivilisaatiosimulaatio heksaplaneetalla. Kartta piirtyy sitä mukaa kuin tutkit, ja zoom vie planeetalta yksittäiseen ruutuun.",
@@ -238,8 +238,8 @@
    ]
   },
   "start": "2026-08-03",
-  "last": "2026-12-22",
-  "commits": 948,
+  "last": "2026-12-23",
+  "commits": 958,
   "techAt": "2026-08-03",
   "one": {
    "fi": "BetTracker: kerää kertoimet ja tilastot ja laskee Poisson-mallilla ja Kelly-panostuksella, missä on todellista arvoa.",
@@ -315,14 +315,14 @@
   "repo": "3DIhminen",
   "name": "3DIhminen",
   "top": 3,
-  "score": 75,
+  "score": 87,
   "parts": {
-   "R": 0.83,
+   "R": 1.0,
    "L": 0.85,
    "D": 1.0,
    "Doc": 0.0,
    "T": 1.0,
-   "K": 0.27
+   "K": 1
   },
   "review": {
    "fi": "Teknisesti kunnianhimoinen: React Three Fiber, glTF-putki Draco- ja meshoptimizer-pakkauksella sekä anatomia, joka kuoriutuu kerros kerrokselta zoomatessa. Sovellus sanoo selvästi, ettei kyse ole diagnoosista. Heikkous: README puuttuu kokonaan, ja testejä on vain Vitestillä.",
@@ -341,8 +341,8 @@
    ]
   },
   "start": "2026-10-04",
-  "last": "2026-10-20",
-  "commits": 20,
+  "last": "2026-12-23",
+  "commits": 27,
   "techAt": "2026-10-04",
   "one": {
    "fi": "Lihastohtori: klikkaa mallista kohtaa, johon sattuu, niin näet lihakset, jotka voivat liittyä kipuun.",
@@ -423,9 +423,9 @@
   "repo": "Harakka",
   "name": "Harakka",
   "top": 0,
-  "score": 87,
+  "score": 86,
   "parts": {
-   "R": 0.78,
+   "R": 0.77,
    "L": 0.81,
    "D": 1.0,
    "Doc": 1.0,
@@ -614,9 +614,9 @@
   "repo": "WebShop",
   "name": "WebShop",
   "top": 0,
-  "score": 78,
+  "score": 77,
   "parts": {
-   "R": 0.47,
+   "R": 0.46,
    "L": 0.8,
    "D": 1.0,
    "Doc": 0.48,
@@ -729,7 +729,7 @@
   "top": 0,
   "score": 88,
   "parts": {
-   "R": 1.0,
+   "R": 0.99,
    "L": 0.89,
    "D": 1.0,
    "Doc": 0.0,
@@ -1015,7 +1015,7 @@
   "top": 4,
   "score": 97,
   "parts": {
-   "R": 1.0,
+   "R": 0.99,
    "L": 0.85,
    "D": 1.0,
    "Doc": 1.0,
@@ -1323,7 +1323,7 @@
   "top": 0,
   "score": 68,
   "parts": {
-   "R": 0.45,
+   "R": 0.44,
    "L": 0.86,
    "D": 1.0,
    "Doc": 1.0,
@@ -1413,9 +1413,9 @@
   "repo": "Glow",
   "name": "Glow",
   "top": 0,
-  "score": 67,
+  "score": 66,
   "parts": {
-   "R": 0.62,
+   "R": 0.61,
    "L": 0.8,
    "D": 1.0,
    "Doc": 0.0,
@@ -1532,8 +1532,8 @@
    ]
   },
   "start": "2026-05-30",
-  "last": "2026-12-22",
-  "commits": 54,
+  "last": "2026-12-23",
+  "commits": 57,
   "techAt": "2026-05-30",
   "one": {
    "fi": "Opetussivusto tekoälyjärjestelmien arkkitehtuurista ja UI/UX:stä suomeksi ja englanniksi: 26 lukua, demo jokaisessa ja kolme keskustelevaa insinööriä.",
@@ -1876,7 +1876,7 @@
   "top": 0,
   "score": 53,
   "parts": {
-   "R": 0.46,
+   "R": 0.45,
    "L": 0.77,
    "D": 1.0,
    "Doc": 0.61,
@@ -2042,7 +2042,7 @@
   "top": 0,
   "score": 48,
   "parts": {
-   "R": 0.48,
+   "R": 0.47,
    "L": 0.82,
    "D": 1.0,
    "Doc": 0.0,
@@ -2370,7 +2370,7 @@
   "top": 0,
   "score": 36,
   "parts": {
-   "R": 0.34,
+   "R": 0.33,
    "L": 0.87,
    "D": 0.0,
    "Doc": 1.0,
@@ -2966,14 +2966,14 @@
   "repo": "Ihanus1.0",
   "name": "Ihanus1.0",
   "top": 0,
-  "score": 95,
+  "score": 96,
   "parts": {
    "R": 1.0,
    "L": 0.91,
    "D": 1.0,
    "Doc": 1.0,
    "T": 1.0,
-   "K": 0.72
+   "K": 0.73
   },
   "review": {
    "fi": "Laskee vakiorivin odotusarvon tarkasti käymällä läpi kaikki tulokset, ei arpomalla, ja laskenta on testattu raakaa läpikäyntiä vastaan. Peliprosentit tulevat Teksti-TV:n sivulta 479 ja kertoimet ilman API-avaimia. README erottelee poikkeuksellisen selvästi, mikä on vahvistettu ja mikä ei. Heikkous: mallin toimivuutta ei ole todistettu, kuten README itsekin sanoo.",
@@ -2992,8 +2992,8 @@
    ]
   },
   "start": "2026-11-09",
-  "last": "2026-12-22",
-  "commits": 249,
+  "last": "2026-12-23",
+  "commits": 262,
   "techAt": "2026-11-09",
   "one": {
    "fi": "Vakio-arvomoottori: etsii veikkausrivin, jota kukaan muu ei ole pelannut, ja laskee sen odotetun voiton tarkasti.",
@@ -3081,7 +3081,7 @@
    "D": 1.0,
    "Doc": 0.95,
    "T": 0.0,
-   "K": 1.0
+   "K": 1
   },
   "review": {
    "fi": "Oikeassa käytössä oleva joukkuesivu: ottelupöytäkirja kulkee puhelimesta kaikille reaaliajassa ilmaisen ntfy.sh-palvelun kautta, ja liigadata päivittyy kolmen tunnin välein. Palvelinta ei ole. Heikkous: testejä ei ole, ja kuka tahansa aiheen nimen tietävä voi kirjoittaa pöytäkirjaan, minkä README sanoo suoraan.",
@@ -3100,8 +3100,8 @@
    ]
   },
   "start": "2026-10-06",
-  "last": "2026-12-21",
-  "commits": 95,
+  "last": "2026-12-23",
+  "commits": 109,
   "techAt": "2026-10-06",
   "one": {
    "fi": "Biljardijoukkueen kotisivu: live-pöytäkirja puhelimesta, sarjataulukko, otteluraportit ja vetokassa kumikolikoilla.",
@@ -3246,5 +3246,109 @@
   "imageH": 720,
   "demoUrl": "",
   "repoUrl": "https://github.com/SamppaFIN/Koodikoulu"
+ },
+ {
+  "id": "kali2030",
+  "repo": "Kali2030",
+  "name": "Käli 2030",
+  "top": 0,
+  "score": 68,
+  "parts": {
+   "R": 1.0,
+   "L": 0.85,
+   "D": 1.0,
+   "Doc": 0.55,
+   "T": 0.0,
+   "K": 0.0
+  },
+  "review": {
+   "fi": "Seitsemän kokeiltavaa konseptia, joista jokaisella on oma ulkoasu ja yksi selvä ajatus: syvyys, agentit, aika, eleet, tehtävästä koottu näkymä, tilanteeseen mukautuva näyttö ja lopuksi neljä niistä yhdessä työpöydässä. README kertoo suoraan, että sisältö on keksittyä ja agentit simuloituja. Heikkous: repossa on vain valmis build ilman lähdekoodia ja testejä, ja puhelimessa kortit peittävät osan otsikoista.",
+   "en": "Seven concepts to try, each with its own look and one clear idea: depth, agents, time, gestures, a view assembled from the task, a display that adapts to the situation, and finally four of them together in one desktop. The README says openly that the content is made up and the agents are simulated. Weakness: the repo holds only a finished build without source code or tests, and on a phone the cards cover some of the titles."
+  },
+  "recs": {
+   "fi": [
+    "Vie lähdekoodi samaan repoon ja rakenna sivu GitHub Actionsissa. Nyt muut näkevät vain pakatun tuloksen.",
+    "Testaa eleiden tunnistus Vitestillä: se on puhdas funktio, joten syötteeksi riittää lista pisteitä.",
+    "Siirrä otsikko pois korttien alta puhelimessa. Elessä ja Tila OS:ssä se jää nyt osin piiloon."
+   ],
+   "en": [
+    "Move the source code into the same repo and build the page in GitHub Actions. For now others see only the bundled result.",
+    "Test the gesture recognition with Vitest: it is a pure function, so a list of points is all the input it needs.",
+    "Move the title out from under the cards on a phone. In Ele and Tila OS it is now partly hidden."
+   ]
+  },
+  "start": "2026-12-23",
+  "last": "2026-12-23",
+  "commits": 1,
+  "techAt": "2026-12-23",
+  "one": {
+   "fi": "Seitsemän kokeiltavaa 3D-konseptia siitä, miltä käyttöliittymä voisi tuntua vuonna 2030: ikkunoiden tilalla on syvyys, agentit, aika ja eleet.",
+   "en": "Käli 2030 (“UI 2030”): seven 3D concepts to try of how a user interface might feel in 2030, with depth, agents, time and gestures instead of windows."
+  },
+  "result": {
+   "fi": "",
+   "en": ""
+  },
+  "note": {
+   "fi": "",
+   "en": ""
+  },
+  "tags": [
+   "p-tyo",
+   "t-3d",
+   "t-react",
+   "t-ts",
+   "t-mob",
+   "a-aihe"
+  ],
+  "evidence": {
+   "p-tyo": {
+    "src": "R",
+    "q": "Seitsemän interaktiivista 3D-konseptia siitä, miltä käyttöliittymä voisi tuntua vuonna 2030"
+   },
+   "t-3d": {
+    "src": "R",
+    "q": "React Three Fiber"
+   },
+   "t-react": {
+    "src": "R",
+    "q": "React, TypeScript, React Three Fiber ja Vite"
+   },
+   "t-ts": {
+    "src": "R",
+    "q": "React, TypeScript, React Three Fiber ja Vite"
+   },
+   "t-mob": {
+    "src": "D",
+    "q": "Liikuta osoitinta tai kallista puhelinta"
+   },
+   "a-aihe": {
+    "src": "R",
+    "q": "Ikkunoiden ja valikoiden tilalla on syvyys, agentit, aika ja eleet"
+   }
+  },
+  "pair": "",
+  "agent": "",
+  "agentEdits": {
+   "fi": "",
+   "en": ""
+  },
+  "firstTech": {
+   "fi": [
+    "Piirrettyjen eleiden tunnistus"
+   ],
+   "en": [
+    "Drawn gesture recognition"
+   ]
+  },
+  "thread": {
+   "fi": "",
+   "en": ""
+  },
+  "image": "kali2030.jpg",
+  "imageW": 1200,
+  "imageH": 760,
+  "demoUrl": "https://samppafin.github.io/Kali2030/",
+  "repoUrl": "https://github.com/SamppaFIN/Kali2030"
  }
 ]

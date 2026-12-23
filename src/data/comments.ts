@@ -1,6 +1,6 @@
 // Neuvonantajien repliikit: jokaisesta projektista 3–5 kommenttia per neuvonantaja. Kohtaan saavuttaessa kukin sanoo yhden,
 // ja neuvonantajaa klikkaamalla kuulee seuraavan. Loiste vitsailee, Hionta kertoo tekniikan ja Kirkkaus kysyy, mitä varten ja mitä puuttuu.
-// Tekniset väitteet ovat repojen README-, agentti- ja package.json-tiedostoista (22.12.2026); vitsit ja pohdinnat ovat tulkintaa.
+// Tekniset väitteet ovat repojen README-, agentti- ja package.json-tiedostoista (23.12.2026); vitsit ja pohdinnat ovat tulkintaa.
 // Loiste ei laske committeja eikä päiviä: luvut näkyvät jo kortissa. Repliikit eivät mainitse puhujan lajia, koska sama rooli on eri teemoissa eri hahmo.
 type L10n = { fi: string; en: string };
 export type Who = 'loiste' | 'hionta' | 'kirkkaus';
@@ -29,7 +29,7 @@ export const COMMENTS: Record<string, Comments> = {
       x('Viisi tekoälyä tekee tätä peliä, ja ne on nimetty sumerilaisten jumalien mukaan. Vaatimattomuus jäi Mesopotamiaan.', 'Five AIs build this game, and they are named after Sumerian gods. Modesty stayed in Mesopotamia.'),
       x('Yhden agentin työ on pelata näkemättä koodia ja kertoa, mikä on tylsää. Minun lapsuudessani sitä sanottiin pikkuveljeksi.', 'One agent’s job is to play without seeing the code and say what is boring. When I was small we called that a little brother.'),
       x('Planeetta on tehty kuusikulmioista. Mehiläiset ovat sanoneet tämän koko ajan.', 'The planet is made of hexagons. Bees have been saying this all along.'),
-      x('Keksintöpuu ylsi teollisuusaikaan. Vielä pari askelta, niin joku keksii palaverin ja kehitys pysähtyy.', 'The science tree reached the industrial age. A few more steps and someone invents the meeting, and progress stops.'),
+      x('Keksintöpuu ylsi atomiaikaan asti. Kukaan ei ehtinyt keksiä palaveria, joten kehitys ei pysähtynyt.', 'The science tree made it all the way to the atomic age. Nobody got round to inventing the meeting, so progress never stopped.'),
       x('Pelissäkin on neuvonantaja. Olen nähnyt sen. Ei huono, mutta ei se osaa ”!”-hyppyä.', 'The game has an advisor too. I have seen it. Not bad, but it cannot do the “!” hop.') ],
     hionta: [
       x('Zoom kulkee planeetalta yhteen ruutuun ilman näkymän vaihtoa. Kun se toimii, sitä ei huomaa. Se on koko idea.', 'The zoom goes from planet to single tile without a view change. When it works you do not notice it. That is the point.'),
@@ -487,6 +487,24 @@ export const COMMENTS: Record<string, Comments> = {
       x('Yöllä kysytään koneelta sitä, mitä ei kehdata kysyä lääkäriltä. Se on luottamus, jota ei saa pettää.', 'At night people ask a machine what they are too shy to ask a doctor. That is a trust not to be betrayed.'),
       x('Hyvä vastaus terveydestä päättyy joskus sanoihin ”mene lääkäriin”. Osaako kone lopettaa ajoissa?', 'A good answer about health sometimes ends with “see a doctor”. Does the machine know when to stop?'),
       x('Pieni kokeilu, iso vastuu. Aihe oli valmis ennen kuin tekniikka.', 'A small experiment, a big responsibility. The subject was ready before the technology was.') ] },
+  kali2030: {
+    loiste: [
+      x('Kuusi agenttia tekee työt, ja sinä saat vain päättää. Tätä on ennenkin kutsuttu keskijohdoksi.', 'Six agents do the work and you only make the decisions. This used to be called middle management.'),
+      x('Kysyin Muistilta, missä avaimeni ovat. Se ei löytänyt hetkeä, mutta tiesi, mitä Mika pyysi.', 'I asked Muisti where my keys are. It could not find the moment, but it knew what Mika had asked for.'),
+      x('Vuonna 2030 ikkunoita ei enää ole. Siivouspäivä lyhenee saman tien.', 'In 2030 there are no windows any more. Cleaning day just got shorter.'),
+      x('Siksak kumoaa edellisen teon. Elämään sama ele on luvassa ehkä vuonna 2031.', 'A zigzag undoes the last thing you did. For the rest of life the gesture may arrive in 2031.'),
+      x('Tulevaisuuden seinänäyttö tietää etäisyytesi, valon ja melun. Silti sen tärkein viesti on, että pyykit ovat koneessa.', 'The wall display of the future knows your distance, the light and the noise. Its most important message is still that the laundry is in the machine.') ],
+    hionta: [
+      x('Eleet tunnistaa laskukaava, ei tekoäly. Viivan käännökset lasketaan yhteen: yli 250 astetta ja päät lähekkäin tarkoittaa ympyrää.', 'A formula recognises the gestures, not AI. The turns of the line are added up: over 250 degrees with the ends close together means a circle.'),
+      x('Jokainen konsepti ladataan vasta, kun sen avaa. Etusivulla ei ole vielä lainkaan Three.js:ää.', 'Each concept loads only when you open it. The front page has no Three.js at all yet.'),
+      x('Puhelimessa valoa taittava lasi vaihtuu pelkkään läpikuultavaan pintaan. Näyttää lähes samalta, ja akku kiittää.', 'On a phone the light-bending glass is swapped for a plain translucent surface. It looks almost the same, and the battery is grateful.'),
+      x('Fontit ovat mukana paketissa, eikä sivu hae mitään ulkoisista palveluista. Agentit ja anturit ovat simulaatioita.', 'The fonts are in the bundle, and the page fetches nothing from outside services. The agents and sensors are simulations.') ],
+    kirkkaus: [
+      x('Seitsemän vastausta samaan kysymykseen: mitä jää jäljelle, kun ikkunat ja valikot otetaan pois? Ehkä huomio.', 'Seven answers to one question: what is left when windows and menus are taken away? Attention, perhaps.'),
+      x('Ympäristö kertoo, miksi näyttö näyttää siltä kuin näyttää. Laite, joka mukautuu perustelematta, olisi vain arvaamaton.', 'Ympäristö explains why the display looks the way it does. A device that adapts without giving reasons would only be unpredictable.'),
+      x('Piirretty ele on kaunis, kunnes käsi vapisee. Onneksi samat teot löytyvät yhä napeista.', 'A drawn gesture is beautiful until the hand trembles. Luckily the same actions are still there as buttons.'),
+      x('Sisältö on esimerkkiä, joten kukaan ei ole vielä tehnyt täällä oikeaa työpäivää. Kumpi väsyttää enemmän, valikko vai kiertorata?', 'The content is an example, so nobody has done a real working day here yet. Which is more tiring, a menu or an orbit?'),
+      x('Repossa on valmis tulos mutta ei lähdekoodia. Tulevaisuuden voi nähdä, mutta sen rakentamista ei voi vielä oppia.', 'The repo has the finished result but not the source code. You can see the future, but you cannot learn how it was built yet.') ] },
 };
 
 // Osioiden omat repliikit klikkauksille. Osion esittely tulee POINTS-listasta (content.ts).
@@ -506,7 +524,7 @@ export const SECTION_COMMENTS: Record<string, Comments> = {
       x('Etusivu on kynnys. Hyvä kynnys on matala, mutta sen yli astuessa huomaa tulleensa jonnekin.', 'A front page is a threshold. A good one is low, but you notice you have arrived somewhere.') ] },
   top5: {
     loiste: [
-      x('Viisi suosikkia. Muut kolmekymmentä sanovat, etteivät välitä, mutta äänensävystä kuulee.', 'Five favourites. The other thirty say they do not mind, but you can hear it in their voice.'),
+      x('Viisi suosikkia. Muut kolmekymmentäyksi sanovat, etteivät välitä, mutta äänensävystä kuulee.', 'Five favourites. The other thirty say they do not mind, but you can hear it in their voice.'),
       x('Pyysin päästä listalle kuudenneksi. Minulle selitettiin, mitä ”top 5” tarkoittaa.', 'I asked to be sixth on the list. They explained to me what “top 5” means.'),
       x('Palkintokorokkeella on viisi porrasta. Kukaan ei ole pudonnut, mutta minä seuraan tilannetta.', 'The podium has five steps. Nobody has fallen off, but I am monitoring the situation.') ],
     hionta: [
@@ -519,7 +537,7 @@ export const SECTION_COMMENTS: Record<string, Comments> = {
       x('Listalta puuttuu projekti, joka tehtiin tunnissa lapsen kanssa. Kaavalla se on lopussa, minun listallani kärjessä.', 'The list lacks the project made in an hour with a child. By the formula it is near the bottom; on my list it is at the top.') ] },
   projektit: {
     loiste: [
-      x('Kolmekymmentäviisi projektia. Toiset keräävät postimerkkejä, mutta niitä ei tarvitse päivittää.', 'Thirty-five projects. Some people collect stamps, but stamps never need updating.'),
+      x('Kolmekymmentäkuusi projektia. Toiset keräävät postimerkkejä, mutta niitä ei tarvitse päivittää.', 'Thirty-six projects. Some people collect stamps, but stamps never need updating.'),
       x('Joukossa on peli, terapeutti, pankkiiri ja planeetta. Kuin huono vitsi, joka alkaa baarissa.', 'There is a game, a therapist, a bookmaker and a planet. Like a bad joke that starts in a bar.'),
       x('Uusimmat tulokkaat ovat Ihanus, Nekapool ja Koodikoulu. Olkaa kilttejä, ne jännittävät.', 'The newest arrivals are Ihanus, Nekapool and Koodikoulu. Be kind, they are nervous.') ],
     hionta: [
@@ -553,7 +571,7 @@ export const SECTION_COMMENTS: Record<string, Comments> = {
       x('Hyvässä kysymyksessä on kolme osaa: mitä haluat, mihin mennessä ja mitä olet jo kokeillut.', 'A good question has three parts: what you want, by when and what you have already tried.'),
       x('Voit valita valmiiksi projektin, jota viesti koskee. Se säästää yhden viestin molemmilta.', 'You can pick the project your message is about. That saves both of you one message.') ],
     kirkkaus: [
-      x('Kolmekymmentäviisi projektia on pitkä monologi. Tästä alkaa se osa, jossa joku vastaa.', 'Thirty-five projects make a long monologue. This is where someone answers.'),
+      x('Kolmekymmentäkuusi projektia on pitkä monologi. Tästä alkaa se osa, jossa joku vastaa.', 'Thirty-six projects make a long monologue. This is where someone answers.'),
       x('Paras yhteydenotto on usein eri mieltä. Siitä oppii enemmän kuin kiitoksesta.', 'The best message often disagrees. You learn more from it than from praise.'),
       x('Mikä sinulta jäi puuttumaan tältä sivulta? Se olisi arvokkain viesti.', 'What did you miss on this page? That would be the most valuable message of all.') ] },
 };

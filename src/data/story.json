@@ -1,5 +1,5 @@
 {
- "total": 3343,
+ "total": 3406,
  "months": [
   67,
   6,
@@ -22,7 +22,7 @@
   613,
   616,
   563,
-  371
+  434
  ],
  "chapters": [
   {
@@ -139,12 +139,12 @@
    },
    "paras": {
     "fi": [
-     "Toni1.0, Glow ja SpotifyPlaylistTherapist alkoivat samana päivänä 3.8.2026. Toni1.0:sta tuli koko historian suurin repo (948 commitia, joista marraskuun jälkeiset 292 ovat ajastetun botin).",
+     "Toni1.0, Glow ja SpotifyPlaylistTherapist alkoivat samana päivänä 3.8.2026. Toni1.0:sta tuli koko historian suurin repo (958 commitia, joista marraskuun jälkeiset 302 ovat ajastetun botin).",
      "Harakka toi Cloudflare Workerin, R2:n ja ensimmäisen tuotanto-osoitteen. Eldritch kirjoitettiin uudelleen monorepona: WCAG 2.2 AA, mobiili-ensin Playwright ja Claude Code. Sen claude.md:tä on muutettu vähintään 100 kertaa.",
      "Syyskuussa tehtiin 613 committia, ja mukaan tulivat BandRock ja Koodikoulu, jossa tekoälymentori suunnittelee oppitunnit."
     ],
     "en": [
-     "Toni1.0, Glow and SpotifyPlaylistTherapist all started on 3 August 2026. Toni1.0 became the largest repo in the whole history (948 commits, and the 292 since November are by a scheduled bot).",
+     "Toni1.0, Glow and SpotifyPlaylistTherapist all started on 3 August 2026. Toni1.0 became the largest repo in the whole history (958 commits, and the 302 since November are by a scheduled bot).",
      "Harakka brought a Cloudflare Worker, R2 and the first production address. Eldritch was rewritten as a monorepo: WCAG 2.2 AA, mobile-first Playwright and Claude Code. Its claude.md has been changed at least 100 times.",
      "September saw 613 commits, and BandRock joined, as did Koodikoulu, where an AI mentor plans the lessons."
     ]
@@ -168,12 +168,12 @@
     "fi": [
      "Lokakuu on historian kiireisin kuukausi (616 committia). Neljä uutta projektia alkoi viikon sisällä: Lihastohtori (React Three Fiber ja glTF-putki), Vaihtokaupat (Worker ja R2, axe-testit), Nekapool 2 (joukkueen kotisivu, live-pöytäkirja ntfy.sh:n kautta) ja GlobeCiv3, sarjan kolmas versio.",
      "Marraskuussa tämä sivu sai uuden ilmeen, AI-Koulu kirjoitettiin uusiksi ja käännettiin englanniksi, ja alkoi Ihanus1.0, vakioveikkauksen arvomoottori ja Toni1.0:n sisarprojekti. GlobeCiv3 sai viiden tekoälyagentin tiimin, joka on nimetty sumerilaisten jumalien mukaan.",
-     "Joulukuussa Eldritchistä tuli myös Android-sovellus (Capacitor), ja GlobeCiv3:n keksintöpuu ylsi teollisuusaikaan. Osa loppuvuoden commiteista on ajastettujen bottien tekemiä: ne hakevat ottelut, kertoimet ja sarjataulukot, kun muut nukkuvat."
+     "Joulukuussa Eldritchistä tuli myös Android-sovellus (Capacitor), ja GlobeCiv3:n keksintöpuu ylsi atomiaikaan. Jouluviikolla syntyi Käli 2030: seitsemän 3D-konseptia siitä, miltä käyttöliittymä voisi tuntua vuonna 2030. Osa loppuvuoden commiteista on ajastettujen bottien tekemiä: ne hakevat ottelut, kertoimet ja sarjataulukot, kun muut nukkuvat."
     ],
     "en": [
      "October is the busiest month in the history (616 commits). Four new projects started within a week: Lihastohtori (React Three Fiber and a glTF pipeline), Vaihtokaupat (Worker and R2, axe tests), Nekapool 2 (a team’s home page with a live score sheet over ntfy.sh) and GlobeCiv3, the third version of the series.",
      "In November this site got a new look, AI-Koulu was rewritten and translated into English, and Ihanus1.0 began: a value engine for football pools and a sister project to Toni1.0. GlobeCiv3 got a team of five AI agents named after Sumerian gods.",
-     "In December Eldritch also became an Android app (Capacitor), and GlobeCiv3’s science tree reached the industrial age. Some of the late-year commits were made by scheduled bots: they fetch matches, odds and league tables while everyone else sleeps."
+     "In December Eldritch also became an Android app (Capacitor), and GlobeCiv3’s science tree reached the atomic age. Christmas week brought Käli 2030: seven 3D concepts of how a user interface might feel in 2030. Some of the late-year commits were made by scheduled bots: they fetch matches, odds and league tables while everyone else sleeps."
     ]
    },
    "ai": {
@@ -281,8 +281,8 @@
    "repo": "AngelicWaves",
    "name": "AngelicWaves",
    "start": "2025-10-07",
-   "last": "2025-10-08",
-   "commits": 8,
+   "last": "2026-12-23",
+   "commits": 14,
    "one": {
     "fi": "Taajuusdetektori. Poistettiin portfoliosta 2.6.2026.",
     "en": "Frequency detector. Removed from the portfolio on 2 June 2026."
@@ -960,6 +960,10 @@
     {
      "id": "ihanus1-0",
      "date": "2026-11-09"
+    },
+    {
+     "id": "kali2030",
+     "date": "2026-12-23"
     }
    ],
    "note": {
@@ -1003,6 +1007,10 @@
     {
      "id": "3dihminen",
      "date": "2026-10-04"
+    },
+    {
+     "id": "kali2030",
+     "date": "2026-12-23"
     }
    ],
    "note": {
@@ -1050,6 +1058,10 @@
     {
      "id": "ihanus1-0",
      "date": "2026-11-09"
+    },
+    {
+     "id": "kali2030",
+     "date": "2026-12-23"
     }
    ],
    "note": {
@@ -1139,6 +1151,10 @@
     {
      "id": "globeciv3",
      "date": "2026-10-09"
+    },
+    {
+     "id": "kali2030",
+     "date": "2026-12-23"
     }
    ],
    "note": {
@@ -1468,5 +1484,5 @@
    }
   }
  ],
- "fetched": "2026-12-22"
+ "fetched": "2026-12-23"
 }

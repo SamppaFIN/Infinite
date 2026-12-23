@@ -226,7 +226,7 @@ const casts = [['if-space', null], ['if-winter', 'bird'], ['if-christmas', 'elf'
                         <span class="ac-score mono">{p.top ? `Top 5 · ${p.score} ${ui.pts}` : `${p.score} ${ui.pts}`}</span>
                       </div>
                       <p class="ac-one">{p.one[lang]}</p>
-                      <p class="ac-meta mono">{mm(p.start)} · {nf(p.commits)} {ui.commits}{p.pair ? ` · ${p.pair.split(' · ').pop()}` : ''}</p>
+                      <p class="ac-meta mono">{mm(p.start)} · {nf(p.commits)} {p.commits === 1 ? ui.commit1 : ui.commits}{p.pair ? ` · ${p.pair.split(' · ').pop()}` : ''}</p>
                       <p class="ac-tags">{p.tags.map((x, j) => <>{j ? ' · ' : ''}<span data-t={x}>{label(x)}</span></>)}</p>
                       <div class="ac-links">
                         <button type="button" class="link-btn" data-project={p.id} aria-haspopup="dialog">{ui.analysis}<span class="sr-only">: {p.name}</span></button>

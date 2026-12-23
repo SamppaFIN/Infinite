@@ -476,7 +476,7 @@ void main(){
             o.s != null ? el('span', { class: 'mono score', text: 's = ' + fmt2(o.s) }) : null),
           o.heading === false ? null : el('h' + (lv - 1), { text: p.name }),
           el('p', { class: 'pc-one', text: p.one }),
-          el('p', { class: 'mono small muted', text: `${T.start} ${fdate(p.start)} · ${T.lastCommit} ${fdate(p.last)} · ${nf(p.commits)} ${T.commits}` }),
+          el('p', { class: 'mono small muted', text: `${T.start} ${fdate(p.start)} · ${T.lastCommit} ${fdate(p.last)} · ${nf(p.commits)} ${p.commits === 1 ? T.commit1 : T.commits}` }),
           el('div', { class: 'row' }, p.demo ? el('a', { class: 'btn sm primary', href: p.demo, text: T.demo }) : null, el('a', { class: 'btn sm', href: p.code, text: T.code })))),
       el('section', { class: 'pc-an' },
         el(H, {}, T.analysis, ' ', el('span', { class: 'note', text: '· ' + T.analysisNote })),

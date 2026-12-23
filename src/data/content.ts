@@ -1,10 +1,10 @@
-// Sivun tekstit ja rakenne kahdella kielellä. Faktat: docs/poc-vaihe-1-2.md ja docs/design/*.json (haettu 2026-12-22).
+// Sivun tekstit ja rakenne kahdella kielellä. Faktat: docs/poc-vaihe-1-2.md ja docs/design/*.json (haettu 2026-12-23).
 export type Lang = 'fi' | 'en';
 type L10n = Record<Lang, string>;
 
 export const SITE = 'https://samppafin.github.io';
 export const BASE = '/Infinite';
-export const FETCHED = '2026-12-22';
+export const FETCHED = '2026-12-23';
 
 export const TAGS: { id: string; dim: 'purpose' | 'tech' | 'ai'; label: L10n }[] = [
   { id: 'p-peli', dim: 'purpose', label: { fi: 'Pelit ja simulaatiot', en: 'Games and simulations' } },
@@ -39,18 +39,19 @@ export const SOURCES: Record<string, L10n> = {
 export const SECTIONS: { id: string; nav: L10n; summary: L10n; status: 'new' | 'updated' }[] = [
   { id: 'etusivu', nav: { fi: 'Etusivu', en: 'Home' }, summary: { fi: 'Talvimaisema ja siniset revontulet, nimi ja kaksi toimintoa.', en: 'A winter landscape with blue auroras, the name and two actions.' }, status: 'updated' },
   { id: 'top5', nav: { fi: 'Top 5', en: 'Top 5' }, summary: { fi: 'Viisi valittua projektia tuloksineen ja AI-avustajineen.', en: 'Five selected projects with results and AI assistants.' }, status: 'updated' },
-  { id: 'projektit', nav: { fi: 'Projektit', en: 'Projects' }, summary: { fi: 'Kaikki 35 projektia tarinana kuudessa luvussa. Rajaa luvulla tai aiheella.', en: 'All 35 projects as a story in six chapters. Narrow down by chapter or topic.' }, status: 'new' },
+  { id: 'projektit', nav: { fi: 'Projektit', en: 'Projects' }, summary: { fi: 'Kaikki 36 projektia tarinana kuudessa luvussa. Rajaa luvulla tai aiheella.', en: 'All 36 projects as a story in six chapters. Narrow down by chapter or topic.' }, status: 'new' },
   { id: 'teknologiat', nav: { fi: 'Teknologiat', en: 'Technologies' }, summary: { fi: 'Mitattu kieli- ja kirjastojakauma.', en: 'Measured language and library breakdown.' }, status: 'new' },
   { id: 'yhteys', nav: { fi: 'Yhteys', en: 'Contact' }, summary: { fi: 'Yhteydenotto sähköpostilla tai WhatsAppilla sekä GitHub-profiili.', en: 'Contact by email or WhatsApp, and the GitHub profile.' }, status: 'new' },
 ];
 
 export const LANGS = [
-  { name: 'TypeScript', pct: 51.3, repos: 15 }, { name: 'HTML', pct: 19.9, repos: 31 }, { name: 'JavaScript', pct: 19.4, repos: 29 },
+  { name: 'TypeScript', pct: 51.3, repos: 15 }, { name: 'HTML', pct: 19.9, repos: 32 }, { name: 'JavaScript', pct: 19.4, repos: 29 },
   { name: 'CSS', pct: 3.8, repos: 21 }, { name: 'Python', pct: 2.5, repos: 6 },
 ];
+// Käli 2030:n kirjastot ovat README:stä, koska repossa on vain valmis build
 export const LIBS = [
-  { name: 'Vitest', n: 10 }, { name: 'Playwright', n: 10 }, { name: 'React', n: 7 }, { name: 'Vite', n: 6 }, { name: 'Cloudflare Workers', n: 5 },
-  { name: 'Zustand', n: 4 }, { name: 'Tailwind CSS', n: 4 }, { name: 'Three.js', n: 4 }, { name: 'Supabase', n: 3 },
+  { name: 'Vitest', n: 10 }, { name: 'Playwright', n: 10 }, { name: 'React', n: 8 }, { name: 'Vite', n: 7 }, { name: 'Cloudflare Workers', n: 5 },
+  { name: 'Three.js', n: 5 }, { name: 'Zustand', n: 4 }, { name: 'Tailwind CSS', n: 4 }, { name: 'Supabase', n: 3 },
 ];
 // Loppuvuoden 2026 uudet kirjastot ja palvelut: ensimmäinen käyttö package.jsonin ja git-historian mukaan
 export const NEWLIBS: { name: string; since: string; project: string; what: L10n }[] = [
@@ -62,9 +63,9 @@ export const NEWLIBS: { name: string; since: string; project: string; what: L10n
 
 export const SEO: Record<Lang, { title: string; description: string; locale: string; path: string }> = {
   fi: { title: 'Infinite – projektit, tekniikat ja AI-kokeilut', path: '/Infinite/', locale: 'fi_FI',
-    description: 'Infiniten 35 julkista projektia: oma top 5 ja kaikkien projektien tarina kuudessa luvussa. Pelejä, 3D:tä, dataa ja tekoälyavusteista kehitystä.' },
+    description: 'Infiniten 36 julkista projektia: oma top 5 ja kaikkien projektien tarina kuudessa luvussa. Pelejä, 3D:tä, dataa ja tekoälyavusteista kehitystä.' },
   en: { title: 'Infinite – projects, techniques and AI experiments', path: '/Infinite/en/', locale: 'en_US',
-    description: 'Infinite’s 35 public projects: a top 5 and the story of every project in six chapters. Games, 3D, data and AI-assisted development.' },
+    description: 'Infinite’s 36 public projects: a top 5 and the story of every project in six chapters. Games, 3D, data and AI-assisted development.' },
 };
 // Inventaarion vanhat URLit (docs/poc-vaihe-1-2.md, osio 1.1). GitHub Pages ei lähetä 301:tä, joten ankkurit ohjataan skriptillä.
 export const REDIRECTS: { from: string; to: string }[] = [
@@ -106,12 +107,12 @@ export const PERSONAS: Record<string, { name: string; role: L10n; bio: L10n; bir
 const l = (who: Line['who'], fi: string, en: string): Line => ({ who, text: { fi, en } });
 // Heron keskustelu: tekniikkarepliikki ja liikerepliikki vaihtuvat teeman mukaan
 const heroLines = (tech: Line, move: Line) => [
-  l('loiste', 'Tervetuloa. Tarjolla on 35 projektia. Laskin ne kahdesti, koska ensimmäisellä kerralla jäin pelaamaan yhtä.', 'Welcome. There are 35 projects on offer. I counted them twice, because the first time I got stuck playing one.'), tech,
+  l('loiste', 'Tervetuloa. Tarjolla on 36 projektia. Laskin ne kahdesti, koska ensimmäisellä kerralla jäin pelaamaan yhtä.', 'Welcome. There are 36 projects on offer. I counted them twice, because the first time I got stuck playing one.'), tech,
   l('kirkkaus', 'Projektit alkavat maaliskuusta 2025, mutta takana on yli 30 vuotta ohjelmointia. Uusi alku on usein vanhaa kokemusta uusilla työkaluilla.', 'The projects start in March 2025, but there are more than 30 years of programming behind them. A new beginning is often old experience with new tools.'), move,
   l('hionta', 'Seuraamme kohtaa, jota osoitat tai joka on näkymän keskellä. Klikkaa ketä tahansa meistä, niin kuulet uuden kommentin.', 'We follow the part you point at or the one in the middle of the view. Click any of us to hear a new comment.')];
 // Esittelyn loppu on sama kaikille joukoille
 const welcomeRest = [
-  l('loiste', 'Ylimpänä on Infiniten oma top 5, ja sen alla kaikki 35 projektia kuudessa luvussa. Se on kuin sarja, mutta kukaan ei kuole. Paitsi RogueRebornissa.', 'At the top is Infinite’s own top 5, and below it all 35 projects in six chapters. It is like a series, but nobody dies. Except in RogueReborn.'),
+  l('loiste', 'Ylimpänä on Infiniten oma top 5, ja sen alla kaikki 36 projektia kuudessa luvussa. Se on kuin sarja, mutta kukaan ei kuole. Paitsi RogueRebornissa.', 'At the top is Infinite’s own top 5, and below it all 36 projects in six chapters. It is like a series, but nobody dies. Except in RogueReborn.'),
   l('hionta', 'Teknologiat-osio kertoo mitatut kielet ja kirjastot. Yhteys-osiosta voit lähettää viestin sähköpostilla tai WhatsAppissa.', 'The Technologies section shows the measured languages and libraries. From the Contact section you can send a message by email or WhatsApp.'),
   l('kirkkaus', 'Osoita korttia, niin tulemme sen luo. Klikkaa meitä, niin kuulet lisää, sillä samasta asiasta voi aina olla kolmea mieltä.', 'Point at a card and we will come to it. Click us to hear more, for there are always three ways to see the same thing.') ];
 // Osioiden esittelyt ensikäynnille. Projektien, osioiden ja hahmojen muut repliikit ovat comments.ts:ssä.
@@ -156,12 +157,12 @@ export const POINTS: { id: string; label: L10n; lines: Line[] }[] = [
     l('kirkkaus', 'Valinta ei seuraa pisteitä: Infinite nosti AI-Koulun kärkeen, kun se oli pisteissä sijalla 16. Nyt sillä on 99 pistettä, yksi vähemmän kuin Eldritchillä ja GlobeCiv3:lla.', 'The pick does not follow the scores: Infinite put AI-Koulu first when it was 16th by score. Now it has 99 points, one less than Eldritch and GlobeCiv3.'),
     l('loiste', 'Eli sydän ohitti kaavan. Niin käy myös karkkihyllyllä. Vie osoitin kortin päälle, niin kerromme siitä lisää.', 'So the heart overtook the formula. The same happens at the candy shelf. Move the pointer over a card and we will tell you more.') ] },
   { id: 'projektit', label: { fi: 'Projektit', en: 'Projects' }, lines: [
-    l('loiste', 'Tässä ovat kaikki 35 projektia tarinana: kuusi lukua ja yllättävän monta planeettaa.', 'Here are all 35 projects as a story: six chapters and surprisingly many planets.'),
+    l('loiste', 'Tässä ovat kaikki 36 projektia tarinana: kuusi lukua ja yllättävän monta planeettaa.', 'Here are all 36 projects as a story: six chapters and surprisingly many planets.'),
     l('hionta', 'Avaa luku, niin näet sen tarinan ja projektit. Rajaa aiheella -painikkeen takana jokaisen valitun aiheen pitää osua, ja painikkeen luku kertoo etukäteen, montako projektia jää.', 'Open a chapter to see its story and projects. Behind the Filter by topic button every chosen topic must match, and the number on each button tells in advance how many projects remain.'),
     l('kirkkaus', 'Aikajärjestys kertoo enemmän kuin pisteet: näet, mistä aloitettiin ja mihin on päädytty.', 'Time order says more than scores: you see where it started and where it has got to.'),
     l('loiste', 'Osoita korttia, niin tulemme paikalle. Olemme kuin kokkikutsujen vieraat: kutsu yksi, saat kolme mielipidettä.', 'Point at a card and we will come over. We are like dinner guests: invite one, get three opinions.') ] },
   { id: 'teknologiat', label: { fi: 'Teknologiat', en: 'Technologies' }, lines: [
-    l('loiste', 'Tässä on mitattu, mitä 35 reposta löytyy. Kahvin osuutta ei saatu mitattua, joten tulos on alakanttiin.', 'Here is a measurement of what is in 35 repos. The share of coffee could not be measured, so the result is on the low side.'),
+    l('loiste', 'Tässä on mitattu, mitä 36 reposta löytyy. Kahvin osuutta ei saatu mitattua, joten tulos on alakanttiin.', 'Here is a measurement of what is in 36 repos. The share of coffee could not be measured, so the result is on the low side.'),
     l('hionta', 'TypeScriptiä on 51 % koodista, ja Vitest ja Playwright ovat käytetyimmät kirjastot.', 'TypeScript is 51 % of the code, and Vitest and Playwright are the most used libraries.'),
     l('kirkkaus', 'Koodin määrä ei ole osaamisen mitta. HTML-osuutta kasvattavat isot yksittäiset sivut.', 'Amount of code is not a measure of skill. Large single pages inflate the HTML share.'),
     l('loiste', 'Uusimmat tulokkaat ovat omassa listassaan. Ne ovat siinä iässä, että päivitykset tuntuvat vielä kivoilta.', 'The newest arrivals have a list of their own. They are at the age when updates still feel nice.') ] },
@@ -186,8 +187,8 @@ export const TECH: Record<string, Note> = {
     formula: { fi: '--rim = atan2(y − c_y, x − c_x) + 90°\nkallistus = clamp(Δ / (koko/2), −1, 1) · 2°', en: '--rim = atan2(y − c_y, x − c_x) + 90°\ntilt = clamp(Δ / (size/2), −1, 1) · 2°' },
     why: { fi: 'Hienovarainen metalli korostaa kortin rajaa kilpailematta sisällön kanssa. @property tekee kulman interpoloinnista sileän.', en: 'A subtle metal edge marks the card boundary without competing with the content. @property makes the angle interpolate smoothly.' } },
   finder: { title: { fi: 'Projektit ja tarina', en: 'Projects and story' },
-    technique: { fi: 'Kaikki 35 projektia ovat yhdessä listassa luvuittain aikajärjestyksessä. Luku ja aiheet rajaavat samaa listaa: projektin pitää kuulua valittuun lukuun ja osua jokaiseen valittuun aiheeseen. Jokainen luku- ja aihepainike näyttää, montako projektia valinnan jälkeen jäisi, ja nollan painikkeet ovat pois käytöstä, joten tulos ei voi jäädä tyhjäksi. Luvut ovat suljettavia otsikoita, joissa näkyvät projektien nimet, ja aiheet ovat Rajaa aiheella -painikkeen takana. Rajaus avaa luvut, joissa on osumia. Aikajanan palkit ovat kaikkien julkisten repojen commitit kuukaudessa, ja valittu luku korostuu.',
-      en: 'All 35 projects are in one list, by chapter in time order. The chapter and the topics narrow the same list: a project must belong to the chosen chapter and match every chosen topic. Every chapter and topic button shows how many projects would remain after choosing it, and buttons at zero are disabled, so the result can never be empty. The chapters are collapsible headings that list the project names, and the topics sit behind the Filter by topic button. Filtering opens the chapters that have matches. The timeline bars are the commits per month across all public repos, and the chosen chapter is highlighted.' },
+    technique: { fi: 'Kaikki 36 projektia ovat yhdessä listassa luvuittain aikajärjestyksessä. Luku ja aiheet rajaavat samaa listaa: projektin pitää kuulua valittuun lukuun ja osua jokaiseen valittuun aiheeseen. Jokainen luku- ja aihepainike näyttää, montako projektia valinnan jälkeen jäisi, ja nollan painikkeet ovat pois käytöstä, joten tulos ei voi jäädä tyhjäksi. Luvut ovat suljettavia otsikoita, joissa näkyvät projektien nimet, ja aiheet ovat Rajaa aiheella -painikkeen takana. Rajaus avaa luvut, joissa on osumia. Aikajanan palkit ovat kaikkien julkisten repojen commitit kuukaudessa, ja valittu luku korostuu.',
+      en: 'All 36 projects are in one list, by chapter in time order. The chapter and the topics narrow the same list: a project must belong to the chosen chapter and match every chosen topic. Every chapter and topic button shows how many projects would remain after choosing it, and buttons at zero are disabled, so the result can never be empty. The chapters are collapsible headings that list the project names, and the topics sit behind the Filter by topic button. Filtering opens the chapters that have matches. The timeline bars are the commits per month across all public repos, and the chosen chapter is highlighted.' },
     formula: { fi: 'näkyy(c) = (luku = kaikki ∨ luku(c) = luku) ∧ V ⊆ T_c\nmäärä(t) = |{c : näkyy(c) ∧ t ∈ T_c}|\npalkki: x = (kuukausi + 0,2) / 22 · korkeus = commitit / max(commitit) · 72 px',
       en: 'visible(c) = (chapter = all ∨ chapter(c) = chapter) ∧ V ⊆ T_c\ncount(t) = |{c : visible(c) ∧ t ∈ T_c}|\nbar: x = (month + 0.2) / 22 · height = commits / max(commits) · 72 px' },
     why: { fi: 'Yksi lista korvaa erillisen haun, tarinan ja arkiston: saman kortin löytää ajan tai aiheen kautta. Ja-ehto on helppo ennustaa, ja painikkeiden määrät kertovat etukäteen, mitä valinta tekee. Repon luontipäivä harhauttaa (WebShop luotiin 10/2025, mutta työ tehtiin 06/2026), joten järjestys perustuu ensimmäiseen committiin.',
@@ -284,7 +285,7 @@ export const UI: Record<Lang, Record<string, string>> = {
     skip: 'Siirry sisältöön', navLabel: 'Osiot', map: 'Kartta', theme: 'Teema', themeDark: 'Titaani', themeLight: 'Timantti', themeWinter: 'Talvi', themeChristmas: 'Joulu', themeKekri: 'Kekri',
     castDark: 'madot · tumma', castLight: 'madot · vaalea', castWinter: 'linnut · oletus', castChristmas: 'tontut', castKekri: 'haamut', seo: 'SEO',
     langSwitch: 'EN', langSwitchLabel: 'In English', close: 'Sulje',
-    heroEyebrow: 'Taiteilijanimi · 35 julkista projektia', heroTagline: 'Tutkin tekoälyavusteisen kehityksen rajoja.',
+    heroEyebrow: 'Taiteilijanimi · 36 julkista projektia', heroTagline: 'Tutkin tekoälyavusteisen kehityksen rajoja.',
     heroText: 'Pelejä, 3D:tä, dataa ja yhteisöpalveluita maaliskuusta 2025 alkaen. Kahdessakymmenessä repossa on agenttitiedosto, joka antaa AI-avustajalle ohjeet ja yleensä myös nimen.',
     heroCta: 'Etsi projekti', heroGithub: 'GitHub-profiili', heroCanvas: 'Talvimaisema: siniset revontulet, lumiset tunturit, jäätynyt järvi ja leijuvat lumihiutaleet',
     heroCanvasXmas: 'Jouluyö: joulutähti, lumiset tunturit, punainen mökki, valot rantakuusissa ja lumilyhdyt jäätyneen järven rannalla',
@@ -292,25 +293,25 @@ export const UI: Record<Lang, Record<string, string>> = {
     techHero: 'tech · talvimaisema ja revontulet', techRim: 'tech · lasi ja metallireuna', techFinder: 'tech · luvut, aiheet ja aikajana',
     techPersonas: 'tech · avaruusmadot ja huomiokenttä', techBirds: 'tech · talvilinnut ja huomiokenttä', techElves: 'tech · tontut ja huomiokenttä', techGhosts: 'tech · haamut ja huomiokenttä', techHeroXmas: 'tech · jouluyö ja joulutähti', techHeroKekri: 'tech · kekriyö ja kuu', scapeCss: 'tausta · CSS clip-path', scapeMeteor: 'tausta · canvas-meteorit', scapeFlow: 'tausta · virtauskenttä', scapeEclipse: 'tausta · @property', techMap: 'tech · hiukkaset', techSeo: 'tech · SEO',
     top5Title: 'Oma top 5',
-    top5Sub: 'Infiniten oma valinta 35 projektista. Pisteet kertovat mitatun kunnon: tuoreus, laajuus, toimiva demo, testit, README ja kesto.',
+    top5Sub: 'Infiniten oma valinta 36 projektista. Pisteet kertovat mitatun kunnon: tuoreus, laajuus, toimiva demo, testit, README ja kesto.',
     openReview: 'Arvio ja suositukset', review: 'Arvio', reviewNote: 'päätelty lähteistä', recs: 'Suositukset', recNote: 'ehdotus',
     scoreTitle: 'Pisteet', pR: 'Tuoreus', pL: 'Laajuus', pD: 'Demo', pDoc: 'README', pT: 'Testit', pK: 'Kesto', verdictNote: 'pisteiden mukaan',
     v1: 'Kärkityö', v2: 'Vahva', v3: 'Lupaava', v4: 'Kokeilu', v5: 'Luonnos', matched: 'Osuneet tagit', allTags: 'Tagit ja perustelut',
     projectCard: 'Projektikortti',
     purpose: 'Käyttö', technology: 'Tekniikka', ai: 'AI-avustaja', result: 'Tulos', noResult: 'ei lähteessä', demo: 'Avaa demo', code: 'Lähdekoodi', pts: 'p',
-    finderTitle: 'Projektit ja Infiniten tarina', finderSub: 'Kaikki 35 projektia kuudessa luvussa aikajärjestyksessä. Avaa luku, niin näet sen tarinan ja projektit. Luvun tai aiheen valinta rajaa listaa, ja painikkeen luku kertoo, montako projektia jää.', topics: 'Rajaa aiheella', topicsSel: 'valittu', commitsAll: 'commitia kaikissa julkisissa repoissa',
+    finderTitle: 'Projektit ja Infiniten tarina', finderSub: 'Kaikki 36 projektia kuudessa luvussa aikajärjestyksessä. Avaa luku, niin näet sen tarinan ja projektit. Luvun tai aiheen valinta rajaa listaa, ja painikkeen luku kertoo, montako projektia jää.', topics: 'Rajaa aiheella', topicsSel: 'valittu', commitsAll: 'commitia kaikissa julkisissa repoissa',
     dimPurpose: 'Käyttötarkoitus', dimTech: 'Teknologia', dimAi: 'AI-puoli', clear: 'Näytä kaikki',
     finderNone: 'kaikki luvut ja aiheet', finderNoMatch: 'Yksikään projekti ei osu valintaan.', allChapters: 'Kaikki luvut', readMore: 'Lue luvusta lisää',
     ftlLabel: 'Aikajana 03/2025–12/2026: palkit ovat kaikkien julkisten repojen commitit kuukaudessa. Valittu luku korostuu.',
-    projects: 'projektia', storyEyebrow: 'Tarina · 03/2025–12/2026', chapters: 'Luvut', commits: 'commitia', newHere: 'Uutta tässä luvussa', gModel: 'AI-mallit ja alustat',
+    projects: 'projektia', storyEyebrow: 'Tarina · 03/2025–12/2026', chapters: 'Luvut', commits: 'commitia', commit1: 'commit', newHere: 'Uutta tässä luvussa', gModel: 'AI-mallit ja alustat',
     legendTop: 'Top 5', legendPort: 'Portfoliossa', legendOther: 'Ei portfoliossa', legendThread: 'Sarja tai yhteys',
     statusTop: 'Top 5 · sija', statusPort: 'Portfoliossa', statusOther: 'Ei portfoliossa', start: 'Aloitus', lastCommit: 'viimeisin commit',
     firstHere: 'Ensimmäistä kertaa tässä', pair: 'AI-avustaja', agentFile: 'agenttitiedosto', edits: 'muutosta', series: 'Sarja', pickDot: 'Valitse piste aikajanalta.',
-    storySources: 'Lähteet: kaikkien 46 repon git-historia (tekijän päiväys, kaikki haarat), GitHub API, package.json:t, README:t ja agenttitiedostojen ensimmäiset commitit. Projektin paikka on sen ensimmäinen commit, ja AI-mallit tulevat agenttitiedostoista. Ensimmäinen commit ei ole oppimispäivä (päätelty).',
+    storySources: 'Lähteet: kaikkien 47 repon git-historia (tekijän päiväys, kaikki haarat), GitHub API, package.json:t, README:t ja agenttitiedostojen ensimmäiset commitit. Projektin paikka on sen ensimmäinen commit, ja AI-mallit tulevat agenttitiedostoista. Ensimmäinen commit ei ole oppimispäivä (päätelty).',
     codeShort: 'Koodi',
-    techTitle: 'Teknologiat', techSub: 'Mitattu 35 repon kielitilastoista ja package.json-tiedostoista. Kyse ei ole itsearviosta.', langsTitle: 'Kielet, osuus koodista', libsTitle: 'Kirjastot ja alustat, repojen määrä', newLibsTitle: 'Uudet tulokkaat loppuvuonna 2026', repos: 'repoa',
+    techTitle: 'Teknologiat', techSub: 'Mitattu 36 repon kielitilastoista ja package.json- ja README-tiedostoista. Kyse ei ole itsearviosta.', langsTitle: 'Kielet, osuus koodista', libsTitle: 'Kirjastot ja alustat, repojen määrä', newLibsTitle: 'Uudet tulokkaat loppuvuonna 2026', repos: 'repoa',
     contactTitle: 'Yhteys', contactText: 'Kiinnostaako jokin projekti, tarvitsetko tekijää omaan ideaasi vai haluatko vain kysyä tekoälystä? Kaikki yhteydenotot ovat tervetulleita, niin kaupalliset kuin muutkin.', cPitchTitle: 'Mistä haluat jutella?', cReason: 'Aihe', cProject: 'Projekti (valinnainen)', cProjectNone: 'Ei mikään tietty', cName: 'Nimesi (valinnainen)', cMsg: 'Viesti', cMail: 'Lähetä sähköpostilla', cWa: 'Lähetä WhatsAppissa', cAsk: 'Kysy ensin neuvonantajilta', cNote: 'Lomake avaa sähköpostiohjelmasi tai WhatsAppin valmiiksi täytetyllä viestillä. Sivu ei tallenna eikä lähetä mitään itse.', cPending: 'Paikkamerkki · sähköpostiosoite ja WhatsApp-numero lisätään, kun Infinite vahvistaa ne.', cNeedMsg: 'Kirjoita ensin viesti.', cOpened: 'Viesti avattiin valitsemassasi sovelluksessa.',
-    footerSources: 'Tiedot: GitHub API, git-historia, README:t, package.json:t ja agenttitiedostot, haettu 22.12.2026',
+    footerSources: 'Tiedot: GitHub API, git-historia, README:t, package.json:t ja agenttitiedostot, haettu 23.12.2026',
     crew: 'Neuvonantajat', log: 'Loki', hide: 'Piilota madot', show: 'Näytä madot', hideB: 'Piilota linnut', showB: 'Näytä linnut', hideE: 'Piilota tontut', showE: 'Näytä tontut', hideG: 'Piilota haamut', showG: 'Näytä haamut', logTitle: 'Keskusteluloki', logEmpty: 'Neuvonantajat eivät ole vielä puhuneet.', wormsTitle: 'Tapaa neuvonantajat', wormsHint: 'Klikkaa neuvonantajaa sivulla, niin kuulet uuden kommentin.', tellMore: 'kerro uusi kommentti',
    
     analysis: 'Neuvonantajien analyysi', analysisNote: 'tulkinta', aTech: 'Tekninen', aPhilo: 'Filosofinen', aFun: 'Hauska',
@@ -338,7 +339,7 @@ export const UI: Record<Lang, Record<string, string>> = {
     skip: 'Skip to content', navLabel: 'Sections', map: 'Map', theme: 'Theme', themeDark: 'Titanium', themeLight: 'Diamond', themeWinter: 'Winter', themeChristmas: 'Christmas', themeKekri: 'Kekri',
     castDark: 'worms · dark', castLight: 'worms · light', castWinter: 'birds · default', castChristmas: 'elves', castKekri: 'ghosts', seo: 'SEO',
     langSwitch: 'FI', langSwitchLabel: 'Suomeksi', close: 'Close',
-    heroEyebrow: 'Artist name · 35 public projects', heroTagline: 'Exploring the frontier of AI‑assisted development.',
+    heroEyebrow: 'Artist name · 36 public projects', heroTagline: 'Exploring the frontier of AI‑assisted development.',
     heroText: 'Games, 3D, data and community services since March 2025. Twenty repos have an agent file that gives the AI assistant instructions and usually a name too.',
     heroCta: 'Find a project', heroGithub: 'GitHub profile', heroCanvas: 'Winter landscape: blue auroras, snowy fells, a frozen lake and falling snowflakes',
     heroCanvasXmas: 'Christmas night: a Christmas star, snowy fells, a red cottage, lights in the shore spruces and snow lanterns by a frozen lake',
@@ -346,25 +347,25 @@ export const UI: Record<Lang, Record<string, string>> = {
     techHero: 'tech · winter landscape and auroras', techRim: 'tech · glass and metal rim', techFinder: 'tech · chapters, topics and timeline',
     techPersonas: 'tech · space worms and attention', techBirds: 'tech · winter birds and attention', techElves: 'tech · elves and attention', techGhosts: 'tech · ghosts and attention', techHeroXmas: 'tech · Christmas night and star', techHeroKekri: 'tech · Kekri night and moon', scapeCss: 'background · CSS clip-path', scapeMeteor: 'background · canvas meteors', scapeFlow: 'background · flow field', scapeEclipse: 'background · @property', techMap: 'tech · particles', techSeo: 'tech · SEO',
     top5Title: 'My top 5',
-    top5Sub: 'Infinite’s own pick of 35 projects. The score shows the measured condition: recency, size, a working demo, tests, README and duration.',
+    top5Sub: 'Infinite’s own pick of 36 projects. The score shows the measured condition: recency, size, a working demo, tests, README and duration.',
     openReview: 'Review and recommendations', review: 'Review', reviewNote: 'inferred from the sources', recs: 'Recommendations', recNote: 'suggestion',
     scoreTitle: 'Score', pR: 'Recency', pL: 'Size', pD: 'Demo', pDoc: 'README', pT: 'Tests', pK: 'Duration', verdictNote: 'by score',
     v1: 'Flagship', v2: 'Strong', v3: 'Promising', v4: 'Experiment', v5: 'Sketch', matched: 'Matching tags', allTags: 'Tags and evidence',
     projectCard: 'Project card',
     purpose: 'Purpose', technology: 'Technology', ai: 'AI assistant', result: 'Result', noResult: 'not in the sources', demo: 'Open demo', code: 'Source code', pts: 'pts',
-    finderTitle: 'Projects and the story of Infinite', finderSub: 'All 35 projects in six chapters, in time order. Open a chapter to see its story and projects. Picking a chapter or topic narrows the list, and the number on each button tells how many projects remain.', topics: 'Filter by topic', topicsSel: 'selected', commitsAll: 'commits across all public repos',
+    finderTitle: 'Projects and the story of Infinite', finderSub: 'All 36 projects in six chapters, in time order. Open a chapter to see its story and projects. Picking a chapter or topic narrows the list, and the number on each button tells how many projects remain.', topics: 'Filter by topic', topicsSel: 'selected', commitsAll: 'commits across all public repos',
     dimPurpose: 'Purpose', dimTech: 'Technology', dimAi: 'AI side', clear: 'Show all',
     finderNone: 'all chapters and topics', finderNoMatch: 'No project matches the selection.', allChapters: 'All chapters', readMore: 'Read more about this chapter',
     ftlLabel: 'Timeline 03/2025–12/2026: the bars are the commits per month across all public repos. The chosen chapter is highlighted.',
-    projects: 'projects', storyEyebrow: 'Story · 03/2025–12/2026', chapters: 'Chapters', commits: 'commits', newHere: 'New in this chapter', gModel: 'AI models and platforms',
+    projects: 'projects', storyEyebrow: 'Story · 03/2025–12/2026', chapters: 'Chapters', commits: 'commits', commit1: 'commit', newHere: 'New in this chapter', gModel: 'AI models and platforms',
     legendTop: 'Top 5', legendPort: 'In the portfolio', legendOther: 'Not in the portfolio', legendThread: 'Series or link',
     statusTop: 'Top 5 · rank', statusPort: 'In the portfolio', statusOther: 'Not in the portfolio', start: 'Start', lastCommit: 'last commit',
     firstHere: 'First used here', pair: 'AI assistant', agentFile: 'agent file', edits: 'edits', series: 'Series', pickDot: 'Pick a dot on the timeline.',
-    storySources: 'Sources: the git history of all 46 repos (author date, all branches), the GitHub API, package.json files, READMEs and the first commits of the agent files. A project’s place is its first commit, and the AI models come from the agent files. A first commit is not a learning date (inferred).',
+    storySources: 'Sources: the git history of all 47 repos (author date, all branches), the GitHub API, package.json files, READMEs and the first commits of the agent files. A project’s place is its first commit, and the AI models come from the agent files. A first commit is not a learning date (inferred).',
     codeShort: 'Code',
-    techTitle: 'Technologies', techSub: 'Measured from the language stats and package.json files of 35 repos. Not a self-assessment.', langsTitle: 'Languages, share of code', libsTitle: 'Libraries and platforms, number of repos', newLibsTitle: 'New arrivals in late 2026', repos: 'repos',
+    techTitle: 'Technologies', techSub: 'Measured from the language stats, package.json files and READMEs of 36 repos. Not a self-assessment.', langsTitle: 'Languages, share of code', libsTitle: 'Libraries and platforms, number of repos', newLibsTitle: 'New arrivals in late 2026', repos: 'repos',
     contactTitle: 'Contact', contactText: 'Interested in a project, looking for someone to build your idea, or just want to ask about AI? Every message is welcome, commercial or not.', cPitchTitle: 'What would you like to talk about?', cReason: 'Topic', cProject: 'Project (optional)', cProjectNone: 'None in particular', cName: 'Your name (optional)', cMsg: 'Message', cMail: 'Send by email', cWa: 'Send on WhatsApp', cAsk: 'Ask the advisors first', cNote: 'The form opens your email app or WhatsApp with the message filled in. The page itself stores and sends nothing.', cPending: 'Placeholder · the email address and WhatsApp number will be added once Infinite confirms them.', cNeedMsg: 'Write a message first.', cOpened: 'The message was opened in the app you chose.',
-    footerSources: 'Data: GitHub API, git history, READMEs, package.json files and agent files, fetched 22 Dec 2026',
+    footerSources: 'Data: GitHub API, git history, READMEs, package.json files and agent files, fetched 23 Dec 2026',
     crew: 'Advisors', log: 'Log', hide: 'Hide the worms', show: 'Show the worms', hideB: 'Hide the birds', showB: 'Show the birds', hideE: 'Hide the elves', showE: 'Show the elves', hideG: 'Hide the ghosts', showG: 'Show the ghosts', logTitle: 'Conversation log', logEmpty: 'The advisors have not spoken yet.', wormsTitle: 'Meet the advisors', wormsHint: 'Click an advisor on the page to hear a new comment.', tellMore: 'tell me something new',
    
     analysis: 'The advisors’ analysis', analysisNote: 'interpretation', aTech: 'Technical', aPhilo: 'Philosophical', aFun: 'Funny',
