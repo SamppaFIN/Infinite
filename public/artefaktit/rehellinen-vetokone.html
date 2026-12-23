@@ -1,0 +1,471 @@
+<!doctype html><html lang="fi"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style><meta name="description" content="Ohjelmistoarvostelu BetTracker-mallista, joka kertoo itse, milloin se on väärässä."><meta property="og:type" content="article"><meta property="og:site_name" content="Infinite"><meta property="og:title" content="Rehellinen Vetokone"><meta property="og:description" content="Ohjelmistoarvostelu BetTracker-mallista, joka kertoo itse, milloin se on väärässä."></head><body>
+<a href="../artefaktipankki/" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;background:#09141b;color:#eef7f5;border:1px solid #6ee7a8;border-radius:10px;padding:10px 14px;font:600 13px/1 system-ui,sans-serif;text-decoration:none">← Artefaktipankki</a>
+<title>Rehellinen Vetokone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+  :root{
+    --paper:#F2F4F3;
+    --paper-raised:#FFFFFF;
+    --ink:#151A1E;
+    --ink-soft:#3D4A50;
+    --slate:#6B7A80;
+    --rule:#CBD4D2;
+    --pitch:#2E6B4F;
+    --brick:#B3402E;
+    --amber:#8A6A1F;
+
+    --font-display:'Zilla Slab', Georgia, 'Times New Roman', serif;
+    --font-body:'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono:'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+    --measure:66ch;
+    --gap:clamp(1.5rem, 3vw, 2.75rem);
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#0F1417;
+      --paper-raised:#161D21;
+      --ink:#E8EDEB;
+      --ink-soft:#B4C0BD;
+      --slate:#8496A0;
+      --rule:#2A353A;
+      --pitch:#5FBE8E;
+      --brick:#E8735C;
+      --amber:#D9AE55;
+    }
+  }
+
+  :root[data-theme="dark"]{
+    --paper:#0F1417;
+    --paper-raised:#161D21;
+    --ink:#E8EDEB;
+    --ink-soft:#B4C0BD;
+    --slate:#8496A0;
+    --rule:#2A353A;
+    --pitch:#5FBE8E;
+    --brick:#E8735C;
+    --amber:#D9AE55;
+  }
+
+  *{box-sizing:border-box}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:clamp(1rem, .96rem + .18vw, 1.075rem);
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{
+    max-width:78rem;
+    margin:0 auto;
+    padding:clamp(1.5rem, 4vw, 4rem) clamp(1.1rem, 4vw, 3rem) 5rem;
+    display:flex;
+    flex-direction:column;
+    gap:var(--gap);
+  }
+
+  /* ── Masthead ────────────────────────────────────────────── */
+  .masthead{
+    display:flex;
+    flex-direction:column;
+    gap:1.1rem;
+    padding-bottom:1.6rem;
+    border-bottom:3px double var(--rule);
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:.72rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--slate);
+    display:flex;
+    flex-wrap:wrap;
+    gap:.4rem 1.1rem;
+  }
+  h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(2.6rem, 1.4rem + 5.2vw, 5.2rem);
+    line-height:.98;
+    letter-spacing:-.022em;
+    margin:0;
+    text-wrap:balance;
+  }
+  .standfirst{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(1.15rem, 1rem + .8vw, 1.6rem);
+    line-height:1.42;
+    color:var(--ink-soft);
+    max-width:52ch;
+    margin:0;
+    text-wrap:balance;
+  }
+
+  /* ── Scorecard ───────────────────────────────────────────── */
+  .scorecard{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(9rem, 1fr));
+    gap:1px;
+    background:var(--rule);
+    border:1px solid var(--rule);
+  }
+  .score{
+    background:var(--paper-raised);
+    padding:1rem 1.05rem 1.15rem;
+    display:flex;
+    flex-direction:column;
+    gap:.28rem;
+  }
+  .score dt{
+    font-family:var(--font-mono);
+    font-size:.66rem;
+    letter-spacing:.11em;
+    text-transform:uppercase;
+    color:var(--slate);
+  }
+  .score dd{
+    margin:0;
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:1.95rem;
+    line-height:1;
+    font-variant-numeric:tabular-nums;
+  }
+  .score dd span{font-size:.9rem;font-weight:400;color:var(--slate)}
+  .score p{margin:.15rem 0 0;font-size:.78rem;line-height:1.4;color:var(--ink-soft)}
+  .score.total dd{color:var(--pitch)}
+
+  /* ── Sections ────────────────────────────────────────────── */
+  section{display:flex;flex-direction:column;gap:1.05rem}
+  h2{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(1.5rem, 1.1rem + 1.5vw, 2.1rem);
+    line-height:1.15;
+    letter-spacing:-.012em;
+    margin:0;
+    padding-bottom:.5rem;
+    border-bottom:1px solid var(--rule);
+    text-wrap:balance;
+  }
+  h3{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.12rem;
+    margin:0 0 .1rem;
+    letter-spacing:-.006em;
+  }
+  p{margin:0;max-width:var(--measure)}
+  .lede{font-size:1.1em}
+  a{color:var(--pitch);text-underline-offset:.18em}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+  strong{font-weight:600}
+
+  /* ── Comparison table ────────────────────────────────────── */
+  .tablewrap{overflow-x:auto;border:1px solid var(--rule);background:var(--paper-raised)}
+  table{border-collapse:collapse;width:100%;min-width:40rem;font-size:.88rem}
+  caption{
+    text-align:left;
+    font-family:var(--font-mono);
+    font-size:.7rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--slate);
+    padding:.85rem 1rem;
+    border-bottom:1px solid var(--rule);
+  }
+  th,td{padding:.62rem 1rem;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+  thead th{
+    font-family:var(--font-mono);
+    font-size:.7rem;
+    letter-spacing:.07em;
+    text-transform:uppercase;
+    color:var(--slate);
+    font-weight:500;
+    white-space:nowrap;
+  }
+  tbody th{font-weight:500;font-size:.88rem}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:none}
+  .yes{color:var(--pitch);font-weight:600}
+  .no{color:var(--slate)}
+  .part{color:var(--amber);font-weight:500}
+  td.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+  /* ── Ledger (bug log) ────────────────────────────────────── */
+  .ledger{display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+  .entry{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:.35rem 1.15rem;
+    padding:1rem 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .entry .tag{
+    grid-row:1 / span 2;
+    font-family:var(--font-mono);
+    font-size:.68rem;
+    letter-spacing:.06em;
+    color:var(--paper-raised);
+    background:var(--brick);
+    padding:.2rem .45rem;
+    height:fit-content;
+    white-space:nowrap;
+  }
+  .entry p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+  .entry .cost{
+    font-family:var(--font-mono);
+    font-size:.78rem;
+    color:var(--brick);
+    font-variant-numeric:tabular-nums;
+  }
+
+  /* ── Pull quote ──────────────────────────────────────────── */
+  blockquote{
+    margin:.4rem 0;
+    padding:1.15rem 0 1.15rem 1.4rem;
+    border-left:3px solid var(--pitch);
+    font-family:var(--font-display);
+    font-size:clamp(1.2rem, 1rem + .9vw, 1.62rem);
+    line-height:1.34;
+    font-weight:600;
+    letter-spacing:-.01em;
+    max-width:34ch;
+    text-wrap:balance;
+  }
+
+  /* ── Two-column verdict ──────────────────────────────────── */
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.3rem}
+  .panel{
+    background:var(--paper-raised);
+    border:1px solid var(--rule);
+    padding:1.1rem 1.2rem 1.25rem;
+    display:flex;
+    flex-direction:column;
+    gap:.55rem;
+  }
+  .panel h3{display:flex;align-items:baseline;gap:.5rem}
+  .panel h3::before{
+    content:"";
+    width:.55rem;height:.55rem;
+    flex:none;
+    background:var(--pitch);
+  }
+  .panel.against h3::before{background:var(--brick)}
+  .panel ul{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:.4rem}
+  .panel li{font-size:.9rem;line-height:1.5;color:var(--ink-soft)}
+  .panel li strong{color:var(--ink)}
+
+  /* ── Stat strip ──────────────────────────────────────────── */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));
+    gap:1px;background:var(--rule);border:1px solid var(--rule);
+  }
+  .stat{background:var(--paper-raised);padding:.85rem 1rem;display:flex;flex-direction:column;gap:.15rem}
+  .stat b{font-family:var(--font-mono);font-size:1.25rem;font-variant-numeric:tabular-nums;font-weight:600}
+  .stat span{font-size:.72rem;color:var(--slate);letter-spacing:.03em}
+
+  footer{
+    border-top:3px double var(--rule);
+    padding-top:1.2rem;
+    font-size:.82rem;
+    color:var(--slate);
+    display:flex;flex-direction:column;gap:.5rem;
+  }
+  footer a{color:var(--slate)}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow">
+      <span>Ohjelmistoarvostelu</span>
+      <span>BetTracker 0.1.0</span>
+      <span>25.8.2026</span>
+    </div>
+    <h1>Rehellinen vetokone</h1>
+    <p class="standfirst">Vedonlyöntimalli joka kertoo milloin se on väärässä. Kolmessa päivässä se löysi viisi omaa vikaansa — ja se on tämän arvostelun paras uutinen.</p>
+  </header>
+
+  <dl class="scorecard">
+    <div class="score">
+      <dt>Malli</dt><dd>6<span>/10</span></dd>
+      <p>Oikeat kaavat, kalibroimattomat vakiot.</p>
+    </div>
+    <div class="score">
+      <dt>Mittaus</dt><dd>9<span>/10</span></dd>
+      <p>CLV ja kalibrointi. Kilpailijoilla ei kumpaakaan.</p>
+    </div>
+    <div class="score">
+      <dt>Läpinäkyvyys</dt><dd>9<span>/10</span></dd>
+      <p>Jokainen välivaihe auki, kaavat mukana.</p>
+    </div>
+    <div class="score">
+      <dt>Datan laatu</dt><dd>7<span>/10</span></dd>
+      <p>10 toimistoa, mutta yksi lähde dokumentoimaton.</p>
+    </div>
+    <div class="score">
+      <dt>Käytettävyys</dt><dd>6<span>/10</span></dd>
+      <p>Toimiva, yhden käyttäjän, ei tilejä.</p>
+    </div>
+    <div class="score total">
+      <dt>Kokonaisuus</dt><dd>7,4<span>/10</span></dd>
+      <p>Vahva insinöörityö, nuori malli.</p>
+    </div>
+  </dl>
+
+  <section>
+    <h2>Mikä tämä on</h2>
+    <p class="lede">BetTracker on jalkapallovedonlyönnin analyysijärjestelmä, joka hakee kertoimet kymmeneltä vedonlyöntitoimistolta, laskee oman maalimallinsa ja kertoo missä markkina saattaa olla väärässä. Se on rakennettu yhdelle käyttäjälle, se ei liikuta oikeaa rahaa, ja sen koko arkkitehtuuri lepää yhden idean varassa: <strong>luku ilman vertailukohtaa on hyödytön.</strong></p>
+    <p>Käytännössä se tarkoittaa, ettei järjestelmä koskaan sano pelkkää &rdquo;malli antaa 31 %&rdquo;. Se sanoo &rdquo;malli 31 %, markkina 25 %, ja malli luottaa itseensä 50-prosenttisesti koska kausidataa on nolla&rdquo;. Se on epämukavampi lukea ja huomattavasti vaikeampi rakentaa.</p>
+
+    <div class="stats">
+      <div class="stat"><b>8</b><span>sarjaa</span></div>
+      <div class="stat"><b>10</b><span>toimistoa</span></div>
+      <div class="stat"><b>643</b><span>yksikkötestiä</span></div>
+      <div class="stat"><b>132</b><span>E2E-testiä</span></div>
+      <div class="stat"><b>18&nbsp;690</b><span>riviä koodia</span></div>
+      <div class="stat"><b>480/500</b><span>API-krediittiä/kk</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Vertailu</h2>
+    <p>Vastaavia palveluita on kaksi selvää: <a href="https://bettify.com/">Bettify</a> ja <a href="https://footballinteligence.com/value-betting-guide">Football Intelligence</a>. Molemmat tekevät Poisson-mallin ja value-haun. Ero syntyy siitä, mitä ne kertovat mallin luotettavuudesta.</p>
+
+    <div class="tablewrap">
+      <table>
+        <caption>Ominaisuusvertailu, elokuu 2026</caption>
+        <thead>
+          <tr>
+            <th scope="col">Ominaisuus</th>
+            <th scope="col">BetTracker</th>
+            <th scope="col">Football Intelligence</th>
+            <th scope="col">Bettify</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Poisson-malli</th><td class="yes">Kyllä</td><td class="yes">Kyllä</td><td class="yes">Kyllä</td></tr>
+          <tr><th scope="row">Dixon–Coles-korjaus</th><td class="yes">Kyllä</td><td class="no">Ei mainintaa</td><td class="part">Bivariate</td></tr>
+          <tr><th scope="row">Kertoimet monelta toimistolta</th><td class="num">10</td><td class="num">40+</td><td class="no">Ei mainintaa</td></tr>
+          <tr><th scope="row">Sharp-ankkuri (Pinnacle)</th><td class="yes">Kyllä</td><td class="no">Ei</td><td class="no">Ei</td></tr>
+          <tr><th scope="row">Pörssin komissio huomioitu</th><td class="yes">Kyllä</td><td class="no">Ei</td><td class="no">Ei</td></tr>
+          <tr><th scope="row">Kelly-panostus</th><td class="yes">Murto + 2 % katto</td><td class="yes">Kyllä</td><td class="no">Ei</td></tr>
+          <tr><th scope="row">CLV-seuranta</th><td class="yes">Kyllä</td><td class="no">Ei</td><td class="no">Ei</td></tr>
+          <tr><th scope="row">Kalibrointi ja Brier</th><td class="yes">Kyllä</td><td class="no">Ei</td><td class="no">Ei</td></tr>
+          <tr><th scope="row">Mallin luottamus näkyvissä</th><td class="yes">Kyllä</td><td class="no">Ei</td><td class="no">Ei</td></tr>
+          <tr><th scope="row">Laskennan välivaiheet auki</th><td class="yes">Kaikki</td><td class="part">Osin</td><td class="no">Ei</td></tr>
+          <tr><th scope="row">Elo oikeista tuloksista</th><td class="yes">Kyllä</td><td class="no">Ei</td><td class="no">Ei</td></tr>
+          <tr><th scope="row">LLM-analyysi</th><td class="yes">OpenRouter</td><td class="yes">Claude Sonnet</td><td class="no">Ei</td></tr>
+          <tr><th scope="row">Live-ottelutilastot</th><td class="yes">Kyllä</td><td class="no">Ei</td><td class="no">Ei</td></tr>
+          <tr><th scope="row">Monta käyttäjää / tilit</th><td class="no">Ei</td><td class="yes">Kyllä</td><td class="yes">Kyllä</td></tr>
+          <tr><th scope="row">Hinta</th><td>Oma ylläpito</td><td>Freemium</td><td>Ilmainen</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Taulukko kertoo saman asian kolmella rivillä. <strong>Kumpikaan kilpailija ei mittaa oman mallinsa osumatarkkuutta.</strong> Ne näyttävät ennusteen ja edgen, mutta eivät kerro onko malli historiallisesti ollut oikeassa. Se on vedonlyöntityökalussa outo aukko: koko idea on että malli tietää markkinaa paremmin, eikä sitä väitettä testata missään.</p>
+
+    <blockquote>Kilpailijat kertovat mitä malli ajattelee. Tämä kertoo myös, kannattaako sitä uskoa.</blockquote>
+
+    <p>Football Intelligence voittaa selvästi kattavuudessa — 40 toimistoa ja 10+ sarjaa vastaan 10 ja 8 — ja sillä on oikea tuote tilien ja hinnoittelun kera. Bettify on ilmainen ja siisti, mutta ohuin: se laskee reilun kertoimen muttei dokumentoi vertaavansa sitä elävään markkinaan.</p>
+  </section>
+
+  <section>
+    <h2>Kolmen päivän vikaloki</h2>
+    <p>Arvostelun kiinnostavin osa ei ole ominaisuuslista vaan se, mitä järjestelmä löysi itsestään kun se kytkettiin oikeaan dataan. Kaikki alla olevat ovat todellisia tuotantovikoja, jokainen löydetty ja korjattu 22.–25.8.2026.</p>
+
+    <div class="ledger">
+      <div class="entry">
+        <span class="tag">#48</span>
+        <h3>λ<sub>vieras</sub> = 0 kaikissa Valioliigan otteluissa</h3>
+        <p>Kauden avauskierroksella oli pelattu yksi ottelu, jossa vierasjoukkue teki nolla maalia. Sarjan mitattu vieraskeskiarvo oli siis 0,00 — ja malli väitti että <em>jokainen</em> vierasjoukkue tekee nolla maalia varmuudella. Tuotti &rdquo;edgen&rdquo; +292 %.</p>
+        <p class="cost">Vaikutus: 5 valheellista value-lippua, kaikki panokset kattorajassa.</p>
+      </div>
+
+      <div class="entry">
+        <span class="tag">#51</span>
+        <h3>Kotietu yliarvioitu 34 %</h3>
+        <p>Edellinen korjaus kutisti maalikeskiarvojen tason muttei jakaumaa. Kuusi ottelua, joissa kotijoukkueet tekivät 12 maalia ja vieraat 4, riitti nostamaan koti/vieras-suhteen arvoon 1,67 kun todellinen on ~1,25.</p>
+        <p class="cost">Vaikutus: 4/5 liputuksesta kotivoittoja. Systemaattinen vinouma.</p>
+      </div>
+
+      <div class="entry">
+        <span class="tag">#52</span>
+        <h3>Veto katosi mutta raha lähti</h3>
+        <p>Tallennusfunktio kirjoitti kassan ennen vetoja ilman virheenkäsittelyä. Jos selaimen tallennustila täyttyi kesken, kassasta oli vähennetty muttei vetoa tallennettu — hiljaa, ilman ilmoitusta.</p>
+        <p class="cost">Vaikutus: rahan menetys ilman vetoa. Ei havaittavissa käyttäjälle.</p>
+      </div>
+
+      <div class="entry">
+        <span class="tag">#62</span>
+        <h3>Pyyntöraja olisi pudottanut puolet sarjoista</h3>
+        <p>Sarjojen määrän nosto kahdesta kahdeksaan olisi tuottanut 14 pyyntöä tilastorajapintaan, jonka raja on 10/min. Koodi vain <em>havaitsi</em> rajan eikä rajoittanut mitään — ylimenevät sarjat olisivat pudonneet market-only-tilaan lokiviestillä jota kukaan ei lue.</p>
+        <p class="cost">Vaikutus: puolet sarjoista ilman mallia, ilman näkyvää virhettä.</p>
+      </div>
+
+      <div class="entry">
+        <span class="tag">#65</span>
+        <h3>Kvootta olisi loppunut 15 päivässä</h3>
+        <p>Kahdeksan sarjan kvoottalaskelmasta puuttui tuloshaku, joka skaalautuu samalla kertoimella. Todellinen kulutus olisi ollut 960 krediittiä kuukaudessa ilmaistason 500 sijaan.</p>
+        <p class="cost">Vaikutus: putki olisi pysähtynyt puolessa välissä kuuta.</p>
+      </div>
+    </div>
+
+    <p>Yhteinen piirre on huomionarvoinen: <strong>yksikään näistä ei olisi kaatanut ohjelmaa.</strong> Jokainen olisi tuottanut uskottavan näköisiä lukuja, joiden perusteella olisi lyöty vetoa. Se on juuri se vikaluokka jota vastaan kalibrointimittarit ja läpinäkyvä laskenta on rakennettu — ja ne toimivat.</p>
+  </section>
+
+  <section>
+    <h2>Puolesta ja vastaan</h2>
+    <div class="cols">
+      <div class="panel">
+        <h3>Puolesta</h3>
+        <ul>
+          <li><strong>Mittaa itseään.</strong> CLV, Brier, log loss ja kalibrointi — aina markkinaa <em>ja</em> arvausta vastaan. Kumpikaan kilpailija ei tee tätä.</li>
+          <li><strong>Ei piilota epävarmuutta.</strong> Blend-paino skaalautuu datan määrällä; kauden alussa malli kertoo suoraan tietävänsä vähän ja vaikenee.</li>
+          <li><strong>Laskenta on auki.</strong> Devig per toimisto, konsensus, Elo, Poisson, blendi, tehollinen kerroin, edge, Kelly — jokainen välivaihe kaavoineen.</li>
+          <li><strong>Pörssin komissio oikein.</strong> Näennäisesti paras hinta ei voita ennen kuin komissio on vähennetty. Harvinaisen tarkka yksityiskohta.</li>
+          <li><strong>Kieltäytyy keksimästä.</strong> Puuttuva tilasto sanotaan nimeltä. Pelaamaton joukkue saa &rdquo;1500 lähtötaso&rdquo;, ei mitatun näköistä lukua.</li>
+        </ul>
+      </div>
+      <div class="panel against">
+        <h3>Vastaan</h3>
+        <ul>
+          <li><strong>Malli on nuori.</strong> Kynnysarvot ja priorit ovat perusteltuja arvauksia, ei mitattuja. Kalibrointi vaatii ~20 ratkennutta ottelua joita ei vielä ole.</li>
+          <li><strong>Hiljainen kauden alussa.</strong> Rehellisyys maksaa: nolla suositusta on oikea vastaus mutta huono tuotekokemus.</li>
+          <li><strong>17 rikkinäistä E2E-testiä.</strong> Perittyjä, ei uusia — mutta ne ovat olleet rikki koko arvostelujakson.</li>
+          <li><strong>Dokumentoimaton riippuvuus.</strong> Live-tilastot ja Elo nojaavat ESPN:n julkiseen mutta dokumentoimattomaan rajapintaan. Se voi kadota ilman varoitusta.</li>
+          <li><strong>Yhden käyttäjän työkalu.</strong> Ei tilejä, tila selaimen muistissa, demo-rahaa. Ei tuote vaan instrumentti.</li>
+          <li><strong>Jääkiekko on kulissi.</strong> Simuloitua dataa oikean rinnalla. Kertoimet johdetaan samasta Elosta jota malli käyttää, joten &rdquo;value&rdquo; on siellä kehäpäätelmä.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Verdikti</h2>
+    <p class="lede">BetTracker ei ole parempi vedonlyöntityökalu kuin Football Intelligence. Se on <em>rehellisempi</em> — ja tässä lajissa se on harvinaisempaa kuin kattavuus.</p>
+    <p>Kolmen päivän havainto on selvä: kun malli kytkettiin oikeaan dataan, se oli väärässä viidellä eri tavalla. Kaikki viisi löytyivät, koska järjestelmä on rakennettu paljastamaan itsensä — luku esitetään aina vertailukohdan kanssa, laskenta on auki ja testit ovat porttina datan edessä. Palvelu jossa nämä puuttuvat olisi näyttänyt samat +292 %:n edget täysin luottavaisena.</p>
+    <p>Se ei tee mallista hyvää. Se tekee siitä <em>korjattavan</em>, mikä on kalibroimattomalle mallille ainoa merkityksellinen ominaisuus. Kysymys ei ole voittaako tämä markkinan — vielä ei ole dataa vastata — vaan huomaisiko omistaja jos se ei voita. Vastaus on kyllä, ja se erottaa työkalun uhkapelistä.</p>
+  </section>
+
+  <footer>
+    <p>Arvostelu perustuu koodikannan tarkasteluun 25.8.2026 (commit <span style="font-family:var(--font-mono)">0b55347</span>), oikeaan tuotantodataan ja kahteen pelattuun kierrokseen. Vertailutiedot kilpailijoiden julkisilta sivuilta.</p>
+    <p>Lähteet: <a href="https://bettify.com/">Bettify</a> · <a href="https://footballinteligence.com/value-betting-guide">Football Intelligence</a></p>
+  </footer>
+
+</div>
+
+</body></html>

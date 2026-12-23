@@ -48,7 +48,7 @@ const project = (id?: string) => projects.find((p) => p.id === id);
               <p class="ac-meta mono">{a.kind[lang]} · {a.date.slice(5)}/{a.date.slice(0, 4)}</p>
               <p>{a.text[lang]}</p>
               {(a.url || p) && <div class="ac-links">
-                {a.url && <a href={a.url}>{ui.bankLink}<span class="sr-only">: {a.title[lang]}</span></a>}
+                {a.url && <a href={a.url} hreflang="fi">{ui.bankLink}<span class="sr-only">: {a.title[lang]}</span></a>}
                 {p && <a href={p.demoUrl || p.repoUrl}>{ui.bankProject}: {p.name}</a>}
               </div>}
             </li>

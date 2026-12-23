@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { z } from 'zod';
 import projectData from '../data/projects.json';
 import storyData from '../data/story.json';
@@ -45,9 +46,10 @@ for (const p of projects) {
 for (const a of ARTIFACTS) {
   if (a.project && !projects.some((p) => p.id === a.project)) throw new Error(`[site] ${a.title.fi}: tuntematon projekti ${a.project}`);
   if (!GROUPS.some((g) => g.id === a.group)) throw new Error(`[site] ${a.title.fi}: tuntematon ryhmä ${a.group}`);
-  if (a.url && !a.url.startsWith('https://')) throw new Error(`[site] ${a.title.fi}: linkin pitää alkaa https://`);
+  if (a.url && !a.url.startsWith('https://') && !existsSync('public' + a.url.replace(BASE, ''))) throw new Error(`[site] ${a.title.fi}: kopio puuttuu tai linkki ei ala https://`);
 }
 
+const artUrl = (url: string) => (url.startsWith('/') ? SITE + url : url);
 export const pageUrl = (lang: Lang, seo = SEO) => SITE + seo[lang].path;
 export const asset = (file: string) => `${BASE}/images/projects/${file}`;
 const mm = (d: string) => `${d.slice(5, 7)}/${d.slice(0, 4)}`;
@@ -113,7 +115,7 @@ export function llmsTxt() {
   const top = projects.filter((p) => p.top).sort((a, b) => a.top - b.top);
   const rest = projects.filter((p) => !p.top).sort((a, b) => b.score - a.score);
   const line = (p: (typeof projects)[number]) => `- [${p.name}](${p.demoUrl || p.repoUrl}): ${p.one.en}${p.pages.map((x) => ` ${x.label.en}: ${x.url}`).join('')} Source: ${p.repoUrl}`;
-  const art = ARTIFACTS.map((a) => `- ${a.url ? `[${a.title.en}](${a.url})` : a.title.en}: ${a.text.en}`).join('\n');
+  const art = ARTIFACTS.map((a) => `- ${a.url ? `[${a.title.en}](${artUrl(a.url)})` : a.title.en}: ${a.text.en}`).join('\n');
   return `# Infinite\n\n> Portfolio of the artist Infinite: ${projects.length} public projects since March 2025, with a top 7 and the story of every project in six chapters. Data fetched ${FETCHED} from GitHub.\n\nPages: ${pageUrl('fi')} (Finnish), ${pageUrl('en')} (English), ${pageUrl('en', BANK)} (Artifact bank)\n\n## Top 7\n\n${top.map(line).join('\n')}\n\n## Other projects\n\n${rest.map(line).join('\n')}\n\n## Artifact bank\n\n${art}\n\n## Contact\n\n- GitHub: https://github.com/SamppaFIN\n`;
 }
 
@@ -125,7 +127,7 @@ export function bankLd(lang: Lang) {
       { '@type': 'CollectionPage', '@id': `${url}#page`, url, name: BANK[lang].title, description: BANK[lang].description, inLanguage: lang,
         dateModified: FETCHED, isPartOf: { '@id': `${SITE}${BASE}/#website` },
         mainEntity: { '@type': 'ItemList', numberOfItems: ARTIFACTS.length, itemListElement: ARTIFACTS.map((a, i) => ({ '@type': 'ListItem', position: i + 1,
-          item: { '@type': 'CreativeWork', name: a.title[lang], description: a.text[lang], dateModified: a.date, ...(a.url ? { url: a.url } : {}) } })) } },
+          item: { '@type': 'CreativeWork', name: a.title[lang], description: a.text[lang], dateModified: a.date, ...(a.url ? { url: artUrl(a.url) } : {}) } })) } },
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Infinite', item: pageUrl(lang) }, { '@type': 'ListItem', position: 2, name: UI[lang].bankTitle, item: url }] },
     ],
   };

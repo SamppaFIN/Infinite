@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pokerinuoli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1210);--ink:light-dark(#111614,#e8eeeb);--mut:light-dark(#56615c,#a3b0aa);--line:light-dark(#dde4e0,#26332d);--pan:light-dark(#f2f6f4,#131d19);--felt:light-dark(#0f6b48,#0d4631);--felt2:light-dark(#0a5237,#08301f);--af:light-dark(#e9eeeb,#1b2622);--ar:#cf2338;--ae:#f3a1ac;--av:#7d0c20;--ab:#1a5bd0;--ac:#11935a;--d:'Barlow Condensed','Arial Narrow',Impact,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--d);font-weight:800;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,38px)}
+h3{font-size:24px}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #86a9ff;outline-offset:2px}
+.band{padding-block:clamp(24px,3.4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.head{background:var(--felt);color:#fff;padding-block:clamp(20px,3vw,34px)}
+.head p{margin:8px 0 0;opacity:.92;font-size:17px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-areas:"fig main" "inp main";grid-template-rows:auto 1fr;gap:clamp(20px,3vw,40px);align-items:start}
+.fig{grid-area:fig;position:relative;height:clamp(330px,38vw,460px);background:var(--pan);border-radius:16px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.mainc{grid-area:main}
+.inp{grid-area:inp}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"fig" "main" "inp";grid-template-rows:auto}.fig{height:340px}}
+.seat{cursor:pointer;outline:none}
+.seat:focus-visible .ring{stroke:#86a9ff;stroke-width:6}
+.sn{font:800 15px var(--d)}
+.sp{font:600 13px Inter,sans-serif}
+.tc{font:800 24px var(--d);fill:#fff}
+.ts{font:500 13px Inter,sans-serif;fill:rgba(255,255,255,.85)}
+.ctl{display:grid;gap:12px;margin-bottom:18px}
+.lab{font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;min-width:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.n{font:800 19px var(--d);padding:6px 0;min-width:38px;width:40px}
+#cN{gap:4px}
+.ptitle{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.big{font:800 clamp(34px,4.4vw,48px)/1 var(--d);white-space:nowrap}
+.ptxt{margin-top:8px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px;margin:12px 0 4px}
+.tile{background:var(--pan);border-radius:10px;padding:10px 12px}
+.tile span{display:block;font-size:13px;color:var(--mut);line-height:1.3}
+.tile b{display:block;font:800 28px/1.1 var(--d);white-space:nowrap;margin-top:2px}
+.tile small{font-size:13px;color:var(--mut);white-space:nowrap}
+.tile.hot b{color:var(--ar)}
+.jump{font-size:14px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;margin-top:12px;user-select:none}
+.cell{aspect-ratio:1;border:0;border-radius:3px;display:flex;align-items:center;justify-content:center;font:600 clamp(13px,1.2vw,15px)/1 var(--d);padding:0;background:var(--af);color:var(--mut)}
+.cell small{font-size:.78em;opacity:.85}
+@media(max-width:520px){.cell small{display:none}}
+.r{background:var(--ar);color:#fff}
+.e{background:var(--ae);color:#3a0b12}
+.v{background:var(--av);color:#fff}
+.b{background:var(--ab);color:#fff}
+.c{background:var(--ac);color:#fff}
+.z{background:repeating-linear-gradient(45deg,var(--af) 0 4px,var(--line) 4px 8px)}
+.na{opacity:.35}
+.cell.on{outline:3px solid var(--ink);outline-offset:-2px;position:relative;z-index:1}
+.det{min-height:1.6em;margin:12px 0 2px;font-size:16px;padding:10px 12px;border-radius:10px;background:var(--pan)}
+.rh{margin-top:14px;font-size:14px;font-weight:600;color:var(--mut)}
+.row{display:grid;grid-template-columns:16px minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.sw{width:16px;height:16px;border-radius:4px;background:var(--af);border:1px solid var(--line)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.num.m{color:var(--mut);font-size:14px}
+.bar{grid-column:2/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%}
+.panel{background:var(--pan);border-radius:16px;padding:18px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin:12px 0 16px}
+.fields label,.sk{display:grid;gap:4px;font-size:14px;font-weight:600}
+input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.stks{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin-top:10px}
+.sk em{font-style:normal;font-size:13px;color:var(--mut);font-weight:500}
+.alt{background:var(--pan)}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+.card{text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.card[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.card b{font:800 20px/1 var(--d)}
+.card span{font-size:14px;color:var(--mut)}
+.mini{display:grid;grid-template-columns:repeat(13,1fr);gap:1px;aspect-ratio:1}
+.mini i{background:var(--af);border-radius:1px}
+.notes{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes ul{padding-left:1.2em;margin:8px 0 0}
+.notes li{margin-bottom:8px}
+.warn{background:var(--felt);color:#fff;border-radius:14px;padding:18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<meta name="description" content="Preflop-kartat jokaiselle paikalle 2–9 pelaajan pöytiin."><meta property="og:type" content="article"><meta property="og:site_name" content="Infinite"><meta property="og:title" content="Pokerinuoli"><meta property="og:description" content="Preflop-kartat jokaiselle paikalle 2–9 pelaajan pöytiin."></head>
+<body>
+<a href="../artefaktipankki/" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;background:#09141b;color:#eef7f5;border:1px solid #6ee7a8;border-radius:10px;padding:10px 14px;font:600 13px/1 system-ui,sans-serif;text-decoration:none">← Artefaktipankki</a>
+<header class="band head">
+<div class="in">
+<h1>Pokerinuoli</h1>
+<p>Preflop-kartat jokaiselle paikalle, 2–9 pelaajaa. Valitse pelaajamäärä, tilanne ja strategia, syötä panokset ja stackit, ja klikkaa pöydästä paikka.</p>
+</div>
+</header>
+
+<main class="band">
+<div class="in stage">
+<div class="fig"><svg id="tbl" role="group" aria-label="Pokeripöytä ja paikat toimintajärjestyksessä"></svg></div>
+
+<div class="mainc">
+<div class="ctl">
+<div><div class="lab">Pelaajia pöydässä</div><div class="chips" id="cN"></div></div>
+<div><div class="lab">Tilanne</div><div class="chips" id="cM"><button class="chip" data-v="rfi">Avaus (ensimmäinen korotus)</button><button class="chip" data-v="def">Avausta vastaan</button></div></div>
+<div id="opWrap"><div class="lab">Kuka avasi</div><div class="chips" id="cO"></div></div>
+<div><div class="lab">Strategia</div><div class="chips" id="cP"><button class="chip" data-v="g">GTO-pohja</button><button class="chip" data-v="x">Low stakes ‑säädöt</button></div></div>
+</div>
+<div aria-live="polite">
+<div class="ptitle"><h2 id="pName"></h2><span class="big" id="pPct"></span></div>
+<p class="ptxt" id="pTxt"></p>
+</div>
+<div class="figs" id="figs"></div>
+<a class="jump" href="#inp">Muuta panoksia ja stackeja</a>
+<div class="grid" id="grid" role="grid" aria-label="Käsikartta"></div>
+<div class="det" id="det" aria-live="polite"></div>
+<div class="rh">Koko rangen jakauma: osuus kaikista 1 326 aloituskädestä</div>
+<div id="rows"></div>
+</div>
+
+<div class="inp panel" id="inp">
+<h3>Panokset ja stackit</h3>
+<p class="mut" style="margin:6px 0 0;font-size:14px">Syötä pelimerkit tai eurot. Luvut muunnetaan isoiksi blindeiksi (bb).</p>
+<div class="fields">
+<label for="iSb">Pieni blindi<input type="number" id="iSb" min="0" step="any" inputmode="decimal"></label>
+<label for="iBb">Iso blindi<input type="number" id="iBb" min="0" step="any" inputmode="decimal"></label>
+<label for="iAn">Ante yhteensä<input type="number" id="iAn" min="0" step="any" inputmode="decimal"></label>
+<label for="iOp"><span id="tOp">Avauskokosi</span><input type="number" id="iOp" min="0" step="any" inputmode="decimal"></label>
+<label for="iLim" id="lLim">Limppaajia ennen sinua<input type="number" id="iLim" min="0" max="7" step="1" inputmode="numeric"></label>
+<label for="iCall" id="lCall">Maksajia ennen sinua<input type="number" id="iCall" min="0" max="7" step="1" inputmode="numeric"></label>
+</div>
+<div class="lab">Stackit</div>
+<div class="chips" id="pre"><button class="chip" data-v="100">Kaikille 100 bb</button><button class="chip" data-v="40">40 bb</button><button class="chip" data-v="200">200 bb</button></div>
+<div class="stks" id="stks"></div>
+</div>
+</div>
+</main>
+
+<section class="band alt">
+<div class="in">
+<h2 id="allT">Kaikki paikat</h2>
+<div class="minis" id="minis"></div>
+</div>
+</section>
+
+<section class="band">
+<div class="in notes">
+<div>
+<h3>Näin kartat ja laskelmat on rakennettu</h3>
+<ul>
+<li>Yksinkertaistetut 100 bb:n käteispelikartat, avaus noin 2,5 bb. Ne ovat suuntaa antavia ja koottu yleisistä käytännöistä, eivät solverin tulosteita. Kartoissa ei ole sekastrategioita: jokainen käsi pelataan aina samalla tavalla.</li>
+<li>Range kapenee sitä mukaa, kuin jälkeesi toimii enemmän pelaajia. Siksi 6-maxin UTG pelaa samaa rangea kuin 9-maxin LJ.</li>
+<li>Steal-raja = riski / (riski + potti ennen avausta). Se kertoo, kuinka usein kaikkien pitää foldata, jotta avaus voittaa heti, vaikka käsi hävittäisiin aina maksettuna.</li>
+<li>Tarvittava equity = maksu / (potti + maksu). 3-betin koko on nyrkkisääntö: 3 × avaus positiosta, 4 × blindeistä, ja 1 × avaus lisää jokaista maksajaa kohden.</li>
+<li>Settinyrkkisääntö: pienillä pareilla (22–77) maksetaan in position settiä varten vain, jos efektiivinen stack on vähintään 15 × maksu. Muuten pari muuttuu raidalliseksi foldiksi.</li>
+<li>Alle 40 bb:n stackeilla 3-bet on käytännössä all-in, ja spekulatiiviset kädet menettävät arvoaan. Silloin 100 bb:n kartat ovat vain suuntaa antavia.</li>
+<li>Low stakes ‑säädöt ovat johtopäätöksiä Low stakes ‑pokerioppaan poolitaipumuksista.</li>
+</ul>
+</div>
+<div class="warn">
+<h3>Opiskeluun, ei pöytään</h3>
+<p style="margin-top:8px">Älä pidä karttaa auki pelatessa. Monet sivut kieltävät preflop-chartit ja range-taulukot pelin aikana reaaliaikaisena apuna.</p>
+<p style="margin:0"><a href="low-stakes-pokeriopas.html">Low stakes ‑pokeriopas</a></p>
+</div>
+</div>
+</section>
+
+<script>
+{
+const RK='AKQJT98765432',ri=c=>RK.indexOf(c);
+const parse=str=>{const set=new Set();if(!str)return set;
+str.split(',').map(t=>t.trim()).filter(Boolean).forEach(t=>{const plus=t.endsWith('+'),u=plus?t.slice(0,-1):t;
+if(u.includes('-')){const[a,b]=u.split('-');
+if(a.length===2&&a[0]===a[1]){const i1=ri(a[0]),i2=ri(b[0]);for(let i=Math.min(i1,i2);i<=Math.max(i1,i2);i++)set.add(RK[i]+RK[i])}
+else{const h=a[0],s=a[2],k1=ri(a[1]),k2=ri(b[1]);for(let k=Math.min(k1,k2);k<=Math.max(k1,k2);k++)set.add(h+RK[k]+s)}return}
+if(u.length===2&&u[0]===u[1]){const i=ri(u[0]);if(plus){for(let k=0;k<=i;k++)set.add(RK[k]+RK[k])}else set.add(u);return}
+if(plus){const hi=ri(u[0]),li=ri(u[1]);for(let k=hi+1;k<=li;k++)set.add(u[0]+RK[k]+u[2])}else set.add(u)});return set};
+const combos=h=>h.length===2?6:h[2]==='s'?4:12;
+const HANDS=[];for(let i=0;i<13;i++)for(let j=0;j<13;j++)HANDS.push(i===j?RK[i]+RK[i]:i<j?RK[i]+RK[j]+'s':RK[j]+RK[i]+'o');
+const fp=x=>(x*100).toLocaleString('fi-FI',{maximumFractionDigits:1})+' %';
+
+const RF={
+8:{s:'66+, A9s+, A5s, KTs+, QTs+, JTs, T9s',o:'AJo+, KQo'},
+7:{s:'55+, A8s+, A5s-A4s, KTs+, QTs+, JTs, T9s, 98s',o:'AJo+, KQo'},
+6:{s:'44+, A7s+, A5s-A3s, K9s+, QTs+, JTs, T9s, 98s, 87s',o:'ATo+, KQo',xo:'AJo+, KQo'},
+5:{s:'33+, A2s+, K9s+, Q9s+, J9s+, T9s, 98s, 87s',o:'ATo+, KJo+',xo:'AJo+, KQo'},
+4:{s:'22+, A2s+, K8s+, Q9s+, J9s+, T8s+, 98s, 87s, 76s, 65s',o:'ATo+, KTo+, QJo',xo:'ATo+, KJo+'},
+3:{s:'22+, A2s+, K5s+, Q8s+, J8s+, T8s+, 97s+, 86s+, 75s+, 65s, 54s',o:'A8o+, KTo+, QTo+, JTo',xo:'ATo+, KJo+, QJo'},
+2:{s:'22+, A2s+, K2s+, Q4s+, J6s+, T6s+, 96s+, 85s+, 74s+, 64s+, 53s+, 43s',o:'A2o+, K8o+, Q9o+, J9o+, T9o, 98o'},
+1:{s:'22+, A2s+, K2s+, Q5s+, J6s+, T6s+, 96s+, 85s+, 75s+, 64s+, 54s',o:'A2o+, K9o+, Q9o+, J9o+, T9o',xo:'A5o+, KTo+, QTo+, JTo'},
+hu:{s:'22+, A2s+, K2s+, Q2s+, J2s+, T2s+, 92s+, 83s+, 73s+, 63s+, 52s+, 42s+, 32s',o:'A2o+, K2o+, Q4o+, J6o+, T6o+, 96o+, 86o+, 75o+, 65o, 54o'}};
+const EXT='K2o-K7o, Q5o-Q8o, J7o-J8o, T7o-T8o, 97o, 87o, Q2s-Q3s, J2s-J5s, T2s-T5s, 92s-95s, 84s, 73s, 63s, 52s';
+const DG={
+IP:{E:{v:'QQ+, AKs, AKo',b:'A5s-A4s',c:'22+, AJs+, KJs+, QJs, JTs, T9s, 98s, AQo+'},
+M:{v:'JJ+, AQs+, AKo',b:'A5s-A2s, 76s, 65s',c:'22+, ATs+, KTs+, QTs+, JTs, T9s, 98s, 87s, AJo+, KQo'}},
+SB:{E:{v:'TT+, AQs+, AKo',b:'A5s-A4s',c:''},
+M:{v:'TT+, AJs+, KQs, AQo+',b:'A5s-A2s, KTs-KJs, QJs, JTs, 76s, 65s',c:''},
+L:{v:'99+, ATs+, KJs+, AJo+, KQo',b:'A2s-A9s, K9s-KTs, QTs+, J9s+, T9s, 98s, 87s, 76s, 65s, ATo, KJo, QJo',c:''}},
+BB:{E:{v:'QQ+, AKs, AKo',b:'A5s-A4s',c:'22+, A2s+, K8s+, Q9s+, J9s+, T8s+, 97s+, 86s+, 75s+, 65s, 54s, ATo+, KJo+, QJo'},
+M:{v:'JJ+, AQs+, AKo',b:'A5s-A2s',c:'22+, A2s+, K4s+, Q5s+, J6s+, T6s+, 95s+, 84s+, 74s+, 63s+, 53s+, 43s, A5o+, K8o+, Q9o+, J9o+, T9o, 98o'},
+L:{v:'TT+, AJs+, KQs, AQo+',b:'A5s-A2s, K8s-K6s, Q8s, J8s, T8s, 97s, 86s, 75s, 64s',c:'22+, A2s+, K2s+, Q2s+, J4s+, T6s+, 95s+, 84s+, 73s+, 63s+, 52s+, 42s+, 32s, A2o+, K5o+, Q7o+, J7o+, T7o+, 97o+, 86o+, 76o, 65o'},
+H:{v:'88+, ATs+, KJs+, AJo+, KQo',b:'A2s-A9s, K5s-KTs, Q8s-QJs, J8s-JTs, T8s-T9s, 97s, 86s, 75s, 64s, 54s',c:'22+, A2s+, K2s+, Q2s+, J2s+, T2s+, 92s+, 82s+, 72s+, 62s+, 52s+, 42s+, 32s, A2o+, K2o+, Q4o+, J6o+, T6o+, 96o+, 86o+, 75o+, 65o, 54o'}}};
+const DX={
+IP:{M:{v:'JJ+, AQs+, AKo, AQo',b:'A2s-A9s, K9s-KTs, Q9s-QTs, J9s, T8s, 97s, 87s, 76s, 65s, 54s',c:'22+, AJs+, KJs+, QJs, JTs, T9s, AJo, KQo'}},
+SB:{E:{v:'TT+, AQs+, AKo',b:'',c:''},M:{v:'99+, AJs+, KQs, AQo+',b:'A5s-A4s, KJs, QJs, JTs',c:''},
+L:{v:'88+, ATs+, KJs+, ATo+, KQo',b:'A2s-A9s, K9s-KTs, QTs+, J9s+, T9s, 98s, 87s, KJo',c:''}},
+BB:{E:{v:'QQ+, AKs, AKo',b:'A5s-A4s',c:'22+, A2s+, K9s+, Q9s+, J9s+, T8s+, 97s+, 86s+, 75s+, 65s, 54s, AJo+, KQo'},
+M:{v:'JJ+, AQs+, AKo',b:'A5s-A2s',c:'22+, A2s+, K6s+, Q8s+, J8s+, T7s+, 96s+, 85s+, 74s+, 64s+, 53s+, 43s, A8o+, KTo+, QTo+, JTo'},
+L:{v:'TT+, AJs+, KQs, AQo+',b:'A5s-A2s, K8s-K6s, Q8s, J8s, T8s, 97s, 86s, 75s, 64s',c:'22+, A2s+, K2s+, Q4s+, J6s+, T6s+, 95s+, 84s+, 74s+, 63s+, 53s+, 43s, A2o+, K8o+, Q9o+, J9o+, T8o+, 98o, 87o'}}};
+const ACT={r:'Korota (avaus)',e:'Steal, jos ehdot täyttyvät',v:'3-bet arvolla',b:'3-bet bluffina',c:'Maksa',z:'Foldaa: stack ei riitä settiin',f:'Foldaa'};
+const ALW={r:'korota aina',e:'korota vain, jos SB foldaa stealiin 75 %+ ja BB puolustaa passiivisesti',v:'3-betaa aina arvolla',b:'3-betaa bluffina',c:'maksa',z:'foldaa, koska efektiivinen stack on alle 15 × maksu eikä settiin riitä syvyyttä',f:'foldaa'};
+const COL={r:'var(--ar)',e:'var(--ae)',v:'var(--av)',b:'var(--ab)',c:'var(--ac)',z:'repeating-linear-gradient(45deg,var(--af) 0 3px,var(--line) 3px 6px)',f:'var(--af)'};
+const SMALLP=['77','66','55','44','33','22'];
+
+const store={get(){try{return JSON.parse(localStorage.getItem('pokerinuoli')||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem('pokerinuoli',JSON.stringify(v))}catch(e){}}};
+const st=Object.assign({n:6,mode:'rfi',prof:'g',sel:'CO',op:'CO',cell:'AA',sbc:25,bbc:50,ante:0,open:125,lim:0,call:0,stk:{}},store.get());
+if(!(st.n>=2&&st.n<=9))st.n=6;if(!st.stk||typeof st.stk!=='object')st.stk={};
+const nz=(v,d)=>{v=+v;return isFinite(v)&&v>=0?v:d};
+const BBv=()=>Math.max(nz(st.bbc,50),.01);
+const stk=s=>{const v=st.stk[s.n];return v==null||v===''?100*BBv():nz(v,100*BBv())};
+const bb=v=>(v/BBv()).toLocaleString('fi-FI',{maximumFractionDigits:1})+' bb';
+const ch=v=>Math.round(v*100)/100;
+const chs=v=>ch(v).toLocaleString('fi-FI');
+
+const seats=N=>{if(N===2)return[{n:'BTN/SB',pb:1,hu:true,sb:true},{n:'BB',pb:0,bb:true}];
+const k=N-2,names=k===1?['BTN']:['UTG',...['BTN','CO','HJ','LJ','MP','UTG+1'].slice(0,k-1).reverse()];
+const a=names.map((n,i)=>({n,pb:N-1-i}));a.push({n:'SB',pb:1,sb:true},{n:'BB',pb:0,bb:true});return a};
+
+const rfiMap=pb=>{const R=st.n===2?RF.hu:RF[pb],m=new Map(),x=st.prof==='x';
+parse(R.s).forEach(h=>m.set(h,'r'));parse(x&&R.xo?R.xo:R.o).forEach(h=>m.set(h,'r'));
+if(x&&pb===2&&st.n>2)parse(EXT).forEach(h=>{if(!m.has(h))m.set(h,'e')});return m};
+const defMap=(hc,oc)=>{const D=(st.prof==='x'&&DX[hc]&&DX[hc][oc])||(DG[hc]&&DG[hc][oc])||DG.IP.M,m=new Map();
+parse(D.v).forEach(h=>m.set(h,'v'));parse(D.b).forEach(h=>{if(!m.has(h))m.set(h,'b')});parse(D.c).forEach(h=>{if(!m.has(h))m.set(h,'c')});return m};
+const play=a=>a&&a!=='f'&&a!=='z'&&a!=='e';
+const share=m=>{let s=0;m.forEach((a,h)=>{if(play(a))s+=combos(h)});return s/1326};
+
+const posted=(S,i)=>{const s=S[i],B=BBv();return s.bb?B:s.sb?nz(st.sbc,0):0};
+const sitR=(S,hi,L)=>{const B=BBv(),A=nz(st.ante,0),O=Math.max(nz(st.open,2.5*B),B),h=S[hi],Lc=Math.min(Math.max(0,Math.floor(L)),hi);
+const pot0=A+nz(st.sbc,0)+B+Lc*B,risk=Math.max(0,O-posted(S,hi)),be=risk/(risk+pot0);
+const sug=(h.sb&&!h.hu?3:st.prof==='x'?3:2.5)*B+Lc*B,potC=A+2*O+(h.sb?0:nz(st.sbc,0))+Lc*B;
+let opp=0;S.forEach((x,j)=>{if(j>hi)opp=Math.max(opp,stk(x))});
+const eff=Math.min(stk(h),opp||stk(h));return{k:'rfi',O,Lc,risk,be,sug,potC,eff,spr:Math.max(0,eff-O)/potC}};
+const sitD=(S,hi,kk)=>{const B=BBv(),A=nz(st.ante,0),O=Math.max(nz(st.open,2.5*B),B),oi=S.findIndex(x=>x.n===st.op);if(hi<=oi)return null;
+const btw=[];for(let j=oi+1;j<hi;j++)btw.push(j);const k=Math.min(Math.max(0,Math.floor(kk)),btw.length),cl=new Set(btw.slice(0,k));
+let pot=A;S.forEach((x,j)=>{pot+=j!==hi&&(j===oi||cl.has(j))?O:posted(S,j)});
+const h=S[hi],call=Math.max(0,O-posted(S,hi)),ip=!(h.sb||h.bb),tb=(ip?3:4)*O+k*O,eff=Math.min(stk(h),stk(S[oi]));
+return{k:'def',O,k,pot,call,need:call/(pot+call),tb,eff,spr:Math.max(0,eff-O)/(pot+call),ip}};
+
+const rfiText=(s,z)=>{const x=st.prof==='x';let t;
+if(st.n===2)t='Heads-upissa button on pieni blindi ja toimii preflop ensimmäisenä. Avaa laajasti noin 2,5 bb:n korotuksella.';
+else if(s.sb)t='Vain BB on jäljellä. Yksinkertaistettu korota tai foldaa ‑strategia, avaus noin 3 bb.'+(x?' Low stakes: BB puolustaa liian laajasti, joten heikoimmat offsuit-stealit on karsittu ja panostus painottuu arvoon.':'');
+else{t=`Jälkeesi toimii ${s.pb} pelaajaa. Mitä enemmän pelaajia on jäljellä, sitä todennäköisemmin joku herää vahvalla kädellä, joten range kapenee.`;
+t+=x?' Low stakes: pooli maksaa liikaa preflop, joten heikot offsuit-kädet on karsittu ja avataan isommin.':'';
+if(x&&s.pb===2)t+=' Vaaleanpunaiset kädet avataan vain, jos SB foldaa stealiin 75 % tai enemmän ja BB puolustaa passiivisesti. Silloin range on noin 60–65 %.'}
+if(z&&z.Lc>0)t+=` Ennen sinua limppasi ${z.Lc}. Eristä noin ${bb(z.sug)} korotuksella ja pelaa avausrangea tiukemmin, koska potissa on jo pelaajia.`;
+if(z&&z.eff/BBv()<40)t+=' Efektiivinen stack on alle 40 bb, joten kartta on vain suuntaa antava.';
+return t};
+const defText=(s,o,hc,oc,z,zz)=>{const x=st.prof==='x';let t;
+if(oc==='H')t='Heads-upissa BB puolustaa hyvin laajasti, koska avaaja korottaa lähes kaikella ja saat hyvän hinnan.';
+else if(hc==='IP')t=`Olet positiossa ${o.n}:n avausta vastaan. 3-betaa ja maksa käsillä, jotka pelaavat hyvin positiossa.`+(oc==='E'?' Aikaisen paikan avausrange on vahva, joten pysy tiukkana.':'')+(x&&oc==='M'?' Low stakes: avaajat foldaavat in position ‑3-betteihin usein yli 70 %, joten 3-betaa laajemmin ja maksa vähemmän.':'');
+else if(hc==='SB')t=`SB:stä 3-bet tai fold ${o.n}:n avausta vastaan. Maksaminen kutsuu BB:n mukaan, ja pelaat koko käden ilman positiota.`+(x?' Low stakes: pooli maksaa liikaa, joten 3-betit painottuvat arvoon ja bluffeja on vähemmän.':'');
+else t=`Olet jo laittanut ison blindin, joten saat hyvän hinnan ${o.n}:n avausta vastaan: puolusta laajasti maksamalla.`+(x?' Low stakes: avaukset ovat usein isompia ja pooli bluffaa postflop liian vähän, joten heikot offsuit-puolustukset on karsittu.':'');
+if(z&&z.need>.34&&hc==='BB')t+=` Avaus on iso: tarvitset ${fp(z.need)} equityä, joten puolusta karttaa tiukemmin.`;
+if(zz)t+=' Pienet parit ovat raidallisia: stack on alle 15 × maksu, joten settiä varten ei kannata maksaa.';
+if(z&&z.eff/BBv()<40)t+=' Efektiivinen stack on alle 40 bb: 3-bet on käytännössä all-in, ja 3-bet-bluffit ja spekulatiiviset kädet menettävät arvoaan.';
+return t};
+
+let S=seats(st.n),INF=[];
+const selI=()=>S.findIndex(x=>x.n===st.sel);
+const info=i=>{const s=S[i],me=i===selI();
+if(st.mode==='rfi'){if(s.bb)return{k:'walk',m:new Map(),title:`${s.n} ei avaa`,t:'Jos kaikki foldaavat, BB voittaa blindit ilman toimintaa. Valitse ”Avausta vastaan”, niin näet BB:n puolustuksen.'};
+const z=sitR(S,i,me?st.lim:0);return{k:'rfi',m:rfiMap(s.pb),z,title:`${s.n} avaa`,t:rfiText(s,z)}}
+const oi=S.findIndex(x=>x.n===st.op);
+if(i<oi)return{k:'out',m:new Map(),title:`${s.n} foldasi`,t:`${s.n} toimi ennen ${S[oi].n}:n avausta ja foldasi.`};
+if(i===oi){const z=sitR(S,i,0);return{k:'rfi',m:rfiMap(s.pb),z,title:`${s.n} avaa`,t:`Tämä on ${s.n}:n avausrange. Jälkeen toimivat paikat vastaavat siihen.`}}
+const hc=s.bb?'BB':s.sb?'SB':'IP',oc=st.n===2?'H':S[oi].pb>=5?'E':S[oi].pb>=3?'M':'L',m=defMap(hc,oc),z=sitD(S,i,me?st.call:0);let zz=false;
+if(hc==='IP'&&z&&z.eff<15*z.call)SMALLP.forEach(p=>{if(m.get(p)==='c'){m.set(p,'z');zz=true}});
+return{k:'def',m,z,title:`${s.n} jatkaa`,t:defText(s,S[oi],hc,oc,z,zz)}};
+const pctOf=I=>I.k==='rfi'||I.k==='def'?share(I.m):null;
+
+const tb=document.getElementById('tbl');
+const drawT=()=>{const W=tb.clientWidth,H=tb.clientHeight;if(!W||!H||!INF.length)return;
+const N=S.length,cx=W/2,cy=H/2,sr=Math.max(27,Math.min(33,W/14));
+const rx=Math.max(100,Math.min(W/2-sr-10,(H/2-sr-10)*1.75)),ry=Math.max(70,Math.min(H/2-sr-10,rx*(W<520?.8:.66)));
+const iB=N===2?0:N-3,step=360/N,ang=i=>(90+(i-iB)*step)*Math.PI/180;
+const P=(i,fx,fy)=>[cx+rx*fx*Math.cos(ang(i)),cy+ry*fy*Math.sin(ang(i))];
+let h='<defs><radialGradient id="fg" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#22915f"/><stop offset="1" stop-color="#0a4a31"/></radialGradient><marker id="aw" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#fff"/></marker><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0L10,5L0,10z" fill="#ff5468"/></marker></defs>';
+h+=`<ellipse cx="${cx}" cy="${cy+9}" rx="${rx+16}" ry="${ry+16}" fill="rgba(0,0,0,.28)"/><ellipse cx="${cx}" cy="${cy}" rx="${rx+16}" ry="${ry+16}" fill="#3a2417"/><ellipse cx="${cx}" cy="${cy-2}" rx="${rx+13}" ry="${ry+13}" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="2"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#fg)"/>`;
+const oi=S.findIndex(x=>x.n===st.op),si=selI(),I=INF[si];
+const potTxt=I&&I.z?(I.k==='def'?'potti '+bb(I.z.pot):'potti '+bb(I.z.potC-I.z.O)+' + avaus'):'';
+if(st.mode==='rfi'){const a0=90+(0-iB)*step+step*.35,a1=90+(N-1-iB)*step-step*.35;let d='';
+for(let a=a0;a<=a1+.01;a+=3){const t=a*Math.PI/180,x=cx+rx*.74*Math.cos(t),y=cy+ry*.68*Math.sin(t);d+=(d?'L':'M')+x.toFixed(1)+','+y.toFixed(1)}
+h+=`<path d="${d}" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="3" stroke-dasharray="8 6" stroke-linecap="round" marker-end="url(#aw)"/>`;
+h+=`<text x="${cx}" y="${cy-4}" text-anchor="middle" class="tc">${N} pelaajaa</text><text x="${cx}" y="${cy+18}" text-anchor="middle" class="ts">nuoli = toimintajärjestys</text>`}
+else{if(si>oi){const a0=90+(oi-iB)*step+step*.3,a1=90+(si-iB)*step-step*.3;let d='';
+for(let a=a0;a<=a1+.01;a+=2){const t=a*Math.PI/180,x=cx+rx*.8*Math.cos(t),y=cy+ry*.74*Math.sin(t);d+=(d?'L':'M')+x.toFixed(1)+','+y.toFixed(1)}
+h+=`<path d="${d}" fill="none" stroke="#ff5468" stroke-width="5" stroke-linecap="round" marker-end="url(#ar)"/>`}
+h+=`<text x="${cx}" y="${cy-4}" text-anchor="middle" class="tc">${S[oi].n} avasi ${bb(Math.max(nz(st.open,0),BBv()))}</text><text x="${cx}" y="${cy+18}" text-anchor="middle" class="ts">${si>oi&&I.z?potTxt:'valitse vastaava paikka'}</text>`}
+const bi=S.findIndex(x=>x.n==='BTN'||x.n==='BTN/SB');if(bi>=0){const[dx,dy]=P(bi,.72,.62);h+=`<circle cx="${dx}" cy="${dy+2}" r="11" fill="rgba(0,0,0,.3)"/><circle cx="${dx}" cy="${dy}" r="11" fill="#fff"/><text x="${dx}" y="${dy+5}" text-anchor="middle" class="sn" fill="#111614" style="font-size:14px">D</text>`}
+S.forEach((s,i)=>{const[x,y]=P(i,1,1),J=INF[i],on=i===si,out=J.k==='out'||J.k==='walk',op=st.mode==='def'&&i===oi;
+const fill=on?'#cf2338':op?'#1a5bd0':out?'#c9d1cd':'#fff',tx=on||op?'#fff':'#111614',rg=on||op?'#fff':'#cf2338',p=pctOf(J);
+h+=`<g class="seat" data-i="${i}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${s.n}${p!=null?', '+fp(p):''}, stack ${bb(stk(s))}"><circle cx="${x}" cy="${y+3}" r="${sr}" fill="rgba(0,0,0,.3)"/><circle cx="${x}" cy="${y}" r="${sr}" fill="${fill}"/><circle class="ring" cx="${x}" cy="${y}" r="${sr-5}" fill="none" stroke="${rg}" stroke-width="3.5" stroke-dasharray="6 5" opacity="${out&&!on?.4:1}"/><text x="${x}" y="${y-2}" text-anchor="middle" class="sn" fill="${tx}">${s.n}</text><text x="${x}" y="${y+14}" text-anchor="middle" class="sp" fill="${tx}">${p!=null?(W<520?Math.round(p*100)+'%':fp(p).replace(' %','%')):'–'}</text></g>`});
+tb.innerHTML=h};
+const roT=new ResizeObserver(drawT);roT.observe(tb);
+
+const grid=document.getElementById('grid');
+grid.innerHTML=HANDS.map(hh=>`<button class="cell" data-h="${hh}">${hh.slice(0,2)}<small>${hh.slice(2)}</small></button>`).join('');
+const cells=[...grid.children];
+
+const $=id=>document.getElementById(id);
+const chips=(el,list,cur,cls)=>{el.innerHTML=list.map(([v,t])=>`<button class="chip${cls?' '+cls:''}" data-v="${v}" aria-pressed="${String(v)===String(cur)}">${t}</button>`).join('')};
+const setP=(el,cur)=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(cur)));
+const cN=$('cN'),cM=$('cM'),cO=$('cO'),cP=$('cP');
+chips(cN,[2,3,4,5,6,7,8,9].map(n=>[n,n]),st.n,'n');
+
+const detail=()=>{const I=INF[selI()],hh=st.cell,a=I.m.get(hh)||'f';
+$('det').innerHTML=I.k==='out'?`${S[selI()].n} on jo toiminut tässä kädessä, joten sillä ei ole päätettävää.`:I.k==='walk'?'BB:llä ei ole päätettävää, kun kaikki foldaavat.':`<b>${hh}</b>: ${ALW[a]}. ${combos(hh)} kombinaatiota.`;
+cells.forEach(c=>c.classList.toggle('on',c.dataset.h===hh))};
+
+const tile=(l,v,s,hot)=>`<div class="tile${hot?' hot':''}"><span>${l}</span><b>${v}</b>${s?`<small>${s}</small>`:''}</div>`;
+const figs=I=>{const z=I.z;if(!z){$('figs').innerHTML='';return}
+$('figs').innerHTML=z.k==='rfi'?
+tile('Avauskoko',bb(z.O),chs(z.O))+tile('Suositeltu koko',bb(z.sug),chs(z.sug))+tile('Steal voittaa heti, jos foldeja',fp(z.be),'riski '+bb(z.risk),1)+tile('Potti, jos BB maksaa',bb(z.potC),chs(z.potC))+tile('SPR floppiin',z.spr.toLocaleString('fi-FI',{maximumFractionDigits:1}),'')+tile('Efektiivinen stack',bb(z.eff),chs(z.eff))
+:tile('Potti nyt',bb(z.pot),chs(z.pot))+tile('Maksu',bb(z.call),chs(z.call))+tile('Tarvittava equity',fp(z.need),'',1)+tile('3-bet koko',bb(z.tb),chs(z.tb))+tile('SPR, jos maksat',z.spr.toLocaleString('fi-FI',{maximumFractionDigits:1}),'')+tile('Efektiivinen stack',bb(z.eff),chs(z.eff))};
+
+const panel=()=>{const I=INF[selI()],p=pctOf(I),dead=I.k==='out'||I.k==='walk';
+$('pName').textContent=I.title;const pe=$('pPct');pe.textContent=p!=null?fp(p):'';pe.style.color=I.k==='def'?'var(--ac)':'var(--ar)';
+$('pTxt').textContent=I.t;figs(I);
+cells.forEach(c=>{const a=I.m.get(c.dataset.h)||'f';c.className='cell'+(dead?' na':a!=='f'?' '+a:'');c.setAttribute('aria-label',c.dataset.h+': '+(dead?'ei päätöstä':ACT[a]))});
+const order=I.k==='def'?['v','b','c','z','f']:['r','e','f'],cnt={};HANDS.forEach(hh=>{const a=I.m.get(hh)||'f';cnt[a]=(cnt[a]||0)+combos(hh)});
+$('rows').innerHTML=dead?'':order.filter(a=>cnt[a]).map(a=>`<div class="row"><span class="sw" style="background:${COL[a]}"></span><span>${ACT[a]}</span><span class="num m">${cnt[a]} komb.</span><span class="num"><b>${fp(cnt[a]/1326)}</b></span><div class="bar"><i style="width:${cnt[a]/1326*100}%;background:${a==='f'?'var(--mut)':COL[a]}"></i></div></div>`).join('');
+detail()};
+
+const minis=()=>{const oi=S.findIndex(x=>x.n===st.op);
+$('allT').textContent=`Kaikki paikat: ${st.n} pelaajaa, ${st.mode==='rfi'?'avaus':S[oi].n+' avasi'}, ${st.prof==='x'?'low stakes':'GTO-pohja'}`;
+$('minis').innerHTML=S.map((s,i)=>{const I=INF[i],p=pctOf(I),hasE=[...I.m.values()].includes('e'),lab=I.k==='rfi'?'Avaa '+fp(p)+(hasE?' + steal':''):I.k==='def'?'Jatkaa '+fp(p):I.k==='out'?'Foldasi':'Ei avaa';
+return`<button class="card" data-n="${s.n}" aria-pressed="${s.n===st.sel}"><b>${s.n}</b><span>${lab}</span><div class="mini">${HANDS.map(hh=>{const a=I.m.get(hh);return a&&a!=='f'?`<i style="background:${COL[a]}"></i>`:'<i></i>'}).join('')}</div></button>`}).join('')};
+
+const iSb=$('iSb'),iBb=$('iBb'),iAn=$('iAn'),iOp=$('iOp'),iLim=$('iLim'),iCall=$('iCall'),stks=$('stks');
+const buildStacks=()=>{stks.innerHTML=S.map((s,i)=>`<label class="sk" for="stk${i}">${s.n}<input type="number" id="stk${i}" data-n="${s.n}" min="0" step="any" inputmode="decimal" value="${ch(stk(s))}"><em id="stb${i}"></em></label>`).join('')};
+const stackLabels=()=>S.forEach((s,i)=>{const e=$('stb'+i);if(e)e.textContent=bb(stk(s))});
+
+const update=()=>{INF=S.map((_,i)=>info(i));drawT();panel();minis();stackLabels();
+$('lLim').hidden=st.mode!=='rfi';$('lCall').hidden=st.mode!=='def';$('tOp').textContent=st.mode==='rfi'?'Avauskokosi':'Avauksen koko';store.set(st)};
+const render=()=>{S=seats(st.n);
+if(!S.some(x=>x.n===st.sel))st.sel=(S.find(x=>x.n==='BTN'||x.n==='BTN/SB')||S[0]).n;
+const ops=S.filter(x=>!x.bb);if(!ops.some(x=>x.n===st.op))st.op=(ops.find(x=>x.n==='CO')||ops.find(x=>x.n==='BTN')||ops[0]).n;
+setP(cN,st.n);setP(cM,st.mode);setP(cP,st.prof);$('opWrap').hidden=st.mode!=='def';chips(cO,ops.map(x=>[x.n,x.n]),st.op);
+buildStacks();update()};
+
+iSb.value=st.sbc;iBb.value=st.bbc;iAn.value=st.ante;iOp.value=st.open;iLim.value=st.lim;iCall.value=st.call;
+[[iSb,'sbc'],[iBb,'bbc'],[iAn,'ante'],[iOp,'open'],[iLim,'lim'],[iCall,'call']].forEach(([el,k])=>el.addEventListener('input',()=>{st[k]=el.value===''?0:nz(el.value,0);update()}));
+stks.addEventListener('input',e=>{const el=e.target.closest('input');if(!el)return;st.stk[el.dataset.n]=el.value===''?null:nz(el.value,0);update()});
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.v*BBv();S.forEach((s,i)=>{st.stk[s.n]=v;const el=$('stk'+i);if(el)el.value=ch(v)});update()});
+cN.addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.n=+b.dataset.v;render()}});
+cM.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.mode=b.dataset.v;
+if(st.mode==='def'){const s2=seats(st.n),oi=s2.findIndex(x=>x.n===st.op),si=s2.findIndex(x=>x.n===st.sel);if(oi<0||si<=oi)st.sel='BB'}render()});
+cO.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.op=b.dataset.v;setP(cO,st.op);const oi=S.findIndex(x=>x.n===st.op);if(selI()<=oi)st.sel='BB';update()});
+cP.addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.prof=b.dataset.v;setP(cP,st.prof);update()}});
+const pick=(n,kb)=>{st.sel=n;update();if(kb){const g=tb.querySelector(`.seat[data-i="${S.findIndex(x=>x.n===n)}"]`);if(g)g.focus()}};
+tb.addEventListener('click',e=>{const g=e.target.closest('.seat');if(g)pick(S[+g.dataset.i].n)});
+tb.addEventListener('keydown',e=>{const g=e.target.closest('.seat');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(S[+g.dataset.i].n,true)}});
+grid.addEventListener('click',e=>{const c=e.target.closest('.cell');if(c){st.cell=c.dataset.h;detail();store.set(st)}});
+$('minis').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;pick(c.dataset.n);if(innerWidth<861)tb.scrollIntoView({behavior:'smooth',block:'start'})});
+render();
+}
+</script>
+</body>
+</html>

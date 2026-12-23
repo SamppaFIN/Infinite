@@ -41,9 +41,9 @@ export const SECTIONS: { id: string; page?: boolean; nav: L10n; summary: L10n; s
   { id: 'etusivu', nav: { fi: 'Etusivu', en: 'Home' }, summary: { fi: 'Talvimaisema ja siniset revontulet, nimi ja kaksi toimintoa.', en: 'A winter landscape with blue auroras, the name and two actions.' }, status: 'updated' },
   { id: 'top5', nav: { fi: 'Top 7', en: 'Top 7' }, summary: { fi: 'Seitsemän valittua projektia tuloksineen ja AI-avustajineen.', en: 'Seven selected projects with results and AI assistants.' }, status: 'updated' },
   { id: 'projektit', nav: { fi: 'Projektit', en: 'Projects' }, summary: { fi: 'Kaikki 36 projektia tarinana kuudessa luvussa. Rajaa luvulla tai aiheella.', en: 'All 36 projects as a story in six chapters. Narrow down by chapter or topic.' }, status: 'new' },
-  { id: 'artefaktipankki', page: true, nav: { fi: 'Artefaktipankki', en: 'Artifact bank' }, summary: { fi: 'Claudessa tehdyt sivut, design-taulut, lehdet ja lelut. Aukeaa omalle sivulleen.', en: 'Pages, design boards, magazines and toys made in Claude. Opens on a page of its own.' }, status: 'new' },
   { id: 'teknologiat', nav: { fi: 'Teknologiat', en: 'Technologies' }, summary: { fi: 'Mitattu kieli- ja kirjastojakauma.', en: 'Measured language and library breakdown.' }, status: 'new' },
   { id: 'yhteys', nav: { fi: 'Yhteys', en: 'Contact' }, summary: { fi: 'Yhteydenotto sähköpostilla tai WhatsAppilla sekä GitHub-profiili.', en: 'Contact by email or WhatsApp, and the GitHub profile.' }, status: 'new' },
+  { id: 'artefaktipankki', page: true, nav: { fi: 'Artefaktipankki', en: 'Artifact bank' }, summary: { fi: 'Claudessa tehdyt sivut, design-taulut, lehdet ja lelut. Aukeaa omalle sivulleen.', en: 'Pages, design boards, magazines and toys made in Claude. Opens on a page of its own.' }, status: 'new' },
 ];
 
 export const LANGS = [
@@ -383,7 +383,7 @@ export const UI: Record<Lang, Record<string, string>> = {
     codeShort: 'Code',
     bankTitle: 'Artifact bank', bankSub: 'Pages, design boards, magazines and toys made in Claude. The bank tells what each one is and which project it belongs to.', bankOpen: 'Open the Artifact bank', bankCount: 'artifacts',
     bankEyebrow: 'Claude artifacts', bankLead: 'An artifact is a page, board or model made during a conversation in Claude. Here are the ones with nothing personal in them: concepts, plans, playtests and toys.',
-    bankNote: 'A card has a link when the artifact has been opened for viewing.', bankLink: 'Open artifact', bankProject: 'Project',
+    bankNote: 'A card has a link when the artifact has been opened for viewing.', bankLink: 'Open artifact (in Finnish)', bankProject: 'Project',
     techTitle: 'Technologies', techSub: 'Measured from the language stats, package.json files and READMEs of 36 repos. Not a self-assessment.', langsTitle: 'Languages, share of code', libsTitle: 'Libraries and platforms, number of repos', newLibsTitle: 'New arrivals in late 2026', repos: 'repos',
     contactTitle: 'Contact', contactText: 'Interested in a project, looking for someone to build your idea, or just want to ask about AI? Every message is welcome, commercial or not.', cPitchTitle: 'What would you like to talk about?', cReason: 'Topic', cProject: 'Project (optional)', cProjectNone: 'None in particular', cName: 'Your name (optional)', cMsg: 'Message', cMail: 'Send by email', cWa: 'Send on WhatsApp', cAsk: 'Ask the advisors first', cNote: 'The form opens your email app or WhatsApp with the message filled in. The page itself stores and sends nothing.', cPending: 'Placeholder · the email address and WhatsApp number will be added once Infinite confirms them.', cNeedMsg: 'Write a message first.', cOpened: 'The message was opened in the app you chose.',
     footerSources: 'Data: GitHub API, git history, READMEs, package.json files and agent files, fetched 23 Dec 2026',
