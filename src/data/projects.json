@@ -3073,7 +3073,7 @@
   "id": "nekapool-2",
   "repo": "Nekapool-2",
   "name": "Nekapool 2",
-  "top": 0,
+  "top": 7,
   "score": 83,
   "parts": {
    "R": 1.0,
@@ -3084,8 +3084,8 @@
    "K": 1
   },
   "review": {
-   "fi": "Oikeassa käytössä oleva joukkuesivu: ottelupöytäkirja kulkee puhelimesta kaikille reaaliajassa ilmaisen ntfy.sh-palvelun kautta, ja liigadata päivittyy kolmen tunnin välein. Palvelinta ei ole. Heikkous: testejä ei ole, ja kuka tahansa aiheen nimen tietävä voi kirjoittaa pöytäkirjaan, minkä README sanoo suoraan.",
-   "en": "A team site in real use: the score sheet travels from a phone to everyone in real time through the free ntfy.sh service, and the league data updates every three hours. There is no server. Weakness: there are no tests, and anyone who knows the topic name can write to the score sheet, which the README says openly."
+   "fi": "Oikeassa käytössä oleva joukkuesivu: ottelupöytäkirja kulkee puhelimesta kaikille reaaliajassa ilmaisen ntfy.sh-palvelun kautta, ja liigadata päivittyy kolmen tunnin välein. Palvelinta ei ole. Omalla sivullaan on myös 3D-peli, jossa ysipalloa pelataan Claudea vastaan. Heikkous: testejä ei ole, ja kuka tahansa aiheen nimen tietävä voi kirjoittaa pöytäkirjaan, minkä README sanoo suoraan.",
+   "en": "A team site in real use: the score sheet travels from a phone to everyone in real time through the free ntfy.sh service, and the league data updates every three hours. There is no server. On its own page there is also a 3D game where you play nine-ball against Claude. Weakness: there are no tests, and anyone who knows the topic name can write to the score sheet, which the README says openly."
   },
   "recs": {
    "fi": [
@@ -3104,8 +3104,8 @@
   "commits": 109,
   "techAt": "2026-10-06",
   "one": {
-   "fi": "Biljardijoukkueen kotisivu: live-pöytäkirja puhelimesta, sarjataulukko, otteluraportit ja vetokassa kumikolikoilla.",
-   "en": "Home page of a pool team: a live score sheet from a phone, the league table, match reports and a betting pot with rubber coins."
+   "fi": "Biljardijoukkueen kotisivu: live-pöytäkirja puhelimesta, sarjataulukko, otteluraportit, vetokassa kumikolikoilla ja 3D-biljardi Claudea vastaan.",
+   "en": "Home page of a pool team: a live score sheet from a phone, the league table, match reports, a betting pot with rubber coins and 3D pool against Claude."
   },
   "result": {
    "fi": "",
@@ -3117,6 +3117,8 @@
   },
   "tags": [
    "p-yht",
+   "p-peli",
+   "t-3d",
    "t-back",
    "t-py",
    "a-claude"
@@ -3125,6 +3127,14 @@
    "p-yht": {
     "src": "R",
     "q": "Biljardijoukkue Nekapool 2:n kotisivu"
+   },
+   "p-peli": {
+    "src": "D",
+    "q": "9-pallo 3D:nä Claudea vastaan, race to 4"
+   },
+   "t-3d": {
+    "src": "D",
+    "q": "9-pallo 3D:nä Claudea vastaan, race to 4"
    },
    "t-back": {
     "src": "R",
@@ -3161,7 +3171,23 @@
   "imageW": 1280,
   "imageH": 720,
   "demoUrl": "https://samppafin.github.io/Nekapool-2/",
-  "repoUrl": "https://github.com/SamppaFIN/Nekapool-2"
+  "repoUrl": "https://github.com/SamppaFIN/Nekapool-2",
+  "pages": [
+   {
+    "label": {
+     "fi": "Pelaa Claudea vastaan",
+     "en": "Play against Claude"
+    },
+    "url": "https://samppafin.github.io/Nekapool-2/raportit/pelaa-claudea.html"
+   },
+   {
+    "label": {
+     "fi": "Kivellä ysiä",
+     "en": "Stone the Nine"
+    },
+    "url": "https://samppafin.github.io/Nekapool-2/raportit/kivella-ysia.html"
+   }
+  ]
  },
  {
   "id": "koodikoulu",
@@ -3251,7 +3277,7 @@
   "id": "kali2030",
   "repo": "Kali2030",
   "name": "Käli 2030",
-  "top": 0,
+  "top": 6,
   "score": 68,
   "parts": {
    "R": 1.0,

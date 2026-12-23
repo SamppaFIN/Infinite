@@ -471,13 +471,13 @@ void main(){
         p.image ? el('img', { src: p.image, alt: '', width: p.imageW, height: p.imageH, loading: 'lazy', decoding: 'async' }) : null,
         el('div', { class: 'pc-title' },
           el('div', { class: 'pc-badges' },
-            el('span', { class: 'status', text: p.top ? `Top 5 · ${p.top}` : T.statusPort }),
+            el('span', { class: 'status', text: p.top ? `Top 7 · ${p.top}` : T.statusPort }),
             el('span', { class: 'status verdict', text: `${verdict(p.score)} · ${p.score} ${T.pts}` }),
             o.s != null ? el('span', { class: 'mono score', text: 's = ' + fmt2(o.s) }) : null),
           o.heading === false ? null : el('h' + (lv - 1), { text: p.name }),
           el('p', { class: 'pc-one', text: p.one }),
           el('p', { class: 'mono small muted', text: `${T.start} ${fdate(p.start)} · ${T.lastCommit} ${fdate(p.last)} · ${nf(p.commits)} ${p.commits === 1 ? T.commit1 : T.commits}` }),
-          el('div', { class: 'row' }, p.demo ? el('a', { class: 'btn sm primary', href: p.demo, text: T.demo }) : null, el('a', { class: 'btn sm', href: p.code, text: T.code })))),
+          el('div', { class: 'row' }, p.demo ? el('a', { class: 'btn sm primary', href: p.demo, text: T.demo }) : null, p.pages.map((x) => el('a', { class: 'btn sm', href: x.url, text: x.label })), el('a', { class: 'btn sm', href: p.code, text: T.code })))),
       el('section', { class: 'pc-an' },
         el(H, {}, T.analysis, ' ', el('span', { class: 'note', text: '· ' + T.analysisNote })),
         el('div', { class: 'pc-an-grid' }, [['hionta', T.aTech, p.an.tech], ['kirkkaus', T.aPhilo, p.an.philo], ['loiste', T.aFun, p.an.fun]].map(([w, lab, txt]) =>
@@ -530,9 +530,13 @@ void main(){
     const bands = C.map((c) => el('span', { class: 'ftl-band', style: `left:${c.from / NM * 100}%;width:${(c.to + 1 - c.from) / NM * 100}%`, 'aria-hidden': 'true' }, el('b', { text: c.title })));
     const bars = D.story.months.map((v, m) => (v ? el('span', { class: 'ftl-bar', 'data-m': m, style: `left:${(m + 0.2) / NM * 100}%;width:${0.6 / NM * 100}%;height:${Math.max(3, Math.round(v / maxM * 72))}px`, 'aria-hidden': 'true' }) : null)).filter(Boolean);
     const axis = Array.from({ length: NM }, (_, m) => (m % 3 === 0 ? el('span', { class: 'ftl-tick', style: `left:${(m + 0.5) / NM * 100}%`, 'aria-hidden': 'true', text: label(m) }) : null)).filter(Boolean);
-    tl.replaceChildren(...bands, ...bars, ...axis);
+    // Uusimmat projektit lippuina aloituspäivän kohdalla, uusin ylimpänä. Nimi on tangon vasemmalla puolella, joten liput eivät mene päällekkäin.
+    const flags = PS.filter((p) => D.fresh.includes(p.id)).reverse().map((p, i) => el('button', { type: 'button', class: 'ftl-flag', 'data-project': p.id, 'aria-haspopup': 'dialog',
+      style: `right:${(1 - (mIdx(p.start) + +p.start.slice(8, 10) / 31) / NM) * 100}%;--t:${22 + i * 25}px` }, el('b', { text: p.name }), ' ', el('span', { text: fdate(p.start) })));
+    tl.replaceChildren(...bands, ...bars, ...axis, ...flags);
     const renderTl = () => {
       bands.forEach((b, i) => { b.classList.toggle('on', st.ch === i); b.classList.toggle('dim', st.ch !== null && st.ch !== i); });
+      for (const f of flags) f.classList.toggle('dim', st.ch !== null && CH[f.dataset.project] !== st.ch);
       for (const b of bars) b.classList.toggle('on', st.ch !== null && +b.dataset.m >= C[st.ch].from && +b.dataset.m <= C[st.ch].to);
     };
     // Rajaus avaa luvut, joissa on osumia, ja kaiken näyttäminen sulkee luvut takaisin otsikoiksi. Muuten luvut ovat käyttäjän avattavissa.
@@ -1327,6 +1331,7 @@ void main(){
       etusivu: (u, v, w) => { const s = [u < 0.5 ? -1 : 1, v < 0.5 ? -1 : 1, w < 0.5 ? -1 : 1], a = rnd(), b = rnd() * (1 - a); return [s[0] * a, s[1] * (1 - a - b) * 1.3, s[2] * b]; },
       top5: (u) => { const t = u * 10, i = Math.floor(t), f = t - i, p = (k) => { const ang = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? 0.42 : 1; return [Math.cos(ang) * rr, Math.sin(ang) * rr]; }; const A = p(i), B = p(i + 1); return [A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f, (rnd() - 0.5) * 0.1]; },
       projektit: (u) => [-1 + 2 * u, Math.sin(u * Math.PI * 4) * 0.35, Math.cos(u * Math.PI * 4) * 0.35],
+      artefaktipankki: (u, v, w) => [(u - 0.5) * 1.6, -0.55 + Math.floor(w * 3) * 0.55, (v - 0.5) * 1.2],
       teknologiat: (u, v) => { const b = Math.floor(u * 5), hgt = langs[b] / 47.9 * 1.8; return [-0.8 + b * 0.4 + (rnd() - 0.5) * 0.22, 0.9 - v * hgt, (rnd() - 0.5) * 0.1]; },
       yhteys: (u, v) => { const a = u * Math.PI * 2, b = v * Math.PI * 2; return [Math.cos(a) * (0.8 + 0.12 * Math.cos(b)), Math.sin(a) * (0.8 + 0.12 * Math.cos(b)), 0.12 * Math.sin(b)]; },
     };
@@ -1415,7 +1420,7 @@ void main(){
 
   /* ---------- Navigaatio: nykyinen osio päivittää palkin ja kartan ---------- */
   (() => {
-    const links = Object.fromEntries($$('.nav a').map((a) => [a.getAttribute('href').slice(1), a]));
+    const links = Object.fromEntries($$('.nav a').map((a) => [a.dataset.sec, a]));
     let current = null;
     const set = (id) => { if (id === current) return; current = id; for (const [k, a] of Object.entries(links)) a.setAttribute('aria-current', String(k === id)); map.sync(id); };
     const obs = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) set(e.target.id); }, { rootMargin: '-45% 0px -50% 0px' });

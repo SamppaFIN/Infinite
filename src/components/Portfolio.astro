@@ -1,13 +1,13 @@
 ---
-import css from '../styles/portfolio.css?raw';
 import js from '../scripts/portfolio.js?raw';
-import { page, jsonLd, pageUrl, sitemapXml, robotsTxt, llmsTxt, projects, story, asset } from '../lib/site';
-import { SEO, TAGS, LANGS, LIBS, NEWLIBS, CWV, REDIRECTS, SECTIONS, BASE, PERSONAS, CONTACT, CONTACT_REASONS, type Lang } from '../data/content';
+import Head from './Head.astro';
+import { page, jsonLd, sitemapXml, robotsTxt, llmsTxt, projects, story, asset } from '../lib/site';
+import { ARTIFACTS, GROUPS } from '../data/artifacts';
+import { SEO, BANK, TAGS, LANGS, LIBS, NEWLIBS, CWV, REDIRECTS, SECTIONS, BASE, PERSONAS, CONTACT, CONTACT_REASONS, type Lang } from '../data/content';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const { ui, top, byDim, label, counts, client, mm } = page(lang);
-const seo = SEO[lang];
 const other: Lang = lang === 'fi' ? 'en' : 'fi';
 const dims: [string, string][] = [['purpose', ui.dimPurpose], ['tech', ui.dimTech], ['ai', ui.dimAi]];
 const nf = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'fi' ? ' ' : ',');
@@ -26,7 +26,6 @@ if (chapters.reduce((a, c) => a + c.items.length, 0) !== projects.length) throw 
 const real = REDIRECTS.filter((r) => r.from !== r.to);
 const chains = real.filter((r) => real.some((x) => x.from === r.to)).length;
 const data = JSON.stringify(client).replace(/</g, '\\u003c');
-const ld = JSON.stringify(jsonLd(lang)).replace(/</g, '\\u003c');
 const maxLang = LANGS[0].pct, maxLib = LIBS[0].n;
 const otherUrl = `${BASE}${other === 'fi' ? '/' : '/en/'}`;
 // Teemavalikko: nimi, neuvonantajajoukko ja teeman värit (tausta, korostus ja kolme neuvonantajaa)
@@ -42,37 +41,7 @@ const casts = [['if-space', null], ['if-winter', 'bird'], ['if-christmas', 'elf'
 ---
 <!doctype html>
 <html lang={lang}>
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{seo.title}</title>
-  <meta name="description" content={seo.description} />
-  <link rel="canonical" href={pageUrl(lang)} />
-  <meta name="robots" content="index, follow" />
-  <link rel="alternate" hreflang="fi" href={pageUrl('fi')} />
-  <link rel="alternate" hreflang="en" href={pageUrl('en')} />
-  <link rel="alternate" hreflang="x-default" href={pageUrl('fi')} />
-  <meta name="author" content="Infinite" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Infinite" />
-  <meta property="og:title" content={seo.title} />
-  <meta property="og:description" content={seo.description} />
-  <meta property="og:url" content={pageUrl(lang)} />
-  <meta property="og:locale" content={seo.locale} />
-  <meta property="og:locale:alternate" content={SEO[other].locale} />
-  <!-- og:image: paikkamerkki · sisältö: 1200×630-jakokuva, esim. <meta property="og:image" content="https://samppafin.github.io/Infinite/og.png" /> -->
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content={seo.title} />
-  <meta name="twitter:description" content={seo.description} />
-  <meta name="theme-color" content="#09141b" />
-  <link rel="icon" type="image/svg+xml" href={`${BASE}/favicon.svg`} />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
-  <script is:inline>(function(){var t='winter';try{var s=localStorage.getItem('infinite-theme');if(s==='dark'||s==='light'||s==='winter'||s==='christmas'||s==='kekri')t=s;}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
-  <style is:inline set:html={css}></style>
-  <script type="application/ld+json" is:inline set:html={ld}></script>
-</head>
+<Head lang={lang} pages={SEO} ld={jsonLd(lang)} />
 <body>
   <a class="skip" href="#main">{ui.skip}</a>
   <header class="topbar" id="topbar">
@@ -82,7 +51,7 @@ const casts = [['if-space', null], ['if-winter', 'bird'], ['if-christmas', 'elf'
         <span>Infinite</span>
       </a>
       <nav class="nav" aria-label={ui.navLabel}>
-        <ul>{SECTIONS.filter((s) => s.id !== 'etusivu').map((s) => <li><a href={`#${s.id}`}>{s.nav[lang]}</a></li>)}</ul>
+        <ul>{SECTIONS.filter((s) => s.id !== 'etusivu').map((s) => <li><a href={s.page ? BANK[lang].path : `#${s.id}`} data-sec={s.id}>{s.nav[lang]}</a></li>)}</ul>
       </nav>
       <div class="actions">
         <button type="button" class="btn icon-btn" id="map-btn" aria-haspopup="dialog" aria-controls="map-dialog">
@@ -153,6 +122,7 @@ const casts = [['if-space', null], ['if-winter', 'bird'], ['if-christmas', 'elf'
                 </dl>
                 <div class="row">
                   {p.demoUrl && <a class="btn primary" href={p.demoUrl}>{ui.demo}<span class="sr-only">: {p.name}</span></a>}
+                  {p.pages.map((x) => <a class="btn" href={x.url}>{x.label[lang]}<span class="sr-only">: {p.name}</span></a>)}
                   <a class="btn" href={p.repoUrl}>{ui.code}<span class="sr-only">: {p.name}</span></a>
                   <button type="button" class="btn" data-project={p.id} aria-haspopup="dialog">{ui.openReview}<span class="sr-only">: {p.name}</span></button>
                 </div>
@@ -223,7 +193,7 @@ const casts = [['if-space', null], ['if-winter', 'bird'], ['if-christmas', 'elf'
                     <li class="acard aurora-bg" data-card={p.id} data-attn={`p-${p.id}`} style={`--ax:${(p.score * 7) % 70 + 15}%`}>
                       <div class="ac-head">
                         <h4><button type="button" class="link-btn" data-project={p.id} aria-haspopup="dialog">{p.name}</button></h4>
-                        <span class="ac-score mono">{p.top ? `Top 5 · ${p.score} ${ui.pts}` : `${p.score} ${ui.pts}`}</span>
+                        <span class="ac-score mono">{p.top ? `Top 7 · ${p.score} ${ui.pts}` : `${p.score} ${ui.pts}`}</span>
                       </div>
                       <p class="ac-one">{p.one[lang]}</p>
                       <p class="ac-meta mono">{mm(p.start)} · {nf(p.commits)} {p.commits === 1 ? ui.commit1 : ui.commits}{p.pair ? ` · ${p.pair.split(' · ').pop()}` : ''}</p>
@@ -231,6 +201,7 @@ const casts = [['if-space', null], ['if-winter', 'bird'], ['if-christmas', 'elf'
                       <div class="ac-links">
                         <button type="button" class="link-btn" data-project={p.id} aria-haspopup="dialog">{ui.analysis}<span class="sr-only">: {p.name}</span></button>
                         {p.demoUrl && <a href={p.demoUrl}>Demo<span class="sr-only">: {p.name}</span></a>}
+                        {p.pages.map((x) => <a href={x.url}>{x.label[lang]}<span class="sr-only">: {p.name}</span></a>)}
                         <a href={p.repoUrl}>{ui.codeShort}<span class="sr-only">: {p.name}</span></a>
                       </div>
                     </li>
@@ -241,6 +212,26 @@ const casts = [['if-space', null], ['if-winter', 'bird'], ['if-christmas', 'elf'
           ))}
           <p class="small muted">{ui.storySources}</p>
         </div>
+      </section>
+
+      <section id="artefaktipankki" aria-labelledby="h-art">
+        <div class="sec-head" data-attn="artefaktipankki">
+          <div>
+            <p class="eyebrow">{ui.bankEyebrow} · {ARTIFACTS.length} {ui.bankCount}</p>
+            <h2 id="h-art" tabindex="-1">{ui.bankTitle}</h2>
+            <p class="lead">{ui.bankSub}</p>
+          </div>
+          <a class="btn primary lg" href={BANK[lang].path}>{ui.bankOpen}</a>
+        </div>
+        <ul class="acards">
+          {GROUPS.map((g) => { const xs = ARTIFACTS.filter((a) => a.group === g.id); return (
+            <li class="acard">
+              <div class="ac-head"><h3><a href={`${BANK[lang].path}#${g.id}`}>{g.name[lang]}</a></h3><span class="ac-score mono">{xs.length}</span></div>
+              <p class="ac-one">{g.text[lang]}</p>
+              <p class="ac-tags">{xs.map((a) => a.title[lang]).join(' · ')}</p>
+            </li>
+          ); })}
+        </ul>
       </section>
 
       <section id="teknologiat" aria-labelledby="h-tek">
@@ -349,10 +340,10 @@ const casts = [['if-space', null], ['if-winter', 'bird'], ['if-christmas', 'elf'
         <table>
           <thead><tr><th>{ui.page}</th><th>Title / description</th><th>{ui.chars}</th></tr></thead>
           <tbody>
-            {(['fi', 'en'] as Lang[]).map((l) => (
+            {[SEO.fi, SEO.en, BANK.fi, BANK.en].map((s) => (
               <>
-                <tr><td class="num">{SEO[l].path}</td><td>{SEO[l].title}</td><td class="num">{SEO[l].title.length}/60</td></tr>
-                <tr><td></td><td class="muted">{SEO[l].description}</td><td class="num">{SEO[l].description.length}/155</td></tr>
+                <tr><td class="num">{s.path}</td><td>{s.title}</td><td class="num">{s.title.length}/60</td></tr>
+                <tr><td></td><td class="muted">{s.description}</td><td class="num">{s.description.length}/155</td></tr>
               </>
             ))}
           </tbody>

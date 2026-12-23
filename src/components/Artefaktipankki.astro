@@ -1,0 +1,63 @@
+---
+import Head from './Head.astro';
+import { bankLd, projects } from '../lib/site';
+import { ARTIFACTS, GROUPS } from '../data/artifacts';
+import { UI, BANK, SEO, SECTIONS, type Lang } from '../data/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ui = UI[lang];
+const other: Lang = lang === 'fi' ? 'en' : 'fi';
+const home = SEO[lang].path;
+const groups = GROUPS.map((g) => ({ ...g, items: ARTIFACTS.filter((a) => a.group === g.id) }));
+const project = (id?: string) => projects.find((p) => p.id === id);
+---
+<!doctype html>
+<html lang={lang}>
+<Head lang={lang} pages={BANK} ld={bankLd(lang)} />
+<body class="bank">
+  <a class="skip" href="#main">{ui.skip}</a>
+  <header class="topbar">
+    <div class="topbar-in wrap">
+      <a class="brand" href={home}>
+        <svg width="30" height="16" viewBox="0 0 30 16" aria-hidden="true"><path d="M8 2C4.7 2 2 4.7 2 8s2.7 6 6 6c4.5 0 9.5-12 14-12 3.3 0 6 2.7 6 6s-2.7 6-6 6C17.5 14 12.5 2 8 2Z" fill="none" stroke="currentColor" stroke-width="2"></path></svg>
+        <span>Infinite</span>
+      </a>
+      <nav class="nav" aria-label={ui.navLabel}>
+        <ul>{SECTIONS.filter((s) => s.id !== 'etusivu').map((s) => <li><a href={s.page ? BANK[lang].path : `${home}#${s.id}`} aria-current={s.page ? 'page' : undefined}>{s.nav[lang]}</a></li>)}</ul>
+      </nav>
+      <div class="actions"><a class="btn" href={BANK[other].path} hreflang={other} lang={other} aria-label={ui.langSwitchLabel}>{ui.langSwitch}</a></div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="bank-head">
+      <p class="eyebrow">{ui.bankEyebrow} · {ARTIFACTS.length} {ui.bankCount}</p>
+      <h1>{ui.bankTitle}</h1>
+      <p class="lead">{ui.bankLead}</p>
+      <p class="small muted">{ui.bankNote}</p>
+    </div>
+    {groups.map((g) => (
+      <section aria-labelledby={g.id}>
+        <h2 id={g.id}>{g.name[lang]}</h2>
+        <p class="muted">{g.text[lang]}</p>
+        <ul class="acards">
+          {g.items.map((a) => { const p = project(a.project); return (
+            <li class="acard">
+              <h3>{a.title[lang]}</h3>
+              <p class="ac-meta mono">{a.kind[lang]} · {a.date.slice(5)}/{a.date.slice(0, 4)}</p>
+              <p>{a.text[lang]}</p>
+              {(a.url || p) && <div class="ac-links">
+                {a.url && <a href={a.url}>{ui.bankLink}<span class="sr-only">: {a.title[lang]}</span></a>}
+                {p && <a href={p.demoUrl || p.repoUrl}>{ui.bankProject}: {p.name}</a>}
+              </div>}
+            </li>
+          ); })}
+        </ul>
+      </section>
+    ))}
+  </main>
+
+  <footer class="footer"><div class="wrap"><span>© 2026 Infinite</span></div></footer>
+</body>
+</html>

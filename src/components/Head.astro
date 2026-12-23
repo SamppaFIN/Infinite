@@ -1,0 +1,42 @@
+---
+// Molempien sivujen yhteinen head: kieli- ja jakotiedot, fontit, tallennettu teema ja tyylit
+import css from '../styles/portfolio.css?raw';
+import { pageUrl } from '../lib/site';
+import { BASE, SEO, type Lang } from '../data/content';
+
+interface Props { lang: Lang; pages: typeof SEO; ld: object }
+const { lang, pages, ld } = Astro.props;
+const seo = pages[lang];
+const other: Lang = lang === 'fi' ? 'en' : 'fi';
+---
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{seo.title}</title>
+  <meta name="description" content={seo.description} />
+  <link rel="canonical" href={pageUrl(lang, pages)} />
+  <meta name="robots" content="index, follow" />
+  <link rel="alternate" hreflang="fi" href={pageUrl('fi', pages)} />
+  <link rel="alternate" hreflang="en" href={pageUrl('en', pages)} />
+  <link rel="alternate" hreflang="x-default" href={pageUrl('fi', pages)} />
+  <meta name="author" content="Infinite" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Infinite" />
+  <meta property="og:title" content={seo.title} />
+  <meta property="og:description" content={seo.description} />
+  <meta property="og:url" content={pageUrl(lang, pages)} />
+  <meta property="og:locale" content={seo.locale} />
+  <meta property="og:locale:alternate" content={pages[other].locale} />
+  <!-- og:image: paikkamerkki · sisältö: 1200×630-jakokuva, esim. <meta property="og:image" content="https://samppafin.github.io/Infinite/og.png" /> -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content={seo.title} />
+  <meta name="twitter:description" content={seo.description} />
+  <meta name="theme-color" content="#09141b" />
+  <link rel="icon" type="image/svg+xml" href={`${BASE}/favicon.svg`} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <script is:inline>(function(){var t='winter';try{var s=localStorage.getItem('infinite-theme');if(s==='dark'||s==='light'||s==='winter'||s==='christmas'||s==='kekri')t=s;}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+  <style is:inline set:html={css}></style>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(ld).replace(/</g, '\\u003c')}></script>
+</head>

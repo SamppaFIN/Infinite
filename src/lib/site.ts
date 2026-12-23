@@ -1,8 +1,9 @@
 import { z } from 'zod';
 import projectData from '../data/projects.json';
 import storyData from '../data/story.json';
-import { TAGS, PURPOSE_ORDER, SOURCES, SECTIONS, POINTS, PERSONAS, TECH, SEO, REDIRECTS, UI, SITE, BASE, FETCHED, LANGS, CONTACT, CONTACT_REASONS, type Lang } from '../data/content';
+import { TAGS, PURPOSE_ORDER, SOURCES, SECTIONS, POINTS, PERSONAS, TECH, SEO, BANK, FRESH, REDIRECTS, UI, SITE, BASE, FETCHED, LANGS, CONTACT, CONTACT_REASONS, type Lang } from '../data/content';
 import { ANALYSIS } from '../data/analysis';
+import { ARTIFACTS, GROUPS } from '../data/artifacts';
 import { COMMENTS, SECTION_COMMENTS, CAST_COMMENTS, type Comments, type Who } from '../data/comments';
 
 const l10n = z.object({ fi: z.string(), en: z.string() });
@@ -14,6 +15,7 @@ const projectSchema = z.object({
   pair: z.string(), agent: z.string(), agentEdits: l10n,
   firstTech: z.object({ fi: z.array(z.string()), en: z.array(z.string()) }), thread: l10n,
   image: z.string(), imageW: z.number(), imageH: z.number(), demoUrl: z.string(), repoUrl: z.string(),
+  pages: z.array(z.object({ label: l10n, url: z.string() })).default([]), // demon muut sivut, joille on oma painike
   parts: z.object({ R: z.number(), L: z.number(), D: z.number(), Doc: z.number(), T: z.number(), K: z.number() }),
   review: l10n, recs: z.object({ fi: z.array(z.string()).min(1), en: z.array(z.string()).min(1) }),
 });
@@ -40,7 +42,13 @@ for (const p of projects) {
   }
 }
 
-export const pageUrl = (lang: Lang) => SITE + SEO[lang].path;
+for (const a of ARTIFACTS) {
+  if (a.project && !projects.some((p) => p.id === a.project)) throw new Error(`[site] ${a.title.fi}: tuntematon projekti ${a.project}`);
+  if (!GROUPS.some((g) => g.id === a.group)) throw new Error(`[site] ${a.title.fi}: tuntematon ryhmä ${a.group}`);
+  if (a.url && !a.url.startsWith('https://')) throw new Error(`[site] ${a.title.fi}: linkin pitää alkaa https://`);
+}
+
+export const pageUrl = (lang: Lang, seo = SEO) => SITE + seo[lang].path;
 export const asset = (file: string) => `${BASE}/images/projects/${file}`;
 const mm = (d: string) => `${d.slice(5, 7)}/${d.slice(0, 4)}`;
 
@@ -66,9 +74,10 @@ export function page(lang: Lang) {
     projects: projects.map((p) => ({ id: p.id, name: p.name, top: p.top, score: p.score, start: p.start, last: p.last, commits: p.commits, techAt: p.techAt,
       one: p.one[lang], result: p.result[lang], note: p.note[lang], tags: p.tags, evidence: p.evidence, pair: p.pair, agent: p.agent,
       agentEdits: p.agentEdits[lang], firstTech: p.firstTech[lang], thread: p.thread[lang],
-      image: p.image ? asset(p.image) : '', imageW: p.imageW, imageH: p.imageH, demo: p.demoUrl, code: p.repoUrl,
+      image: p.image ? asset(p.image) : '', imageW: p.imageW, imageH: p.imageH, demo: p.demoUrl, code: p.repoUrl, pages: p.pages.map((x) => ({ label: x.label[lang], url: x.url })),
       parts: p.parts, review: p.review[lang], recs: p.recs[lang],
       an: { tech: ANALYSIS[p.id].tech[lang], philo: ANALYSIS[p.id].philo[lang], fun: ANALYSIS[p.id].fun[lang] } })),
+    fresh: FRESH,
     story: { total: story.total, months: story.months, threads: story.threads,
       lanes: story.lanes.filter((x) => x.group === 'model').map((x) => ({ id: x.id, group: x.group, label: x.label[lang], src: x.src, note: x.note[lang], uses: x.uses })),
       chapters: story.chapters.map((c) => ({ n: c.n, from: c.from, to: c.to, period: c.period, key: c.key, title: c.title[lang], paras: c.paras[lang], ai: c.ai[lang] })),
@@ -91,8 +100,8 @@ export function page(lang: Lang) {
 }
 
 export function sitemapXml() {
-  const alt = (['fi', 'en'] as Lang[]).map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${pageUrl(l)}"/>`).join('\n');
-  const urls = (['fi', 'en'] as Lang[]).map((l) => `  <url>\n    <loc>${pageUrl(l)}</loc>\n    <lastmod>${FETCHED}</lastmod>\n${alt}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl('fi')}"/>\n  </url>`).join('\n');
+  const alt = (seo: typeof SEO) => (['fi', 'en'] as Lang[]).map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${pageUrl(l, seo)}"/>`).join('\n');
+  const urls = [SEO, BANK].flatMap((seo) => (['fi', 'en'] as Lang[]).map((l) => `  <url>\n    <loc>${pageUrl(l, seo)}</loc>\n    <lastmod>${FETCHED}</lastmod>\n${alt(seo)}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl('fi', seo)}"/>\n  </url>`)).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
 }
 
@@ -103,8 +112,23 @@ export function robotsTxt() {
 export function llmsTxt() {
   const top = projects.filter((p) => p.top).sort((a, b) => a.top - b.top);
   const rest = projects.filter((p) => !p.top).sort((a, b) => b.score - a.score);
-  const line = (p: (typeof projects)[number]) => `- [${p.name}](${p.demoUrl || p.repoUrl}): ${p.one.en} Source: ${p.repoUrl}`;
-  return `# Infinite\n\n> Portfolio of the artist Infinite: ${projects.length} public projects since March 2025, with a top 5 and the story of every project in six chapters. Data fetched ${FETCHED} from GitHub.\n\nPages: ${pageUrl('fi')} (Finnish), ${pageUrl('en')} (English)\n\n## Top 5\n\n${top.map(line).join('\n')}\n\n## Other projects\n\n${rest.map(line).join('\n')}\n\n## Contact\n\n- GitHub: https://github.com/SamppaFIN\n`;
+  const line = (p: (typeof projects)[number]) => `- [${p.name}](${p.demoUrl || p.repoUrl}): ${p.one.en}${p.pages.map((x) => ` ${x.label.en}: ${x.url}`).join('')} Source: ${p.repoUrl}`;
+  const art = ARTIFACTS.map((a) => `- ${a.url ? `[${a.title.en}](${a.url})` : a.title.en}: ${a.text.en}`).join('\n');
+  return `# Infinite\n\n> Portfolio of the artist Infinite: ${projects.length} public projects since March 2025, with a top 7 and the story of every project in six chapters. Data fetched ${FETCHED} from GitHub.\n\nPages: ${pageUrl('fi')} (Finnish), ${pageUrl('en')} (English), ${pageUrl('en', BANK)} (Artifact bank)\n\n## Top 7\n\n${top.map(line).join('\n')}\n\n## Other projects\n\n${rest.map(line).join('\n')}\n\n## Artifact bank\n\n${art}\n\n## Contact\n\n- GitHub: https://github.com/SamppaFIN\n`;
+}
+
+export function bankLd(lang: Lang) {
+  const url = pageUrl(lang, BANK);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'CollectionPage', '@id': `${url}#page`, url, name: BANK[lang].title, description: BANK[lang].description, inLanguage: lang,
+        dateModified: FETCHED, isPartOf: { '@id': `${SITE}${BASE}/#website` },
+        mainEntity: { '@type': 'ItemList', numberOfItems: ARTIFACTS.length, itemListElement: ARTIFACTS.map((a, i) => ({ '@type': 'ListItem', position: i + 1,
+          item: { '@type': 'CreativeWork', name: a.title[lang], description: a.text[lang], dateModified: a.date, ...(a.url ? { url: a.url } : {}) } })) } },
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Infinite', item: pageUrl(lang) }, { '@type': 'ListItem', position: 2, name: UI[lang].bankTitle, item: url }] },
+    ],
+  };
 }
 
 export function jsonLd(lang: Lang) {

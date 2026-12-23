@@ -1134,7 +1134,7 @@
     "fi": "Three.js ja WebGL",
     "en": "Three.js and WebGL"
    },
-   "src": "P, V",
+   "src": "P, V, D",
    "uses": [
     {
      "id": "spatial-3d-ui-framework",
@@ -1151,6 +1151,10 @@
     {
      "id": "globeciv3",
      "date": "2026-10-09"
+    },
+    {
+     "id": "nekapool-2",
+     "date": "2026-12-22"
     },
     {
      "id": "kali2030",

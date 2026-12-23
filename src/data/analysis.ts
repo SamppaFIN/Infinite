@@ -138,7 +138,7 @@ export const ANALYSIS: Record<string, Analysis> = {
     philo: x('Yleisöä vastaan pelatessa ei riitä olla oikeassa. Pitää olla oikeassa yksin.', 'When you play against the crowd, being right is not enough. You have to be right alone.'),
     fun: x('Nimi on Ihanus, sävy on tilastotiede. Kuin ruusukimppu, jossa on hajontaluku.', 'The name means “loveliness”, the tone is statistics. Like a bouquet of roses with a standard deviation.') },
   'nekapool-2': {
-    tech: x('Staattinen sivu ilman kehystä. Live-pöytäkirja ja vetokassa kulkevat ntfy.sh:n kautta, ja GitHub Actions hakee liigadatan Python-skriptillä kolmen tunnin välein.', 'A static page without a framework. The live score sheet and the betting pot go through ntfy.sh, and GitHub Actions fetches the league data with a Python script every three hours.'),
+    tech: x('Staattinen sivu ilman kehystä. Live-pöytäkirja ja vetokassa kulkevat ntfy.sh:n kautta, ja GitHub Actions hakee liigadatan Python-skriptillä kolmen tunnin välein. Pelisivu piirtää biljardipöydän Three.js:llä selaimessa.', 'A static page without a framework. The live score sheet and the betting pot go through ntfy.sh, and GitHub Actions fetches the league data with a Python script every three hours. The game page draws a pool table in the browser with Three.js.'),
     philo: x('Joukkue on tarina, jota kerrotaan yhdessä. Pöytäkirja muistaa tuloksen, sivu muistaa illan.', 'A team is a story told together. The score sheet remembers the result, the page remembers the evening.'),
     fun: x('Kasipallo kulmaan ja raportti nettiin. Kaikki muu on selittelyä.', 'Eight ball in the corner and the report online. Everything else is excuses.') },
   koodikoulu: {

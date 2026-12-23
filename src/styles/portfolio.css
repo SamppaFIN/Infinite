@@ -148,8 +148,8 @@ p { margin: 0; }
 .nav { flex: 1 1 auto; min-width: 0; }
 .nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 20px; }
 .nav a { display: inline-block; padding: 10px 0; color: var(--muted); text-decoration: none; font-size: 15px; border-bottom: 2px solid transparent; }
-.nav a:hover, .nav a[aria-current="true"] { color: var(--text); }
-.nav a[aria-current="true"] { border-bottom-color: var(--accent); }
+.nav a:hover, .nav a[aria-current="true"], .nav a[aria-current="page"] { color: var(--text); }
+.nav a[aria-current="true"], .nav a[aria-current="page"] { border-bottom-color: var(--accent); }
 .actions { display: flex; gap: 8px; margin-left: auto; }
 /* SEO on sivuseikka: pieni merkintä ilman kehystä, kosketusalue silti 44 px korkea */
 #seo-btn { padding-inline: 6px; border-color: transparent; color: var(--muted); font: 500 12px/1 var(--font-mono); letter-spacing: 0.04em; }
@@ -232,7 +232,7 @@ svg[hidden] { display: none; }
 .lead { color: var(--muted); font-size: 17px; max-width: 68ch; }
 @media (max-width: 600px) { .wrap { padding-inline: 16px; } .sections { --sec-gap: 128px; padding-block: 56px; } }
 
-/* Top 5 */
+/* Top 7 */
 .top-grid { display: flex; flex-wrap: wrap; gap: 24px; }
 .card { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; }
 .card-lead { flex: 2 1 620px; }
@@ -262,7 +262,7 @@ svg[hidden] { display: none; }
 .topics > summary span { color: var(--accent); }
 .topics[open] > .finder-controls { margin-top: 16px; }
 .ftl { margin: 0; display: flex; flex-direction: column; gap: 8px; }
-.ftl-track { position: relative; height: 116px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); overflow: hidden; }
+.ftl-track { position: relative; height: 220px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); overflow: hidden; }
 .ftl-band { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line-soft); }
 .ftl-band:nth-child(even) { background: var(--band); }
 .ftl-band.on { background: var(--band); box-shadow: inset 0 3px 0 var(--accent); }
@@ -272,6 +272,13 @@ svg[hidden] { display: none; }
 .ftl-bar.on { background: var(--bar-on); }
 .ftl-band b { position: absolute; top: 6px; left: 6px; right: 4px; font: 500 10px/1.2 var(--font-mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ftl-tick { position: absolute; bottom: 5px; transform: translateX(-50%); font: 10px/1 var(--font-mono); color: var(--muted); }
+/* Uusien projektien liput: nimi tangon vasemmalla puolella, tanko ulottuu palkkien juureen (radan korkeus − 20 px) */
+.ftl-flag { position: absolute; top: var(--t); height: 24px; padding: 0 8px; border: 0; border-radius: 6px 0 0 6px; background: var(--panel); color: var(--muted); font: 500 11px/24px var(--font-mono); white-space: nowrap; cursor: pointer; }
+.ftl-flag b { font-weight: 600; color: var(--text); }
+.ftl-flag::after { content: ''; position: absolute; right: 0; top: 0; width: 2px; height: calc(198px - var(--t)); background: var(--accent); pointer-events: none; }
+.ftl-flag:hover b { color: var(--accent); }
+.ftl-flag:focus-visible { outline-offset: -2px; }
+.ftl-flag.dim { opacity: 0.4; }
 .chips { margin: 0; padding: 0; border: 0; min-width: 0; }
 .chips legend { padding: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -481,7 +488,7 @@ main { overflow-x: clip; }
 .scape-tag { position: absolute; top: -30px; right: 0; z-index: 1; }
 .scape:not(.on), .scape:not(.on) * { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) { .scape, .scape * { animation: none !important; } }
-/* Top 5: CSS-gradientit, clip-path-vuoret ja tuikkivat tähdet */
+/* Top 7: CSS-gradientit, clip-path-vuoret ja tuikkivat tähdet */
 .scape-crystal { background: radial-gradient(55% 90% at 78% 0%, var(--sc-neb1), transparent 70%), radial-gradient(40% 70% at 18% 10%, var(--sc-neb2), transparent 70%), linear-gradient(180deg, var(--sc-sky), transparent 85%); }
 .scape-crystal .neb { inset: -20% 10% 30% 40%; background: conic-gradient(from 200deg at 60% 40%, transparent, var(--sc-neb1), transparent 35%, var(--sc-neb2), transparent 70%); filter: blur(28px); will-change: transform; animation: sc-drift 40s ease-in-out infinite alternate; }
 .scape-crystal .stars { inset: 0 0 45% 0; background-image: radial-gradient(1.6px 1.6px at 8% 30%, var(--sc-star) 99%, transparent), radial-gradient(1px 1px at 22% 12%, var(--sc-star) 99%, transparent), radial-gradient(1.4px 1.4px at 36% 40%, var(--sc-star) 99%, transparent),
@@ -569,3 +576,13 @@ td.num { font-family: var(--font-mono); white-space: nowrap; font-variant-numeri
   .glass { transition: none; transform: none; }
   .map-dialog { transition: none; }
 }
+
+/* ---------- Artefaktipankki: oma sivu ilman skriptiä, joten yläpalkki on sticky eikä sen korkeutta mitata ---------- */
+.bank { padding-block: 0; }
+.bank .topbar { position: sticky; }
+.bank main { display: flex; flex-direction: column; gap: 56px; padding-block: 56px 80px; }
+.bank-head { display: flex; flex-direction: column; gap: 12px; }
+.bank h1 { font-size: clamp(36px, 6vw, 64px); font-weight: 700; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.bank h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 600; scroll-margin-top: 40px; }
+.bank h2 + p { margin: 4px 0 20px; }
+.bank .acard h3 { font-size: 17px; font-weight: 600; }
