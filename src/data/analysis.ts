@@ -149,4 +149,8 @@ export const ANALYSIS: Record<string, Analysis> = {
     tech: x('Seitsemän React Three Fiber -näkymää ladataan yksi kerrallaan. Eleet tunnistetaan geometrialla ilman tekoälyä, ja puhelimessa lasi vaihtuu kevyempään materiaaliin. Repossa on vain valmis build.', 'Seven React Three Fiber views load one at a time. Gestures are recognised with geometry, without AI, and on a phone the glass is swapped for a lighter material. The repo holds only the finished build.'),
     philo: x('Käyttöliittymä on lupaus siitä, mihin huomio riittää. Täällä lupaus annetaan seitsemällä tavalla.', 'A user interface is a promise about what your attention can hold. Here the promise is made in seven ways.'),
     fun: x('Tulevaisuudessa ei ole ikkunoita, valikoita eikä nappeja. Palaverit ovat yhä torstaisin kello 10.', 'The future has no windows, menus or buttons. The meetings are still on Thursdays at 10.') },
+  angelicwaves: {
+    tech: x('YIN-menetelmä mittaa sävelkorkeuden selaimessa hertsin murto-osan tarkkuudella. Mukana ovat React, TypeScript ja Vite, palvelinta ei ole, ja testit ajetaan ennen jokaista julkaisua.', 'The YIN method measures pitch in the browser to a fraction of a hertz. It uses React, TypeScript and Vite, there is no server, and the tests run before every release.'),
+    philo: x('Mikrofoni kuulee värähtelyn, ihminen merkityksen. Sovellus pitää nämä kaksi erillään ja kertoo, mistä kumpikin tulee.', 'A microphone hears a vibration, a person hears a meaning. The app keeps the two apart and says where each comes from.'),
+    fun: x('Ainoa mittari, jonka lukemaa voi korjata hyräilemällä. Kylpyhuoneen vaa’an kanssa sama ei onnistunut.', 'The only meter whose reading you can fix by humming. It did not work on the bathroom scales.') },
 };

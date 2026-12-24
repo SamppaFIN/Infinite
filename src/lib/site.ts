@@ -116,7 +116,7 @@ export function llmsTxt() {
   const rest = projects.filter((p) => !p.top).sort((a, b) => b.score - a.score);
   const line = (p: (typeof projects)[number]) => `- [${p.name}](${p.demoUrl || p.repoUrl}): ${p.one.en}${p.pages.map((x) => ` ${x.label.en}: ${x.url}`).join('')} Source: ${p.repoUrl}`;
   const art = ARTIFACTS.map((a) => `- ${a.url ? `[${a.title.en}](${artUrl(a.url)})` : a.title.en}: ${a.text.en}`).join('\n');
-  return `# Infinite\n\n> Portfolio of the artist Infinite: ${projects.length} public projects since March 2025, with a top 7 and the story of every project in six chapters. Data fetched ${FETCHED} from GitHub.\n\nPages: ${pageUrl('fi')} (Finnish), ${pageUrl('en')} (English), ${pageUrl('en', BANK)} (Artifact bank)\n\n## Top 7\n\n${top.map(line).join('\n')}\n\n## Other projects\n\n${rest.map(line).join('\n')}\n\n## Artifact bank\n\n${art}\n\n## Contact\n\n- GitHub: https://github.com/SamppaFIN\n`;
+  return `# Infinite\n\n> Portfolio of the artist Infinite: ${projects.length} public projects since March 2025, with a top 10 and the story of every project in six chapters. Data fetched ${FETCHED} from GitHub.\n\nPages: ${pageUrl('fi')} (Finnish), ${pageUrl('en')} (English), ${pageUrl('en', BANK)} (Artifact bank)\n\n## Top 7\n\n${top.map(line).join('\n')}\n\n## Other projects\n\n${rest.map(line).join('\n')}\n\n## Artifact bank\n\n${art}\n\n## Contact\n\n- GitHub: https://github.com/SamppaFIN\n`;
 }
 
 export function bankLd(lang: Lang) {

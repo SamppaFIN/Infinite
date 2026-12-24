@@ -111,12 +111,12 @@ const casts = [['if-space', null], ['if-winter', 'bird'], ['if-christmas', 'elf'
             <article class={`glass card${p.top === 1 ? ' card-lead' : ''}`} data-attn={`p-${p.id}`}>
               <img src={asset(p.image)} width={p.imageW} height={p.imageH} alt="" loading={p.top <= 2 ? 'eager' : 'lazy'} decoding="async" />
               <div class="card-body">
-                <div class="card-meta"><span class="rank">0{p.top}</span><span class="mono">{p.score} {ui.pts} · {mm(p.start)}</span></div>
+                <div class="card-meta"><span class="rank">{String(p.top).padStart(2, '0')}</span><span class="mono">{p.score} {ui.pts} · {mm(p.start)}</span></div>
                 <h3>{p.name}</h3>
                 <p class="muted">{p.one[lang]}</p>
                 <dl class="facts">
                   <dt>{ui.purpose}</dt><dd>{byDim(p, 'purpose').join(', ')}</dd>
-                  <dt>{ui.technology}</dt><dd>{byDim(p, 'tech').join(', ')}</dd>
+                  <dt>{ui.technology}</dt><dd>{byDim(p, 'tech').join(', ') || '–'}</dd>
                   <dt>{ui.ai}</dt><dd>{p.pair || '–'}</dd>
                   <dt>{ui.result}</dt><dd class={p.result[lang] ? '' : 'muted'}>{p.result[lang] || ui.noResult}</dd>
                 </dl>
@@ -193,7 +193,7 @@ const casts = [['if-space', null], ['if-winter', 'bird'], ['if-christmas', 'elf'
                     <li class="acard aurora-bg" data-card={p.id} data-attn={`p-${p.id}`} style={`--ax:${(p.score * 7) % 70 + 15}%`}>
                       <div class="ac-head">
                         <h4><button type="button" class="link-btn" data-project={p.id} aria-haspopup="dialog">{p.name}</button></h4>
-                        <span class="ac-score mono">{p.top ? `Top 7 · ${p.score} ${ui.pts}` : `${p.score} ${ui.pts}`}</span>
+                        <span class="ac-score mono">{p.top ? `Top 10 · ${p.score} ${ui.pts}` : `${p.score} ${ui.pts}`}</span>
                       </div>
                       <p class="ac-one">{p.one[lang]}</p>
                       <p class="ac-meta mono">{mm(p.start)} · {nf(p.commits)} {p.commits === 1 ? ui.commit1 : ui.commits}{p.pair ? ` · ${p.pair.split(' · ').pop()}` : ''}</p>

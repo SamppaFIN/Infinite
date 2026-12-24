@@ -692,6 +692,25 @@ export const COMMENTS: Record<string, Comments> = {
       x('Piirretty ele on kaunis, kunnes käsi vapisee. Onneksi samat teot löytyvät yhä napeista.', 'A drawn gesture is beautiful until the hand trembles. Luckily the same actions are still there as buttons.'),
       x('Sisältö on esimerkkiä, joten kukaan ei ole vielä tehnyt täällä oikeaa työpäivää. Kumpi väsyttää enemmän, valikko vai kiertorata?', 'The content is an example, so nobody has done a real working day here yet. Which is more tiring, a menu or an orbit?'),
       x('Repossa on valmis tulos mutta ei lähdekoodia. Tulevaisuuden voi nähdä, mutta sen rakentamista ei voi vielä oppia.', 'The repo has the finished result but not the source code. You can see the future, but you cannot learn how it was built yet.') ] },
+  angelicwaves: {
+    loiste: [
+      x('Hyräilin 432 hertsiä. Sovellus sanoi ”Grounding”, naapuri sanoi ”hiljaa”.', 'I hummed 432 hertz. The app said “Grounding”, the neighbour said “quiet”.'),
+      x('Etusivulla nukkuu aurinko. Kun alat laulaa, sen kasvot vaihtuvat numeroksi. Tunnen tunteen.', 'A sun sleeps on the front page. Start singing and its face turns into a number. I know the feeling.'),
+      x('Valikoimassa on Kölnin tuomiokirkon kello. Vihdoin herätysääni, johon herää koko kortteli.', 'The selection includes the bell of Cologne Cathedral. Finally an alarm sound that wakes the whole block.'),
+      x('Vihelsin bussipysäkillä ja osuin 741 hertsiin. Se on intuition sävel, mutta bussi ei silti tullut.', 'I whistled at the bus stop and hit 741 hertz. That is the tone of intuition, yet the bus still did not come.'),
+      x('Vanha versio keksi taajuuden, jos se ei kuullut mitään. Minä teen samoin palavereissa.', 'The old version made up a frequency when it heard nothing. I do the same in meetings.') ],
+    hionta: [
+      x('Sävel löytyy etsimällä äänestä yhden värähdyksen pituus. Menetelmä on YIN vuodelta 2002, eikä se sekoita 432:ta ja 440 hertsiä.', 'The pitch is found by looking for the length of one vibration in the sound. The method is YIN from 2002, and it does not mix up 432 and 440 hertz.'),
+      x('Yksi 963 hertsin värähdys on vain 50 näytettä. Siksi tarkkuus haetaan mittaamalla monta värähdystä kerralla.', 'One vibration at 963 hertz is only 50 samples. That is why the precision comes from measuring many vibrations at once.'),
+      x('Istunnon voi jakaa linkkinä, ja tiedot ovat linkissä itsessään. Silloin palvelinta ei tarvita lainkaan.', 'A session can be shared as a link, and the data is in the link itself. That way no server is needed at all.'),
+      x('Reposta poistettiin 18 599 generoitua tiedostoa ennen uudistusta. Ne tulevat takaisin yhdellä komennolla, joten niitä ei kuulu tallentaa.', 'Before the rewrite 18,599 generated files were removed from the repo. One command brings them back, so they never belonged there.'),
+      x('Selaimeen lähtee nyt React, kaksi fonttia ja oma koodi. Vanhassa versiossa riippuvuuksia oli kymmeniä, ja sivu jäi silti tyhjäksi.', 'The browser now gets React, two fonts and the app’s own code. The old version had dozens of dependencies, and the page was still blank.') ],
+    kirkkaus: [
+      x('Tausta-sivu sanoo suoraan, että sävelten merkitykset ovat uskomuksia. Kauneus ei vähene siitä, että lähde kerrotaan.', 'The Background page says openly that the meanings of the tones are beliefs. Beauty is not reduced by naming the source.'),
+      x('Kirkoilla ei ollut yhtä pyhää taajuutta, vaan jokainen urku viritettiin omaansa. Se lohduttaa meitä, jotka laulamme vierestä.', 'Churches never shared one sacred frequency; each organ had its own pitch. That comforts those of us who sing off key.'),
+      x('Sovellus ei arvioi, laulatko hyvin. Se kertoo, missä olet ja kumpaan suuntaan liikkua. Harva opettaja malttaa pysyä siinä.', 'The app does not judge whether you sing well. It tells you where you are and which way to move. Few teachers manage to stop there.'),
+      x('Sävel lasketaan mukaan, kun sitä pitää puoli sekuntia. Kuinka moni ajatus saa sinulta yhtä kauan?', 'A tone counts once you hold it for half a second. How many of your thoughts get that long?'),
+      x('Projekti poistettiin portfoliosta kesällä ja palasi jouluna uudelleen tehtynä. Joskus luopuminen on korjaamisen ensimmäinen vaihe.', 'The project was removed from the portfolio in summer and came back at Christmas, made anew. Sometimes letting go is the first step of repairing.') ] },
 };
 
 // Osioiden omat repliikit klikkauksille. Osion esittely tulee POINTS-listasta (content.ts).
@@ -717,11 +736,11 @@ export const SECTION_COMMENTS: Record<string, Comments> = {
       x('Maisema on koristelua, mutta se kertoo, että joku viipyi. Missä sinä viivyt, vaikka ei olisi pakko?', 'The landscape is decoration, but it says that someone lingered. Where do you linger when you do not have to?') ] },
   top5: {
     loiste: [
-      x('Seitsemän suosikkia. Muut sanovat, etteivät välitä, mutta äänensävystä kuulee.', 'Seven favourites. The others say they do not mind, but you can hear it in their voice.'),
-      x('Pyysin päästä listalle kahdeksanneksi. Minulle selitettiin, mitä ”top 7” tarkoittaa.', 'I asked to be eighth on the list. They explained to me what “top 7” means.'),
-      x('Palkintokorokkeella on seitsemän porrasta. Kukaan ei ole pudonnut, mutta minä seuraan tilannetta.', 'The podium has seven steps. Nobody has fallen off, but I am monitoring the situation.'),
-      x('Lista kasvoi viidestä seitsemään. Kutsun sitä inflaatioksi, tekijä kutsuu sitä vaikeaksi valinnaksi.', 'The list grew from five to seven. I call it inflation, the maker calls it a hard choice.'),
-      x('Seitsemän on onnenluku. Kahdeksas ei ole, sanoo jokainen, joka kysyi kahdeksantena.', 'Seven is a lucky number. Eight is not, according to everyone who asked eighth.') ],
+      x('Kymmenen suosikkia. Muut sanovat, etteivät välitä, mutta äänensävystä kuulee.', 'Ten favourites. The others say they do not mind, but you can hear it in their voice.'),
+      x('Pyysin päästä listalle yhdenneksitoista. Minulle selitettiin, mitä ”top 10” tarkoittaa.', 'I asked to be eleventh on the list. They explained to me what “top 10” means.'),
+      x('Palkintokorokkeella on kymmenen porrasta. Kukaan ei ole pudonnut, mutta minä seuraan tilannetta.', 'The podium has ten steps. Nobody has fallen off, but I am monitoring the situation.'),
+      x('Lista kasvoi viidestä seitsemään ja siitä kymmeneen. Kutsun sitä inflaatioksi, tekijä kutsuu sitä vaikeaksi valinnaksi.', 'The list grew from five to seven and then to ten. I call it inflation, the maker calls it a hard choice.'),
+      x('Kolme viimeistä sijaa täytettiin jouluaattona. Kukaan ei vielä tiedä, oliko se lahja vai velvollisuus.', 'The last three places were filled on Christmas Eve. Nobody knows yet whether that was a gift or a duty.') ],
     hionta: [
       x('Tuoreus painaa eniten, neljänneksen pisteistä. Hyvä projekti putoaa siis pelkästään siksi, että siihen ei kosketa.', 'Recency weighs the most, a quarter of the score. So a good project drops simply because nobody touches it.'),
       x('Laajuus mitataan logaritmisesti: kymmenen kertaa enemmän koodia ei anna kymmenen kertaa enemmän pisteitä.', 'Size is measured on a log scale: ten times more code does not give ten times more points.'),
@@ -732,11 +751,11 @@ export const SECTION_COMMENTS: Record<string, Comments> = {
       x('Kaava ja tekijä ovat eri mieltä järjestyksestä. Kumpaa uskot, on kysymys sinusta eikä projekteista.', 'The formula and the maker disagree on the order. Which one you believe says something about you, not the projects.'),
       x('Suosikin valitseminen on pieni tunnustus: tämän haluan, että minusta muistetaan.', 'Choosing a favourite is a small confession: this is what I want to be remembered for.'),
       x('Listalta puuttuu projekti, joka tehtiin tunnissa lapsen kanssa. Kaavalla se on lopussa, minun listallani kärjessä.', 'The list lacks the project made in an hour with a child. By the formula it is near the bottom; on my list it is at the top.'),
-      x('Kaksi uusinta nousi listalle samana talvena. Onko tuoreus ansio vai pelkkää innostusta? Kysy uudestaan vuoden päästä.', 'The two newest joined the list the same winter. Is freshness a merit or just enthusiasm? Ask again in a year.'),
-      x('Seitsemän projektia, eikä yhtäkään yhteistä käyttäjää. Yhteistä on se, että joku halusi nähdä, onnistuuko tämä.', 'Seven projects and not one user in common. What they share is that someone wanted to see whether it could be done.') ] },
+      x('Listalla on nyt projekti, joka kerran poistettiin, ja toinen, joka jäi kesken. Toinen mahdollisuus kertoo valitsijasta enemmän kuin ensimmäinen.', 'The list now has a project that was once removed and another that was left unfinished. A second chance says more about the chooser than the first one.'),
+      x('Kymmenen projektia, eikä yhtäkään yhteistä käyttäjää. Yhteistä on se, että joku halusi nähdä, onnistuuko tämä.', 'Ten projects and not one user in common. What they share is that someone wanted to see whether it could be done.') ] },
   projektit: {
     loiste: [
-      x('Kolmekymmentäkuusi projektia. Toiset keräävät postimerkkejä, mutta niitä ei tarvitse päivittää.', 'Thirty-six projects. Some people collect stamps, but stamps never need updating.'),
+      x('Kolmekymmentäseitsemän projektia. Toiset keräävät postimerkkejä, mutta niitä ei tarvitse päivittää.', 'Thirty-seven projects. Some people collect stamps, but stamps never need updating.'),
       x('Joukossa on peli, terapeutti, pankkiiri ja planeetta. Kuin huono vitsi, joka alkaa baarissa.', 'There is a game, a therapist, a bookmaker and a planet. Like a bad joke that starts in a bar.'),
       x('Uusimmat tulokkaat ovat Käli 2030, Ihanus ja Nekapool. Olkaa kilttejä, ne jännittävät.', 'The newest arrivals are Käli 2030, Ihanus and Nekapool. Be kind, they are nervous.'),
       x('Kuusi lukua ja monta sivujuonta. Murhaajaa ei paljasteta, mutta epäilen kovasti CSS:ää.', 'Six chapters and many subplots. The murderer is not revealed, but I strongly suspect CSS.'),
@@ -752,7 +771,7 @@ export const SECTION_COMMENTS: Record<string, Comments> = {
       x('Keskeneräinen projekti ei ole epäonnistuminen, jos siitä jäi kysymys, johon seuraava vastasi.', 'An unfinished project is not a failure if it left a question the next one answered.'),
       x('Etsi kaksi projektia, joilla ei näytä olevan mitään yhteistä. Tekijä löytyy siitä, mikä niissä on samaa.', 'Find two projects that seem to have nothing in common. You will find the maker in what they share.'),
       x('Lue tarina kerran lopusta alkuun. Silloin näkee, mitkä ideat olivat mukana jo ennen kuin niille oli nimeä.', 'Read the story once from the end to the beginning. Then you see which ideas were there before they had a name.'),
-      x('Kolmekymmentäkuusi alkua. Lopettaminen on oma taitonsa, eikä sitä näy yhdessäkään kortissa.', 'Thirty-six beginnings. Finishing is a skill of its own, and no card shows it.') ] },
+      x('Kolmekymmentäseitsemän alkua. Lopettaminen on oma taitonsa, eikä sitä näy yhdessäkään kortissa.', 'Thirty-seven beginnings. Finishing is a skill of its own, and no card shows it.') ] },
   artefaktipankki: {
     loiste: [
       x('Pankki, jossa ei jonoteta eikä kysytä henkilötunnusta. Tallelokerossa on yksi logo, ja se sykkii.', 'A bank with no queue and no questions about your ID. There is one logo in the vault, and it pulses.'),
@@ -805,7 +824,7 @@ export const SECTION_COMMENTS: Record<string, Comments> = {
       x('Bugista kannattaa kertoa selain, laite ja mitä teit juuri ennen. Kuvakaappaus korvaa kolme kysymystä.', 'When reporting a bug, tell the browser, the device and what you did just before. A screenshot replaces three questions.'),
       x('Koodia koskevan asian voi kirjata suoraan GitHubiin projektin kohdalle. Siellä vastauksesta hyötyy seuraavakin kysyjä.', 'Anything about the code can go straight to the project on GitHub. There the answer also helps whoever asks next.') ],
     kirkkaus: [
-      x('Kolmekymmentäkuusi projektia on pitkä monologi. Tästä alkaa se osa, jossa joku vastaa.', 'Thirty-six projects make a long monologue. This is where someone answers.'),
+      x('Kolmekymmentäseitsemän projektia on pitkä monologi. Tästä alkaa se osa, jossa joku vastaa.', 'Thirty-seven projects make a long monologue. This is where someone answers.'),
       x('Paras yhteydenotto on usein eri mieltä. Siitä oppii enemmän kuin kiitoksesta.', 'The best message often disagrees. You learn more from it than from praise.'),
       x('Mikä sinulta jäi puuttumaan tältä sivulta? Se olisi arvokkain viesti.', 'What did you miss on this page? That would be the most valuable message of all.'),
       x('Tuntemattomalle kirjoittaminen vaatii hetken rohkeutta. Vastaanottaja harvoin tietää, kuinka pitkään viesti odotti.', 'Writing to a stranger takes a moment of courage. The recipient seldom knows how long the message waited.'),

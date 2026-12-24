@@ -533,7 +533,7 @@
   "id": "roguereborn",
   "repo": "RogueReborn",
   "name": "RogueReborn",
-  "top": 0,
+  "top": 9,
   "score": 85,
   "parts": {
    "R": 0.44,
@@ -1392,10 +1392,10 @@
   },
   "firstTech": {
    "fi": [
-    "Web Audio"
+    "Proseduraalinen ääni"
    ],
    "en": [
-    "Web Audio"
+    "Procedural audio"
    ]
   },
   "thread": {
@@ -1625,7 +1625,7 @@
   "id": "nlp-ai",
   "repo": "NLP-AI",
   "name": "TerapiaAI",
-  "top": 0,
+  "top": 10,
   "score": 63,
   "parts": {
    "R": 0.44,
@@ -1636,19 +1636,19 @@
    "K": 1.0
   },
   "review": {
-   "fi": "Varhainen ja rohkea AI-kokeilu: kahdeksan terapiapersoonaa, OpenRouter ja puheentunnistus. Heikkous: testejä ei ole, ja mielenterveysaiheessa vastuullisuusrajat kannattaa tuoda näkyviin.",
-   "en": "An early, bold AI experiment: eight therapy personas, OpenRouter and speech recognition. Weakness: there are no tests, and with a mental health topic the safety limits should be made visible."
+   "fi": "Varhainen ja rohkea AI-kokeilu: kahdeksan terapiapersoonaa, OpenRouter ja puheentunnistus. Heikkous: testejä ei ole, ja huomautus siitä, ettei chat korvaa ammattiapua, on vain tietoikkunassa.",
+   "en": "An early, bold AI experiment: eight therapy personas, OpenRouter and speech recognition. Weakness: there are no tests, and the note that the chat does not replace professional help is only in the info window."
   },
   "recs": {
    "fi": [
-    "Lisää näkyvä huomautus, ettei chat korvaa ammattiapua, sekä kriisinumero.",
+    "Tuo tietoikkunan huomautus keskustelun viereen ja lisää siihen kriisinumero.",
     "Päivitä mallit ja testaa persoonien vastaukset vakiokysymyksillä.",
-    "Pidä keskustelut vain selaimessa ja kerro se käyttäjälle."
+    "Kerro selvemmin, että AI-tilassa viestit lähtevät OpenRouterille. Nyt ohje sanoo keskustelujen pysyvän selaimessa."
    ],
    "en": [
-    "Add a visible note that the chat does not replace professional help, plus a crisis number.",
+    "Bring the note from the info window next to the chat and add a crisis number to it.",
     "Update the models and test the personas’ answers with standard questions.",
-    "Keep conversations in the browser only and tell the user so."
+    "Say more clearly that in AI mode the messages go to OpenRouter. For now the help text says conversations stay in the browser."
    ]
   },
   "start": "2025-09-16",
@@ -3376,5 +3376,111 @@
   "imageH": 760,
   "demoUrl": "https://samppafin.github.io/Kali2030/",
   "repoUrl": "https://github.com/SamppaFIN/Kali2030"
+ },
+ {
+  "id": "angelicwaves",
+  "repo": "AngelicWaves",
+  "name": "Angelic Waves",
+  "top": 8,
+  "score": 96,
+  "parts": {
+   "R": 1.0,
+   "L": 0.79,
+   "D": 1.0,
+   "Doc": 0.97,
+   "T": 1.0,
+   "K": 1.0
+  },
+  "review": {
+   "fi": "Sävelmittari, joka kirjoitettiin kokonaan uudelleen jouluviikolla 2026. Se mittaa sävelkorkeuden selaimessa YIN-menetelmällä eikä lähetä ääntä mihinkään. Tausta-sivu erottaa uskomukset tutkimuksesta lähteineen, ja testit ajetaan ennen jokaista julkaisua. Heikkous: sovellus on vain englanniksi, ja repon juuressa on yhä kaksi raporttia, jotka kuvaavat vanhaa versiota.",
+   "en": "A pitch meter that was rewritten from scratch in Christmas week 2026. It measures pitch in the browser with the YIN method and sends no sound anywhere. The Background page separates beliefs from research, with sources, and the tests run before every release. Weakness: the app is in English only, and the repo root still holds two reports that describe the old version."
+  },
+  "recs": {
+   "fi": [
+    "Julkaise suomenkielinen käyttöliittymä, joka on jo omassa haarassaan.",
+    "Poista juuresta kaksi vanhaa raporttia: ne kuvaavat versiota, jota ei enää ole.",
+    "Testaa tunnistus oikeilla äänitteillä: eri laulajia, vihellystä ja taustamelua. Nyt testit käyttävät laskettuja signaaleja."
+   ],
+   "en": [
+    "Release the Finnish interface, which already exists on its own branch.",
+    "Remove the two old reports from the root: they describe a version that no longer exists.",
+    "Test the detection with real recordings: different singers, whistling and background noise. For now the tests use computed signals."
+   ]
+  },
+  "start": "2025-10-07",
+  "last": "2026-12-23",
+  "commits": 14,
+  "techAt": "2025-10-07",
+  "one": {
+   "fi": "Sävelmittari, joka kertoo hyräilystä, laulusta tai vihellyksestä, kuinka lähellä se on viittä säveltä: 432, 528, 639, 741 ja 963 Hz.",
+   "en": "A pitch meter that listens to you hum, sing or whistle and shows how close you are to five tones: 432, 528, 639, 741 and 963 Hz."
+  },
+  "result": {
+   "fi": "",
+   "en": ""
+  },
+  "note": {
+   "fi": "Ensimmäinen versio 7.10.2025, kirjoitettu uudelleen 23.12.2026.",
+   "en": "First version 7 Oct 2025, rewritten on 23 Dec 2026."
+  },
+  "tags": [
+   "p-taide",
+   "t-ts",
+   "t-react",
+   "t-test",
+   "t-mob",
+   "a-claude"
+  ],
+  "evidence": {
+   "p-taide": {
+    "src": "R",
+    "q": "Hum, sing, whistle or play a note"
+   },
+   "t-ts": {
+    "src": "P",
+    "q": "typescript"
+   },
+   "t-react": {
+    "src": "P",
+    "q": "react"
+   },
+   "t-test": {
+    "src": "P",
+    "q": "vitest run"
+   },
+   "t-mob": {
+    "src": "R",
+    "q": "can be installed on a phone's home screen"
+   },
+   "a-claude": {
+    "src": "G",
+    "q": "Co-Authored-By: Claude"
+   }
+  },
+  "pair": "Claude",
+  "agent": "",
+  "agentEdits": {
+   "fi": "",
+   "en": ""
+  },
+  "firstTech": {
+   "fi": [
+    "Web Audio",
+    "Mikrofonin taajuusanalyysi"
+   ],
+   "en": [
+    "Web Audio",
+    "Microphone frequency analysis"
+   ]
+  },
+  "thread": {
+   "fi": "",
+   "en": ""
+  },
+  "image": "angelicwaves.jpg",
+  "imageW": 1200,
+  "imageH": 760,
+  "demoUrl": "https://samppafin.github.io/AngelicWaves/",
+  "repoUrl": "https://github.com/SamppaFIN/AngelicWaves"
  }
 ]

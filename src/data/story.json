@@ -168,12 +168,12 @@
     "fi": [
      "Lokakuu on historian kiireisin kuukausi (616 committia). Neljä uutta projektia alkoi viikon sisällä: Lihastohtori (React Three Fiber ja glTF-putki), Vaihtokaupat (Worker ja R2, axe-testit), Nekapool 2 (joukkueen kotisivu, live-pöytäkirja ntfy.sh:n kautta) ja GlobeCiv3, sarjan kolmas versio.",
      "Marraskuussa tämä sivu sai uuden ilmeen, AI-Koulu kirjoitettiin uusiksi ja käännettiin englanniksi, ja alkoi Ihanus1.0, vakioveikkauksen arvomoottori ja Toni1.0:n sisarprojekti. GlobeCiv3 sai viiden tekoälyagentin tiimin, joka on nimetty sumerilaisten jumalien mukaan.",
-     "Joulukuussa Eldritchistä tuli myös Android-sovellus (Capacitor), ja GlobeCiv3:n keksintöpuu ylsi atomiaikaan. Jouluviikolla syntyi Käli 2030: seitsemän 3D-konseptia siitä, miltä käyttöliittymä voisi tuntua vuonna 2030. Osa loppuvuoden commiteista on ajastettujen bottien tekemiä: ne hakevat ottelut, kertoimet ja sarjataulukot, kun muut nukkuvat."
+     "Joulukuussa Eldritchistä tuli myös Android-sovellus (Capacitor), ja GlobeCiv3:n keksintöpuu ylsi atomiaikaan. Jouluviikolla syntyi Käli 2030: seitsemän 3D-konseptia siitä, miltä käyttöliittymä voisi tuntua vuonna 2030. Samalla viikolla Angelic Waves, lokakuussa 2025 alkanut sävelmittari, kirjoitettiin kokonaan uudelleen. Osa loppuvuoden commiteista on ajastettujen bottien tekemiä: ne hakevat ottelut, kertoimet ja sarjataulukot, kun muut nukkuvat."
     ],
     "en": [
      "October is the busiest month in the history (616 commits). Four new projects started within a week: Lihastohtori (React Three Fiber and a glTF pipeline), Vaihtokaupat (Worker and R2, axe tests), Nekapool 2 (a team’s home page with a live score sheet over ntfy.sh) and GlobeCiv3, the third version of the series.",
      "In November this site got a new look, AI-Koulu was rewritten and translated into English, and Ihanus1.0 began: a value engine for football pools and a sister project to Toni1.0. GlobeCiv3 got a team of five AI agents named after Sumerian gods.",
-     "In December Eldritch also became an Android app (Capacitor), and GlobeCiv3’s science tree reached the atomic age. Christmas week brought Käli 2030: seven 3D concepts of how a user interface might feel in 2030. Some of the late-year commits were made by scheduled bots: they fetch matches, odds and league tables while everyone else sleeps."
+     "In December Eldritch also became an Android app (Capacitor), and GlobeCiv3’s science tree reached the atomic age. Christmas week brought Käli 2030: seven 3D concepts of how a user interface might feel in 2030. The same week Angelic Waves, a pitch meter begun in October 2025, was rewritten from scratch. Some of the late-year commits were made by scheduled bots: they fetch matches, odds and league tables while everyone else sleeps."
     ]
    },
    "ai": {
@@ -276,19 +276,6 @@
    },
    "repoUrl": "https://github.com/SamppaFIN/PokerMaster",
    "id": "pokermaster"
-  },
-  {
-   "repo": "AngelicWaves",
-   "name": "AngelicWaves",
-   "start": "2025-10-07",
-   "last": "2026-12-23",
-   "commits": 14,
-   "one": {
-    "fi": "Taajuusdetektori. Poistettiin portfoliosta 2.6.2026.",
-    "en": "Frequency detector. Removed from the portfolio on 2 June 2026."
-   },
-   "repoUrl": "https://github.com/SamppaFIN/AngelicWaves",
-   "id": "angelicwaves"
   }
  ],
  "threads": [
@@ -914,6 +901,10 @@
      "date": "2025-07-26"
     },
     {
+     "id": "angelicwaves",
+     "date": "2025-10-07"
+    },
+    {
      "id": "ai-koulu",
      "date": "2026-05-30"
     },
@@ -983,6 +974,10 @@
     {
      "id": "nutriscan",
      "date": "2025-03-12"
+    },
+    {
+     "id": "angelicwaves",
+     "date": "2025-10-07"
     },
     {
      "id": "ai-koulu",
@@ -1061,6 +1056,10 @@
     },
     {
      "id": "kali2030",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "angelicwaves",
      "date": "2026-12-23"
     }
    ],
@@ -1175,6 +1174,10 @@
    },
    "src": "R, V",
    "uses": [
+    {
+     "id": "angelicwaves",
+     "date": "2025-10-07"
+    },
     {
      "id": "globeciv",
      "date": "2026-01-24"
@@ -1292,6 +1295,10 @@
     {
      "id": "ihanus1-0",
      "date": "2026-11-09"
+    },
+    {
+     "id": "angelicwaves",
+     "date": "2026-12-23"
     }
    ],
    "note": {

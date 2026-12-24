@@ -471,7 +471,7 @@ void main(){
         p.image ? el('img', { src: p.image, alt: '', width: p.imageW, height: p.imageH, loading: 'lazy', decoding: 'async' }) : null,
         el('div', { class: 'pc-title' },
           el('div', { class: 'pc-badges' },
-            el('span', { class: 'status', text: p.top ? `Top 7 · ${p.top}` : T.statusPort }),
+            el('span', { class: 'status', text: p.top ? `Top 10 · ${p.top}` : T.statusPort }),
             el('span', { class: 'status verdict', text: `${verdict(p.score)} · ${p.score} ${T.pts}` }),
             o.s != null ? el('span', { class: 'mono score', text: 's = ' + fmt2(o.s) }) : null),
           o.heading === false ? null : el('h' + (lv - 1), { text: p.name }),
