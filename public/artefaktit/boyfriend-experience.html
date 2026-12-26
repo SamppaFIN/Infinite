@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boyfriend Experience</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:light dark;
+--wine:light-dark(#5b0f28,#3d0a1a);--bg:light-dark(#ffd3d9,#220510);--card:light-dark(#fff,#3b0e1d);
+--ink:light-dark(#37061a,#ffe3e6);--mut:light-dark(#7a2f47,#e3a9b5);--line:light-dark(#eda5b2,#6a2439);
+--soft:light-dark(#ffe9ec,#4a1426);--acc:light-dark(#ff4f2e,#ff5b3a);--on:#2b0410}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo,.big{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:21px;line-height:1.2}
+p{margin:0;max-width:66ch}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,76px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+input:not([type=checkbox],[type=range]),select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card)}
+textarea{min-height:84px;resize:vertical}
+label{display:grid;gap:5px;font-size:14px;font-weight:600;align-content:start}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--acc)}
+.btn{min-height:46px;padding:10px 20px;border:0;border-radius:99px;background:var(--acc);color:var(--on);font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{filter:brightness(1.08)}
+.txt{min-height:44px;padding:8px 14px;border:1.5px solid currentColor;border-radius:99px;background:none;font-weight:600;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.note{font-size:14px;color:var(--mut)}
+
+/* etusivu */
+.hero{background:var(--wine);color:#ffe3e6;position:relative}
+.hero nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:14px max(5vw,16px);max-width:calc(1240px + 10vw);margin:auto}
+.logo{font-size:21px;margin-right:auto;text-decoration:none;padding:8px 0}
+.hero nav a:not(.logo){text-decoration:none;font-weight:500;padding:10px 0}.hero nav a:hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:min(640px,80vh)}
+.say{padding:clamp(20px,4vw,56px) clamp(20px,3vw,48px) clamp(28px,4vw,56px) max(5vw,16px,calc((100vw - 1240px)/2));display:grid;gap:20px;align-content:center}
+.say p{font-size:18px;max-width:44ch}
+.scene{position:relative;min-height:300px}.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.find{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--card);color:var(--ink);padding:16px;border-radius:14px}
+.find label:nth-child(3){grid-column:1/-1}.find .btn{grid-column:1/-1}
+
+/* palsta */
+.head{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.bar{display:grid;grid-template-columns:2fr 1fr 1.3fr 1fr;gap:12px;margin-bottom:14px;align-items:start}
+.row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;min-height:46px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{display:grid;grid-template-rows:auto 1fr;background:var(--card);border:0;border-radius:14px;overflow:hidden;padding:0;text-align:left;cursor:pointer;transition:transform .18s}
+.card:hover{transform:translateY(-4px)}
+.card svg{display:block;width:100%;height:auto}
+.card div{padding:14px 16px 16px;display:grid;gap:8px;grid-template-rows:auto 1fr auto}
+.card q,.ad q{font:400 18px/1.28 "Young Serif",Georgia,serif;quotes:none;overflow-wrap:anywhere}
+.card span{font-size:14px;color:var(--mut)}.card b{font-size:16px}
+.who{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.none{grid-column:1/-1;background:var(--card);border-radius:14px;padding:32px;display:grid;gap:14px;justify-items:start}
+
+/* ilta */
+.eve{background:var(--card)}
+.line{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.line li{padding:22px 22px 0 0;border-top:4px solid var(--acc);position:relative;display:grid;gap:8px;align-content:start}
+.line li::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--acc);border:4px solid var(--card)}
+.line li:last-child{border-color:transparent;border-image:linear-gradient(90deg,var(--acc),transparent) 1}
+.line .big{font-size:26px}
+
+/* säännöt */
+.rules{background:var(--acc);color:var(--on)}
+.rules .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:28px 56px}
+.rules .lead{display:grid;gap:16px;align-content:start}
+.rules .lead p{font-size:18px}
+.rules dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
+.rules dt{font:400 21px/1.2 "Young Serif",Georgia,serif;margin-bottom:5px}.rules dd{margin:0}
+.rules :focus-visible{outline-color:var(--on)}
+
+/* oma ilmoitus */
+.join{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px 56px;align-items:start}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form .w{grid-column:1/-1}
+.ad{background:var(--card);border-radius:14px;overflow:hidden}.ad svg{display:block;width:100%;height:auto;max-height:290px}
+.ad>div{padding:16px 18px 20px;display:grid;gap:10px}
+.sum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:baseline}
+.sum .big{font-size:30px;white-space:nowrap}
+
+.faq{background:var(--soft)}
+.faq dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 56px;margin:26px 0 0}
+.faq dt{font-weight:700;font-size:18px}.faq dd{margin:4px 0 0;max-width:62ch}
+footer{background:var(--wine);color:#ffe3e6;padding:36px max(5vw,16px)}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+footer p{font-size:15px;max-width:60ch}
+
+/* ikkunat */
+dialog{border:0;padding:0;border-radius:16px;background:var(--card);color:var(--ink);width:min(940px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:#22051099}
+.xw{position:sticky;top:0;height:0;z-index:2;display:flex;justify-content:flex-end;align-items:flex-start}
+.x{margin:10px 10px 0 0;flex:none;background:var(--card);border:1.5px solid var(--line);border-radius:99px;min-height:44px;padding:6px 16px;font-weight:600;cursor:pointer}
+.pro{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.pro aside{background:var(--soft);display:grid;gap:16px;align-content:start;padding-bottom:24px}
+.pro aside svg{display:block;width:100%;height:auto}
+.pro aside>*:not(svg){margin:0 22px}
+.pro dl{display:grid;gap:10px}.pro dt{font-size:14px;color:var(--mut)}.pro dd{margin:0;font-weight:500}
+.book{padding:22px 24px 26px;display:grid;gap:16px;align-content:start}
+.book h2{font-size:27px;padding-right:90px}
+fieldset{border:0;margin:0;padding:0}legend{font-size:14px;font-weight:600;padding:0;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:block;position:relative;font-size:15px;font-weight:500}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:44px;padding:6px 13px;border:1.5px solid var(--line);border-radius:8px}
+.chips :checked+span{background:var(--wine);border-color:var(--wine);color:#fff}
+.chips :focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bill{background:var(--soft);border-radius:10px;padding:14px 16px;display:grid;gap:4px}
+.bill .sum:last-child{border-top:1.5px solid var(--line);margin-top:6px;padding-top:8px}
+.ok{display:flex;gap:12px;font-weight:500;font-size:15px;align-items:start}.ok input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--acc)}
+.err{background:var(--acc);color:var(--on);border-radius:8px;padding:10px 14px;font-weight:600}.err:empty{display:none}
+.mine{padding:24px;display:grid;gap:16px}.mine article{border-top:1.5px solid var(--line);padding-top:16px;display:grid;gap:8px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:repeat(2,minmax(0,1fr))}.line{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.rules .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.logo{width:100%;padding-bottom:0}.hero nav{gap:0 20px}.join{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
+@media(max-width:680px){
+.top{grid-template-columns:minmax(0,1fr)}.scene{order:-1;min-height:36vh}.say{padding:24px 16px 28px;gap:16px}
+.join,.faq dl,.pro,.rules dl{grid-template-columns:minmax(0,1fr)}
+.pro aside svg{max-height:230px}.line{padding-left:10px;row-gap:0}.line li{grid-column:1/-1;border-top:0;border-left:4px solid var(--acc);padding:0 0 28px 22px;border-image:none}.line li:last-child{border-image:none;border-color:transparent}.line li::before{top:2px;left:-12px}}
+@media(max-width:430px){.grid{gap:12px}.card q{font-size:16px}.card div{padding:12px}.who{display:grid;gap:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<meta name="description" content="Prototyyppi seuranhakupalstasta: kohteliasta seuraa päivälliselle, häihin tai teatteriin."><meta property="og:type" content="article"><meta property="og:site_name" content="Infinite"><meta property="og:title" content="Boyfriend Experience"><meta property="og:description" content="Prototyyppi seuranhakupalstasta: kohteliasta seuraa päivälliselle, häihin tai teatteriin."></head>
+<body>
+<a href="../artefaktipankki/" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;background:#09141b;color:#eef7f5;border:1px solid #6ee7a8;border-radius:10px;padding:10px 14px;font:600 13px/1 system-ui,sans-serif;text-decoration:none">← Artefaktipankki</a>
+<header class="hero" id="alku">
+<nav aria-label="Päävalikko"><a class="logo" href="#alku">Boyfriend Experience</a><a href="#seuralaiset">Seuralaiset</a><a href="#ilta">Illan kulku</a><a href="#saannot">Pelisäännöt</a><a href="#ilmoita">Jätä ilmoitus</a><button class="txt" id="mineBtn" type="button">Omat pyynnöt</button></nav>
+<div class="top">
+<div class="say">
+<h1>Hyvää seuraa päivälliselle</h1>
+<p>Seuranhakupalsta, jolta tilaat kohteliaan miehen seuraksesi ravintolaan, häihin tai teatteriin. Pelkkää seuraa, ei mitään seksuaalista.</p>
+<form class="find" id="find">
+<label>Kaupunki<select id="city"></select></label>
+<label>Päivä<input type="date" id="day"></label>
+<label>Tilaisuus<select id="occ"></select></label>
+<button class="btn">Näytä seuralaiset</button>
+</form>
+</div>
+<div class="scene" id="scene"></div>
+</div>
+</header>
+
+<main>
+<section class="band" id="seuralaiset"><div class="in">
+<div class="head"><h2>Seuralaisten ilmoitukset</h2><p class="note">Prototyyppi: henkilöt, hinnat ja ehdot ovat keksittyjä esimerkkejä.</p></div>
+<div class="bar">
+<label>Haku<input type="search" id="q" placeholder="Esim. jazz, viini, purjehdus"></label>
+<label>Kieli<select id="lang"></select></label>
+<label><span>Tuntihinta enintään <span id="maxOut"></span></span><input type="range" id="max" min="55" max="100" step="5"></label>
+<label>Järjestys<select id="sort"><option value="ad">Uusimmat ensin</option><option value="lo">Edullisin ensin</option><option value="hi">Kallein ensin</option><option value="age">Nuorin ensin</option></select></label>
+</div>
+<div class="row"><b id="count" aria-live="polite"></b><button class="txt" type="button" id="reset">Tyhjennä rajaukset</button></div>
+<div class="grid" id="list"></div>
+</div></section>
+
+<section class="band eve" id="ilta"><div class="in">
+<h2>Näin ilta kulkee</h2>
+<ol class="line">
+<li><span class="big">Pyyntö</span><p>Valitset seuralaisen, päivän ja paikan. Kerrot parilla lauseella, millainen ilta on kyseessä.</p></li>
+<li><span class="big">Vahvistus</span><p>Seuralainen hyväksyy tai kieltäytyy vuorokauden kuluessa. Maksu varataan vasta hyväksynnästä.</p></li>
+<li><span class="big">Tapaaminen</span><p>Näette ravintolan ovella. Kumpikin kuittaa sovelluksessa, että oikea ihminen saapui paikalle.</p></li>
+<li><span class="big">Kotimatka</span><p>Ilta päättyy samaan julkiseen paikkaan. Kumpikin lähtee omia teitään ja antaa palautteen.</p></li>
+</ol>
+</div></section>
+
+<section class="band rules" id="saannot"><div class="in">
+<div class="lead"><h2>Seuraa, ei seksiä</h2><p>Seksuaaliset palvelut, ehdotukset ja vihjailu ovat kiellettyjä kummaltakin osapuolelta. Yksi rikkomus sulkee tilin.</p></div>
+<dl>
+<div><dt>Aina julkisessa paikassa</dt><dd>Tapaaminen alkaa ja päättyy ravintolassa, juhlissa tai muualla ihmisten ilmoilla. Kodit ja hotellihuoneet eivät käy.</dd></div>
+<div><dt>Molemmat tunnistetaan</dt><dd>Asiakas ja seuralainen todistavat henkilöllisyytensä ja täysi-ikäisyytensä ennen ensimmäistä pyyntöä.</dd></div>
+<div><dt>Kosketus on kohteliaisuutta</dt><dd>Kättely, käsikynkkä ja tanssi onnistuvat, jos molemmat haluavat. Muusta ei voi sopia.</dd></div>
+<div><dt>Raha kulkee palvelussa</dt><dd>Hinta näkyy etukäteen. Käteinen, lisämaksut ja sivusopimukset ovat kiellettyjä.</dd></div>
+<div><dt>Aina saa lähteä</dt><dd>Kumpi tahansa voi päättää illan milloin vain, eikä syytä tarvitse selittää toiselle.</dd></div>
+<div><dt>Ilmoita heti</dt><dd>Jokaisessa keskustelussa ja varauksessa on ilmoituspainike. Hätätilanteessa soita 112.</dd></div>
+</dl>
+</div></section>
+
+<section class="band" id="ilmoita"><div class="in">
+<div class="head"><h2>Jätä oma ilmoituksesi</h2><p>Oletko sinä se, jonka viereen aina halutaan istua? Kirjoita ilmoitus ja katso, miltä se näyttää palstalla.</p></div>
+<div class="join">
+<form class="form" id="join">
+<label>Etunimi<input id="aName" maxlength="24" autocomplete="off"></label>
+<label>Kaupunki<select id="aCity"></select></label>
+<label class="w">Ilmoituksen otsikko<textarea id="aHead" maxlength="110"></textarea></label>
+<label><span>Tuntihinta <span id="aRateOut"></span></span><input type="range" id="aRate" min="40" max="150" step="5"></label>
+<label><span>Kolmen tunnin iltoja kuussa <span id="aNOut"></span></span><input type="range" id="aN" min="1" max="16"></label>
+<div class="w row"><button class="btn">Tallenna luonnos</button><span class="note" id="aMsg" aria-live="polite">Luonnos jää vain tähän selaimeen.</span></div>
+</form>
+<div class="ad"><div id="aPic" style="padding:0"></div><div><div class="who"><b id="pWho"></b><b id="pRate"></b></div><q id="pHead"></q>
+<div class="sum"><span class="note">Tulot kuussa ennen veroja</span><span class="big" id="pSum"></span></div></div></div>
+</div>
+</div></section>
+
+<section class="band faq"><div class="in">
+<h2>Kysyttyä</h2>
+<dl>
+<div><dt>Kuka maksaa päivällisen?</dt><dd>Asiakas maksaa ravintolalaskun, myös seuralaisen annoksen. Tuntihinta kattaa vain seuran.</dd></div>
+<div><dt>Mitä palvelu maksaa?</dt><dd>Seuralaisen hinnan päälle tulee 15 prosentin palvelumaksu. Seuralainen saa oman tuntihintansa kokonaan.</dd></div>
+<div><dt>Voiko pyynnön perua?</dt><dd>Peruminen on maksutonta 24 tuntiin asti ennen tapaamista. Sen jälkeen veloitetaan yksi tunti.</dd></div>
+<div><dt>Voiko seuralaista esitellä poikaystävänä?</dt><dd>Voi, jos siitä sovitaan etukäteen. Kerro pyynnössä, keitä paikalla on ja mitä heille on kerrottu.</dd></div>
+</dl>
+</div></section>
+</main>
+<footer><div class="in"><div class="logo">Boyfriend Experience</div><p>Seuraa täysi-ikäisille. Palvelu ei välitä, mainosta eikä salli seksuaalipalveluja. Tämä on prototyyppi: pyyntöjä ei lähetetä eikä maksuja veloiteta.</p></div></footer>
+
+<dialog id="dlg" aria-label="Seuralaisen tiedot ja varauspyyntö"></dialog>
+<dialog id="mine" aria-label="Omat pyynnöt"></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),KEY='bfe-proto-1',FEE=.15;
+const CITIES=['Helsinki','Espoo','Tampere','Turku','Oulu'],OCC=['Päivällinen','Häät ja juhlat','Teatteri tai konsertti','Työtilaisuus','Tanssit'],LANG=['suomi','ruotsi','englanti','ranska','arabia','saksa'];
+const P=[
+{id:'eero',n:'Eero',age:41,c:'Helsinki',r:85,min:2,l:[0,1,2],o:[0,2,3],d:[2,3,4,5,6],ad:'Kuuntelen tarinan loppuun, myös sen pitkän version.',bio:'Radiotoimittaja, joka on kysynyt työkseen kaksikymmentä vuotta. Viihdyn pitkissä päivällisissä ja pienissä ravintoloissa.',t:'jazz, kirjat, kaupunkihistoria',f:'Pohjoismainen, italialainen',s:{bg:'#ffb39f',sk:'#f0bd9a',h:'#6b3f2a',hs:'side',b:'stub',w:'suit',j:'#26375e'}},
+{id:'karim',n:'Karim',age:45,c:'Espoo',r:90,min:3,l:[0,2,4],o:[0,1,3],d:[4,5,6],ad:'Tilaan pöytään liikaa ruokaa ja pidän sinulle hyvää seuraa.',bio:'Arkkitehti ja innokas kotikokki. Osaan jutella anopille, toimitusjohtajalle ja viisivuotiaalle samassa pöydässä.',t:'arkkitehtuuri, ruoka, jalkapallo',f:'Libanonilainen, kala',s:{bg:'#ffd27a',sk:'#c98d62',h:'#1f1512',hs:'short',b:'full',w:'shirt',j:'#f4f1ee',g:1}},
+{id:'antti',n:'Antti',age:38,c:'Oulu',r:60,min:3,l:[0,2],o:[1,4,0],d:[5,6,0],ad:'Tulen häihin, tanssin tätien kanssa ja muistan kaikkien nimet.',bio:'Luokanopettaja, joten yllätykset eivät hätkähdytä. Valssi, humppa ja fusku sujuvat, tango kohtalaisesti.',t:'tanssi, retkeily, suomalainen pop',f:'Kaikki, paitsi maksalaatikko',s:{bg:'#a9d3f5',sk:'#f5c9a8',h:'#d49a4a',hs:'curly',b:'',w:'suit',j:'#7a2440'}},
+{id:'johannes',n:'Johannes',age:52,c:'Turku',r:95,min:2,l:[0,1,2,5],o:[0,2,3],d:[1,2,3,4,5],ad:'Hyvä ryhti, tweedtakki ja mielipide jokaisesta Bergmanin elokuvasta.',bio:'Antiikkikauppias. Avaan ovet, muistan mitä kerroit alkuruoalla ja osaan myös olla hiljaa konsertissa.',t:'elokuva, taide, viini',f:'Ranskalainen, riista',s:{bg:'#f59bb0',sk:'#eab795',h:'#b9b3b0',hs:'side',b:'mous',w:'suit',j:'#6e5a3c'}},
+{id:'samuel',n:'Samuel',age:29,c:'Helsinki',r:65,min:2,l:[0,2,3],o:[0,1,2],d:[3,4,5,6,0],ad:'Kysyn ensin, mitä sinulle oikeasti kuuluu.',bio:'Sairaanhoitaja ja kuorolaulaja. Rauhallinen seuralainen iltaan, johon et halua mennä yksin.',t:'kuoromusiikki, matkustus, lautapelit',f:'Etiopialainen, kasvisruoka',s:{bg:'#ffe08f',sk:'#7d4a30',h:'#1a100d',hs:'crop',b:'',w:'turtle',j:'#d6452b'}},
+{id:'veikko',n:'Veikko',age:61,c:'Tampere',r:75,min:2,l:[0,1,2],o:[0,4,2],d:[0,1,2,3,4,5,6],ad:'Entinen konepäällikkö. Tarinoita riittää jälkiruokaan asti.',bio:'Kolmekymmentä vuotta merellä, nyt vapailla. Seuraksi päivälliselle, tanssilavalle tai kesäteatteriin.',t:'purjehdus, vanhat autot, iskelmä',f:'Kala, kotiruoka',s:{bg:'#9fc6e8',sk:'#eeb797',h:'#efeae6',hs:'bald',b:'full',w:'turtle',j:'#1f3a5c'}},
+{id:'leo',n:'Leo',age:36,c:'Helsinki',r:80,min:2,l:[0,2,5],o:[0,3,2],d:[1,2,3,4],ad:'Selviän työpaikan pikkujouluista kunnialla. Autan sinuakin.',bio:'Pelisuunnittelija, joka oppi small talkin messuilla. Hyvä valinta, kun illassa on paljon vieraita ihmisiä.',t:'pelit, sarjakuvat, juoksu',f:'Japanilainen, ramen',s:{bg:'#c9b3ea',sk:'#eec19c',h:'#2a1c1a',hs:'long',b:'stub',w:'shirt',j:'#ffd6dc',g:1}},
+{id:'miikka',n:'Miikka',age:34,c:'Tampere',r:70,min:3,l:[0,2],o:[0,1,4],d:[4,5,6],ad:'Osaan syödä ravun siististi. Melkein.',bio:'Puuseppä ja juhlien luottovieras. Pukeudun tilaisuuden mukaan ja jaksan nauraa samoille vitseille.',t:'käsityöt, stand up, jääkiekko',f:'Rapujuhlat, grilli',s:{bg:'#ff9d85',sk:'#f4c4a4',h:'#a8482a',hs:'short',b:'full',w:'suit',j:'#2f4a45'}}];
+
+/* piirretty muotokuva, valo tulee vasemmalta */
+let uid=0;
+const body=s=>{const k='h'+uid++,H=s.h,head='M72 112C72 58 168 58 168 112C168 162 148 190 120 190C92 190 72 162 72 112Z';
+const hair={short:`<path d="M67 114C60 62 90 41 126 43C166 45 180 74 173 114C169 99 162 89 151 84C128 92 98 90 85 82C76 90 71 100 67 114Z" fill="${H}"/>`,
+side:`<path d="M66 116C54 58 94 32 136 36C174 40 184 78 173 116C171 101 167 91 158 83C136 86 110 80 97 67C93 84 74 93 66 116Z" fill="${H}"/><path d="M97 67C110 52 134 47 152 54" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="4" stroke-linecap="round"/>`,
+crop:`<path d="M70 106C66 62 92 48 120 48C148 48 174 62 170 106C166 88 156 78 120 78C84 78 74 88 70 106Z" fill="${H}"/>`,
+curly:[[74,92,15],[82,70,18],[102,54,19],[126,49,20],[149,58,19],[163,76,17],[168,96,12],[112,70,16],[138,70,16]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="${H}"/>`).join(''),
+long:`<path d="M68 120C58 60 92 40 120 42C148 40 182 60 172 120C168 96 146 84 122 62C104 84 74 94 68 120Z" fill="${H}"/>`,
+bald:`<path d="M69 124C66 108 70 98 76 92C76 104 75 114 74 126Z M171 124C174 108 170 98 164 92C164 104 165 114 166 126Z" fill="${H}"/><ellipse cx="102" cy="82" rx="14" ry="7" fill="#fff" opacity=".28" transform="rotate(-28 102 82)"/>`}[s.hs];
+const beard={full:`<path d="M66 118C78 130 82 146 98 146C108 138 132 138 142 146C158 146 162 130 174 118V200H66Z" fill="${H}"/>`,stub:`<path d="M66 122C78 134 84 148 98 146C108 140 132 140 142 146C156 148 162 134 174 122V200H66Z" fill="${H}" opacity=".28"/>`,mous:`<path d="M98 157C104 146 116 146 120 150C124 146 136 146 142 157C132 156 126 157 120 155C114 157 108 156 98 157Z" fill="${H}"/>`}[s.b]||'';
+const B='M12 284C14 232 58 218 98 206H142C182 218 226 232 228 284Z',shade=`<clipPath id="${k}b"><path d="${B}"/></clipPath><path clip-path="url(#${k}b)" d="M150 200C164 230 160 260 156 290H240V200Z" opacity=".15"/>`;
+const wear={suit:`<path d="${B}" fill="${s.j}"/>${shade}<path d="M97 203L120 268L143 203Z" fill="#fff"/><path d="M114 220H126L131 262L120 284L109 262Z" fill="${s.tie||'#ff4f2e'}"/><path d="M97 204L82 226L98 236L92 246L118 284L120 262Z M143 204L158 226L142 236L148 246L122 284L120 262Z" fill="${s.j}"/><path d="M97 204L82 226L98 236L92 246L118 284M143 204L158 226L142 236L148 246L122 284" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="2"/>`,
+shirt:`<path d="${B}" fill="${s.j}"/>${shade}<path d="M100 200L120 238L140 200Z" fill="${s.sk}"/><path d="M98 198L84 220L108 240L120 238Z M142 198L156 220L132 240L120 238Z" fill="${s.j}" stroke="#000" stroke-opacity=".22" stroke-width="2" stroke-linejoin="round"/><path d="M120 238V284" stroke="#000" stroke-opacity=".22" stroke-width="2"/>`,
+turtle:`<path d="${B}" fill="${s.j}"/>${shade}<path d="M95 186C108 194 132 194 145 186L148 214C130 224 110 224 92 214Z" fill="${s.j}"/><path d="M93 210C110 220 130 220 147 210" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="2.5"/>`}[s.w];
+return `${s.hs=='long'?`<path d="M66 100C56 150 58 190 72 208H168C182 190 184 150 174 100Z" fill="${H}"/>`:''}<path d="M100 160H140V212Q120 226 100 212Z" fill="${s.sk}"/><path d="M100 176C112 196 130 194 140 176V212Q120 226 100 212Z" opacity=".18"/>${wear}
+<ellipse cx="71" cy="124" rx="9" ry="14" fill="${s.sk}"/><ellipse cx="169" cy="124" rx="9" ry="14" fill="${s.sk}"/><ellipse cx="169" cy="124" rx="9" ry="14" opacity=".14"/>
+${s.hs=='side'?`<path d="M66 116C54 58 94 32 136 36C174 40 184 78 173 116Z" fill="${H}"/>`:''}<clipPath id="${k}"><path d="${head}"/></clipPath><path d="${head}" fill="${s.sk}"/><g clip-path="url(#${k})">${beard}<path d="M146 50C160 100 156 150 128 196H180V50Z" opacity=".11"/><circle cx="90" cy="140" r="11" fill="#ff5a4a" opacity=".16"/></g>
+<path d="M90 104Q100 97 110 103M130 103Q140 97 150 104" fill="none" stroke="${s.hs=='bald'?'#a89c96':H}" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="101" cy="119" rx="4.4" ry="5.2" fill="#22100f"/><ellipse cx="139" cy="119" rx="4.4" ry="5.2" fill="#22100f"/><circle cx="99.6" cy="117" r="1.5" fill="#fff"/><circle cx="137.6" cy="117" r="1.5" fill="#fff"/>
+<path d="M121 118C122 130 129 137 124 141C121 143 117 142 115 140" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
+<path d="M103 158Q120 164 137 158Q132 175 120 175Q108 175 103 158Z" fill="#7d1f28"/><path d="M106 159.500Q120 164 134 159.500L131 165Q120 168 109 165Z" fill="#fff"/>${hair}
+${s.g?'<g fill="#fff" fill-opacity=".16" stroke="#22100f" stroke-width="3.500"><rect x="84" y="106" width="32" height="26" rx="10"/><rect x="124" y="106" width="32" height="26" rx="10"/><path d="M116 116Q120 113 124 116M84 115L72 112M156 115L168 112" fill="none"/></g>':''}`};
+const pic=(s,y=20,h=260)=>`<svg viewBox="0 ${y} 240 ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect y="0" width="240" height="284" fill="${s.bg}"/><circle cx="52" cy="70" r="120" fill="#fff" opacity=".2"/>${body(s)}</svg>`;
+
+/* etusivun kuva: katsoja istuu tyhjällä paikalla */
+const glass=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="6" cy="2" rx="34" ry="7" fill="#b84a62" opacity=".45"/><ellipse cx="0" cy="0" rx="25" ry="6" fill="#ffeef0"/><path d="M-2.500 0V-62H2.500V0Z" fill="#ffeef0"/><path d="M-27 -142C-34 -92 -22 -62 0 -60C22 -62 34 -92 27 -142Z" fill="#fff" opacity=".45"/><path d="M-30 -108C-28 -78 -16 -65 0 -64C16 -65 28 -78 30 -108Z" fill="#a3122f"/><ellipse cx="0" cy="-108" rx="30" ry="5" fill="#d0304c"/><path d="M-19 -134C-23 -110 -20 -92 -14 -82" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></g>`;
+const plate=(x,y,rx,ry)=>`<ellipse cx="${x+6}" cy="${y+9}" rx="${rx}" ry="${ry}" fill="#b84a62" opacity=".4"/><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff"/><ellipse cx="${x}" cy="${y+1}" rx="${rx*.68}" ry="${ry*.66}" fill="#ffe4e8"/>`;
+const win=[[70,372],[92,372],[70,402],[150,338],[176,338],[150,372],[262,392],[284,392],[560,352],[584,352],[560,386],[640,382],[664,382],[664,412],[720,350]];
+$('scene').innerHTML=`<svg viewBox="0 0 800 700" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Pukumies istuu ravintolapöydässä ja hymyilee. Vastapäinen paikka on vapaana.">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2557c"/><stop offset="1" stop-color="#ffc09a"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="700" fill="#7a1836"/><rect x="28" y="36" width="744" height="500" rx="10" fill="#4b0b20"/><rect x="42" y="50" width="716" height="486" fill="url(#sky)"/>
+<circle cx="640" cy="150" r="46" fill="#ffe9c9"/>
+<path d="M42 330H110V300H128V330H196V360H250V318L300 288L350 318V536H42Z M520 536V320H556V296H610V340H690V310H758V536Z" fill="#c94468" opacity=".6"/>
+<path d="M42 352H112V318H206V376H244V360H312V536H42Z M500 536V404H540V330H612V364H690V330H758V536Z" fill="#7d1d43"/>
+${win.map(w=>`<rect x="${w[0]}" y="${w[1]}" width="12" height="16" fill="#ffd98a"/>`).join('')}
+<path d="M274 50H288V536H274Z M512 50H526V536H512Z M42 214H758V224H42Z" fill="#4b0b20"/>
+<path d="M0 0H86C96 180 70 360 28 540H0Z" fill="#ff4f2e"/><path d="M30 0H52C58 190 40 370 10 540H0V400C22 260 32 130 30 0Z" fill="#c9311a"/>
+<path d="M800 0H714C704 180 730 360 772 540H800Z" fill="#e03f21"/><path d="M764 0H744C740 190 760 370 790 540H800V400C776 260 766 130 764 0Z" fill="#b02a16"/>
+<path d="M232 600V330Q232 282 280 282H520Q568 282 568 330V600Z" fill="#36081a"/><path d="M248 600V336Q248 298 286 298H514Q552 298 552 336V600Z" fill="#4f0f28"/>
+<g transform="translate(184 92) scale(1.8)">${body({sk:'#efbb97',h:'#3a2019',hs:'side',b:'stub',w:'suit',j:'#23345c',tie:'#ffb3c0'})}</g>
+<ellipse cx="400" cy="722" rx="580" ry="208" fill="#ffc0ca"/><path d="M400 514C720 514 980 607 980 722H560C640 640 560 540 400 514Z" fill="#f59db0" opacity=".45"/>
+<ellipse cx="236" cy="566" rx="180" ry="62" fill="url(#glow)"/>
+${plate(400,556,92,24)}${glass(538,574,.92)}
+<g><ellipse cx="238" cy="592" rx="34" ry="8" fill="#b84a62" opacity=".45"/><path d="M212 588Q232 600 252 588L247 574H217Z" fill="#c9311a"/><rect x="222" y="470" width="20" height="108" fill="#fff3ee"/><path d="M234 470H242V578H234Z" fill="#f3b9bd"/><circle cx="232" cy="444" r="62" fill="url(#glow)"/><path d="M232 418C248 440 244 462 232 464C220 462 216 440 232 418Z" fill="#ffc94a"/><path d="M232 438C240 450 238 460 232 461C226 460 224 450 232 438Z" fill="#fff6d8"/></g>
+<g><path d="M82 652L98 586L186 580L196 646Z" fill="#fff"/><path d="M186 580L196 646L212 640L198 584Z" fill="#e9a3b1"/><text x="140" y="627" text-anchor="middle" transform="rotate(-4 140 620)" font-family="Young Serif,Georgia,serif" font-size="23" fill="#5b0f28">Varattu</text></g>
+${plate(400,684,190,50)}<path d="M330 690C350 650 392 640 402 676C420 640 466 654 474 692C440 706 366 706 330 690Z" fill="#ff4f2e"/><path d="M402 676C420 640 466 654 474 692C456 700 430 702 402 702Z" fill="#d43a1c"/>
+${glass(646,668,1.22)}</svg>`;
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const eur=n=>new Intl.NumberFormat('fi-FI',{style:'currency',currency:'EUR',minimumFractionDigits:Number.isInteger(n)?0:2}).format(n);
+const pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const day=s=>{const a=s.split('-');return new Date(+a[0],a[1]-1,+a[2])};
+const show=(s,w='short')=>new Intl.DateTimeFormat('fi-FI',{weekday:w,day:'numeric',month:'numeric'}).format(day(s));
+const plus=n=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)};
+const dates=p=>Array.from({length:28},(_,i)=>plus(i+1)).filter(d=>p.d.includes(d.getDay())).slice(0,8).map(iso);
+const F0={city:'',day:'',occ:'',q:'',lang:'',max:100,sort:'ad'};
+let S={f:{...F0},req:[],a:{aName:'Tuomas',aCity:'Helsinki',aHead:'Osaan viinilistan ulkoa, mutta juon mieluummin sitä, mistä sinä pidät.',aRate:75,aN:4},b:null,view:''};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({f:S.f,req:S.req,a:S.a}))}catch(e){}};
+const opts=(a,first)=>(first?`<option value="">${first}</option>`:'')+a.map(x=>`<option>${x}</option>`).join('');
+$('city').innerHTML=opts(CITIES,'Koko Suomi');$('occ').innerHTML=opts(OCC,'Mikä tahansa');$('lang').innerHTML=opts(LANG,'Kaikki');$('aCity').innerHTML=opts(CITIES);
+$('day').min=iso(plus(1));
+
+function list(){
+ const f=S.f,q=f.q.trim().toLowerCase();$('maxOut').textContent=eur(+f.max);
+ let r=P.filter(p=>(!f.city||p.c==f.city)&&(!f.day||p.d.includes(day(f.day).getDay()))&&(!f.occ||p.o.includes(OCC.indexOf(f.occ)))&&(!f.lang||p.l.includes(LANG.indexOf(f.lang)))&&p.r<=f.max&&(!q||[p.n,p.ad,p.bio,p.t,p.f,p.c].join(' ').toLowerCase().includes(q)));
+ if(f.sort!='ad')r.sort((a,b)=>f.sort=='lo'?a.r-b.r:f.sort=='hi'?b.r-a.r:a.age-b.age);
+ $('count').textContent=r.length==1?'1 ilmoitus':r.length+' ilmoitusta';
+ $('reset').hidden=Object.keys(F0).every(k=>String(f[k])==String(F0[k]));
+ $('list').innerHTML=r.map(p=>`<button class="card" type="button" data-p="${p.id}">${pic(p.s)}<div><p class="who"><b>${p.n}, ${p.age}</b><b>${p.r} €/h</b></p><q>${p.ad}</q><span>${p.c} · ${OCC[p.o[0]]}, ${OCC[p.o[1]].toLowerCase()}</span></div></button>`).join('')||'<div class="none"><h3>Näillä rajauksilla ei löytynyt ketään</h3><p>Kokeile toista päivää tai nosta tuntihintaa.</p></div>';
+}
+function fill(){for(const k in F0)$(k).value=S.f[k];for(const k in S.a)$(k).value=S.a[k];list();ad();count()}
+function count(){$('mineBtn').textContent=S.req.length?`Omat pyynnöt (${S.req.length})`:'Omat pyynnöt'}
+function ad(){const a=S.a;$('aRateOut').textContent=eur(+a.aRate);$('aNOut').textContent=a.aN;$('pWho').textContent=(a.aName.trim()||'Etunimi')+', '+a.aCity;$('pRate').textContent=a.aRate+' €/h';$('pHead').textContent=a.aHead.trim()||'Ilmoituksesi otsikko';$('pSum').textContent=eur(a.aRate*3*a.aN)}
+$('aPic').innerHTML=pic({bg:'#ffb39f',sk:'#e9b48f',h:'#4a2c20',hs:'crop',b:'mous',w:'shirt',j:'#9fc6e8'},24,190);
+
+/* varaus */
+const chips=(name,a,v)=>`<div class="chips">${a.map((x,i)=>`<label><input type="radio" id="${name}-${i}" name="${name}" value="${esc(x[0])}"${String(x[0])==String(v)?' checked':''}><span>${x[1]}</span></label>`).join('')}</div>`;
+const sums=(p,h)=>{const a=p.r*h,b=Math.round(a*FEE*100)/100;return[a,b,a+b]};
+function open(id,b){
+ const p=P.find(x=>x.id==id);if(!p)return;const ds=dates(p);
+ S.b=b||{pid:id,date:ds.includes(S.f.day)?S.f.day:ds[0],time:'19.00',h:Math.max(3,p.min),occ:S.f.occ&&p.o.includes(OCC.indexOf(S.f.occ))?S.f.occ:OCC[p.o[0]],place:'',msg:'',ok:false};
+ if(!ds.includes(S.b.date)){if(day(S.b.date)>plus(0))ds.unshift(S.b.date);else S.b.date=ds[0]}
+ S.view='book';
+ $('dlg').innerHTML=`<div class="xw"><button class="x" type="button" data-x>Sulje</button></div><div class="pro"><aside>${pic(p.s,20,230)}<h2>${p.n}, ${p.age}</h2><p>${p.bio}</p><dl><div><dt>Kaupunki</dt><dd>${p.c}</dd></div><div><dt>Puhuu mielellään</dt><dd>${p.t}</dd></div><div><dt>Lempiruoat</dt><dd>${p.f}</dd></div><div><dt>Kielet</dt><dd>${p.l.map(i=>LANG[i]).join(', ')}</dd></div><div><dt>Hinta</dt><dd>${p.r} € tunnilta, vähintään ${p.min} tuntia</dd></div></dl></aside>
+ <form class="book" id="book" novalidate><h2>Pyydä seuraksi</h2>
+ <fieldset><legend>Vapaat päivät</legend>${chips('date',ds.map(d=>[d,show(d)]),S.b.date)}</fieldset>
+ <div class="two"><label>Alkaa<select id="bTime">${opts(['17.00','17.30','18.00','18.30','19.00','19.30','20.00'])}</select></label><label>Tilaisuus<select id="bOcc">${opts(p.o.map(i=>OCC[i]))}</select></label></div>
+ <fieldset><legend>Kesto</legend>${chips('h',[2,3,4,5].filter(h=>h>=p.min).map(h=>[h,h+' tuntia']),S.b.h)}</fieldset>
+ <label>Ravintola tai muu julkinen paikka<input id="bPlace" maxlength="80" placeholder="Paikan nimi ja osoite" autocomplete="off"></label>
+ <label>Viesti<textarea id="bMsg" maxlength="500" placeholder="Millainen ilta on, keitä on paikalla ja miten pukeudutaan?"></textarea></label>
+ <div class="bill" id="bill" aria-live="polite"></div>
+ <label class="ok"><input type="checkbox" id="bOk"><span>Ymmärrän, että tilaan vain seuraa. Seksuaaliset ehdotukset sulkevat tilini.</span></label>
+ <div class="err" id="err" role="alert"></div><button class="btn">Tallenna pyynnön luonnos</button><p class="note">Prototyyppi ei lähetä pyyntöä eikä veloita mitään.</p></form></div>`;
+ $('bTime').value=S.b.time;$('bOcc').value=S.b.occ;$('bPlace').value=S.b.place;$('bMsg').value=S.b.msg;$('bOk').checked=S.b.ok;bill();
+ if($('mine').open)$('mine').close();S.view='book';if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;
+}
+function bill(){const p=P.find(x=>x.id==S.b.pid),s=sums(p,S.b.h);$('bill').innerHTML=`<div class="sum"><span>${p.n}, ${S.b.h} × ${p.r} €</span><span>${eur(s[0])}</span></div><div class="sum"><span>Palvelumaksu 15 %</span><span>${eur(s[1])}</span></div><div class="sum"><b>Yhteensä</b><span class="big">${eur(s[2])}</span></div><span class="note">Ravintolalasku maksetaan erikseen.</span>`}
+const BAD=/seks|sex|intiim|alasto|hieron|hotellihuone|yöksi|yöky|luokse(ni|si)|koti(ini|isi)\b|koto(nani|nasi)\b/i;
+function mine(){
+ S.view='mine';
+ $('mine').innerHTML=`<div class="xw"><button class="x" type="button" data-x>Sulje</button></div><div class="mine"><h2>Omat pyynnöt</h2>${S.req.map(r=>{const p=P.find(x=>x.id==r.pid);return`<article><h3>${p.n}, ${show(r.date,'long')} klo ${esc(r.time)}</h3><p>${esc(r.occ)}, ${r.h} tuntia, ${esc(r.place)}. Yhteensä ${eur(sums(p,r.h)[2])}.</p>${r.msg?`<p class="note">${esc(r.msg)}</p>`:''}<div class="row"><button class="txt" type="button" data-e="${r.id}">Muokkaa</button><button class="txt" type="button" data-d="${r.id}">Poista</button></div></article>`}).join('')||'<p>Ei vielä pyyntöjä. Valitse seuralainen palstalta, niin luonnos ilmestyy tähän.</p>'}</div>`;
+ if(!$('mine').open)$('mine').showModal();
+}
+document.addEventListener('click',e=>{const t=e.target,c=t.closest('[data-p]');
+ if(c)open(c.dataset.p);
+ else if(t.closest('[data-x]')||t.tagName=='DIALOG')t.closest('dialog').close();
+ else if(t.dataset.e){const r=S.req.find(r=>r.id==t.dataset.e);open(r.pid,{...r,ok:false})}
+ else if(t.dataset.d){S.req=S.req.filter(r=>r.id!=t.dataset.d);save();count();mine()}});
+for(const d of['dlg','mine'])$(d).addEventListener('close',()=>{if(!$('dlg').open&&!$('mine').open)S.view=''});
+document.addEventListener('input',e=>{const t=e.target,i=t.id;
+ if(i in F0){S.f[i]=t.value;list();save()}
+ else if(i in S.a){S.a[i]=t.value;ad();save();$('aMsg').textContent='Luonnos jää vain tähän selaimeen.'}
+ else if(S.b){if(t.name=='date')S.b.date=t.value;if(t.name=='h')S.b.h=+t.value;const k={bTime:'time',bOcc:'occ',bPlace:'place',bMsg:'msg'}[i];if(k)S.b[k]=t.value;if(i=='bOk')S.b.ok=t.checked;$('err').textContent='';bill()}});
+document.addEventListener('submit',e=>{e.preventDefault();const i=e.target.id;
+ if(i=='find')$('seuralaiset').scrollIntoView();
+ if(i=='join'){const bad=BAD.test(S.a.aHead);save();$('aMsg').textContent=!S.a.aName.trim()||!S.a.aHead.trim()?'Täytä nimi ja otsikko.':bad?'Otsikossa on pelisääntöjen vastainen ilmaus. Muuta sitä.':'Luonnos tallennettu tähän selaimeen.'}
+ if(i=='book'){const b=S.b,m=!b.place.trim()?'Kerro, missä julkisessa paikassa tapaatte.':BAD.test(b.place+' '+b.msg)?'Pyyntö ei näytä pelisääntöjen mukaiselta. Tapaamme vain julkisissa paikoissa, ilman mitään seksuaalista.':!b.ok?'Vahvista vielä, että tilaat vain seuraa.':'';
+  if(m){$('err').textContent=m;return}
+  const r={...b,id:b.id||'r'+Date.now()};S.req=[...S.req.filter(x=>x.id!=r.id),r].sort((a,b)=>a.date<b.date?-1:1);S.b=null;save();count();$('dlg').close();mine()}});
+$('reset').addEventListener('click',()=>{S.f={...F0};fill();save()});
+$('mineBtn').addEventListener('click',mine);
+
+const start=d=>{try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k of['f','a'])Object.assign(S[k],o[k]);if(Array.isArray(o.req))S.req=o.req}catch(e){}
+ if(d&&d.f)S={...S,...d};S.req=S.req.filter(r=>P.some(p=>p.id==r.pid));if(S.f.day&&S.f.day<iso(plus(1)))S.f.day='';
+ const v=S.view,b=S.b;S.view='';fill();if(v=='book'&&b)open(b.pid,b);if(v=='mine')mine()};
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

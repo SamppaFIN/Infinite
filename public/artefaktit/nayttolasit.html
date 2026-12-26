@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Näyttölasien 3D-käyttöliittymä</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a1c);--ink:light-dark(#10282a,#eef5f3);--soft:light-dark(#47605f,#aec4c1);--rule:light-dark(#c9d6d4,#2c4648);--teal:#12494d;--teal2:#1f6a6f;--sun:#ffc14d;--clay:light-dark(#b34a2d,#ff9d7c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible Next",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,4.5vw,68px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0;text-wrap:balance;max-width:20ch}
+h2{font-size:clamp(28px,3.2vw,40px);line-height:1.08;font-weight:800;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance;max-width:26ch}
+h3{font-size:20px;line-height:1.25;margin:0 0 4px;font-weight:700}
+p{margin:0 0 12px;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 48px;align-items:end}.head{padding-block:clamp(24px,3vw,44px) clamp(20px,2vw,32px)}
+.top p{margin:0;font-size:18px}
+#stage{position:relative;height:clamp(300px,64vh,720px);background:#25353a;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden}
+#stage:active{cursor:grabbing}#stage:focus-visible{outline:4px solid var(--sun);outline-offset:-4px}
+#stage:fullscreen{height:100%;cursor:none;background:#000}
+#view{display:block;width:100%;height:100%;opacity:0}#stage.ready #view{opacity:1}
+#load{position:absolute;inset:0;display:grid;place-content:center;color:#fff;text-align:center;padding:16px}.ready #load{display:none}
+#ghost{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:#fff;color:#10282a;padding:6px 14px;border-radius:8px;font-size:14px;line-height:1.35;margin:0;width:max-content;max-width:calc(100% - 24px)}
+#stage:fullscreen #ghost{display:none}
+[hidden]{display:none!important}
+.desk{background:var(--teal);color:#fff;padding-block:20px 26px}
+.desk .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:start}
+.row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end}
+.f{display:grid;gap:5px;font-size:15px;border:0;padding:0;margin:0}.f legend{padding:0;margin-bottom:5px}
+.seg{display:flex;flex-wrap:wrap;gap:2px;background:#0b3235;border-radius:12px;padding:3px}
+button,select{font:600 16px/1.2 inherit;font-family:inherit;min-height:44px;border-radius:10px;border:0;padding:0 16px;cursor:pointer;color:#fff;background:transparent}
+.seg button:hover{background:#ffffff1f}.seg [aria-pressed=true],.seg [aria-pressed=true]:hover{background:#fff;color:#12494d}
+select{background:#0b3235;border:0;padding-right:12px;height:50px;border-radius:12px}select option{color:#10282a;background:#fff}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input[type=range]{width:170px;height:50px;accent-color:var(--sun);margin:0}
+.pad{display:grid;grid-template:repeat(3,48px)/repeat(3,56px);gap:4px}
+.pad button{background:var(--teal2);padding:0;min-height:0;font-size:20px}.pad button:hover{background:#2b8087}
+.pad button:nth-child(1){grid-area:1/2}.pad button:nth-child(2){grid-area:2/1}.pad button:nth-child(3){grid-area:2/2;background:var(--sun);color:#10282a;font-size:15px}.pad button:nth-child(4){grid-area:2/3}.pad button:nth-child(5){grid-area:3/2}
+.main{background:var(--sun);color:#10282a}.main:hover{background:#ffd27d}.main:disabled{background:#0b3235;color:#a9c3c2;cursor:not-allowed}
+.line{background:transparent;box-shadow:inset 0 0 0 2px #ffffff8c}.line:hover{background:#ffffff1f}
+#say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#hint{margin:16px 0 0;font-size:17px;font-weight:600}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#full-error{margin:10px 0 0}
+.own{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;border-top:1px solid #ffffff3d;margin-top:18px;padding-top:14px;font-size:16px}.own b{font-weight:700}.own span{display:block}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px;margin-top:22px}.how p{margin:0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 36px;margin-top:28px}
+.facts strong{display:block;font-size:clamp(34px,3.6vw,50px);line-height:1;font-weight:800;letter-spacing:-.02em;margin-bottom:10px;color:var(--clay)}
+.facts p{margin:0;font-size:16px}
+.clay{background:#a8432a;color:#fff}.clay .axis{--c:#fff}
+.axis{position:relative;height:290px;margin-top:34px;min-width:860px}
+.axis .ok{position:absolute;left:0;width:29.3%;top:84px;height:64px;background:#fff;color:#7d2c17;display:flex;align-items:center;padding:0 12px;font-weight:700;border-radius:0 10px 10px 0;line-height:1.2}
+.axis .bad{position:absolute;left:29.3%;right:0;top:84px;height:64px;background:#7d2c17;display:flex;align-items:center;justify-content:flex-end;padding:0 14px;font-weight:600}
+.axis i{position:absolute;top:148px;width:2px;height:10px;background:#fff}
+.axis em{position:absolute;top:162px;transform:translateX(-50%);font-style:normal;font-size:15px;white-space:nowrap}
+.axis q{quotes:none;position:absolute;width:150px;font-size:15px;line-height:1.3;border-left:2px solid var(--sun);padding-left:9px}
+.axis .r{transform:translateX(-100%);border-left:0;border-right:2px solid var(--sun);padding:0 9px 0 0;text-align:right}.axis q{height:66px}.axis q[style*="204px"]{height:auto}
+.scroll{overflow-x:auto}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:20px}.rules div{border-top:1px solid var(--rule);padding:16px 0 18px}.rules p{margin:0}
+table{width:100%;border-collapse:collapse;margin-top:20px;font-size:16px}th,td{text-align:left;vertical-align:top;padding:12px 18px 12px 0;border-bottom:1px solid var(--rule)}th{font-weight:700}thead th{border-bottom:2px solid var(--ink)}
+.tests{list-style:none;margin:24px 0 0;padding:0}.tests li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1.2fr);gap:6px 36px;padding:18px 0;border-top:1px solid #ffffff3d}.tests p{margin:0}.tests span{display:inline-block;background:var(--sun);color:#10282a;border-radius:6px;padding:1px 9px;font-size:14px;font-weight:700;margin-top:6px}
+.dark{background:var(--teal);color:#fff}
+.src{columns:2;column-gap:56px;padding:0;margin:16px 0 0;list-style:none;font-size:16px}.src li{break-inside:avoid;margin-bottom:10px}
+@media(max-width:1000px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.top,.desk .in,.rules,.tests li{grid-template-columns:minmax(0,1fr)}.src{columns:1}.pad{justify-self:center;grid-row:1}#say{position:static;width:auto;height:auto;clip-path:none;margin:18px 0 0}#hint{margin-top:6px}#stage{height:clamp(260px,46vh,420px)}}
+@media(max-width:460px){.facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--rule)}.stack th[scope=row]{border:0;padding:0 0 4px;font-size:18px}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:7.5em minmax(0,1fr)}.stack td::before{content:attr(data-l);color:var(--soft)}}
+</style>
+<meta name="description" content="Koelaboratorio 3D-käyttöliittymästä näyttölaseille: simulaattori selaimessa ja oikea 3D laseissa."><meta property="og:type" content="article"><meta property="og:site_name" content="Infinite"><meta property="og:title" content="Näyttölasien 3D-käyttöliittymä"><meta property="og:description" content="Koelaboratorio 3D-käyttöliittymästä näyttölaseille: simulaattori selaimessa ja oikea 3D laseissa."></head>
+<body>
+<a href="../artefaktipankki/" style="display:inline-block;margin:12px 0 0 12px;background:#09141b;color:#eef7f5;border:1px solid #6ee7a8;border-radius:10px;padding:10px 14px;font:600 13px/1 system-ui,sans-serif;text-decoration:none">← Artefaktipankki</a>
+<header class="band head"><div class="in top">
+  <h1>3D-käyttöliittymä näyttölaseille</h1>
+  <p>Näyttölasit ovat selaimelle tavallinen näyttö, joten syvyys on tehtävä itse: yksi kuva kummallekin silmälle. Alla oleva koe toimii simulaattorina tässä ja oikeana 3D:nä laseissa.</p>
+</div></header>
+
+<div id="stage" tabindex="0" role="application" aria-label="Näkymä lasien läpi. Nuolinäppäimet ja Enter ohjaavat.">
+  <canvas id="view" aria-hidden="true"></canvas>
+  <p id="ghost" hidden>Kaksoiskuva on oikein: näet molempien silmien kuvat päällekkäin.</p>
+  <div id="load"><p id="progress" style="margin:0">Ladataan huonetta ja esineitä…</p></div>
+</div>
+
+<section class="band desk" aria-label="Laboratorion säätimet">
+  <div class="in">
+    <div>
+      <div class="row">
+        <label class="f" for="device">Lasit
+          <select id="device"><option value="air2">XREAL Air 2 Pro</option><option value="one">XREAL One</option><option value="pro">XREAL One Pro</option><option value="beast">VITURE Beast</option><option value="meta">Meta Ray-Ban Display</option></select></label>
+        <fieldset class="f"><legend>Koe</legend><div class="seg"><button data-scene="shop" type="button">Kauppa</button><button data-scene="read" type="button">Lukutesti</button><button data-scene="depth" type="button">Syvyystesti</button></div></fieldset>
+        <fieldset class="f"><legend>Kuva pysyy paikallaan</legend><div class="seg"><button data-anchor="room" type="button">huoneessa</button><button data-anchor="head" type="button">silmien edessä</button></div></fieldset>
+        <label class="f" for="dim">Lasien tummennus<input id="dim" type="range" min="0" max="95" step="5"></label>
+      </div>
+      <p id="say" role="status"></p>
+      <p id="hint"></p>
+      <div class="go">
+        <button class="main" id="sbs" type="button">Avaa laseihin 3D:nä</button>
+        <button class="line" id="flat" type="button">Avaa laseihin 2D:nä</button>
+      </div>
+      <p id="full-error" hidden>Selain ei salli koko ruudun tilaa tässä. Avaa sivu tietokoneen selaimessa omaan välilehteen.</p>
+      <div class="own">
+        <span><b>Pienin luettava teksti:</b> <output id="r-read"></output></span>
+        <span><b>Lähin mukava etäisyys:</b> <output id="r-depth"></output></span>
+        <button class="line" id="copy" type="button">Kopioi tulokset</button>
+      </div>
+    </div>
+    <div class="pad" role="group" aria-label="Ohjain">
+      <button data-act="up" type="button" aria-label="Ylös">↑</button><button data-act="left" type="button" aria-label="Vasen">←</button><button data-act="enter" type="button">Enter</button><button data-act="right" type="button" aria-label="Oikea">→</button><button data-act="down" type="button" aria-label="Alas">↓</button>
+    </div>
+  </div>
+</section>
+
+<section class="band"><div class="in">
+  <h2>Näin kokeilet omilla laseilla</h2>
+  <div class="how">
+    <div><h3>Kytke lasit tietokoneeseen</h3><p>Lasit näkyvät koneelle toisena näyttönä. Valitse laajennettu työpöytä, ei peilausta.</p></div>
+    <div><h3>Laita lasien 3D-tila päälle</h3><p>XREAL Air 2 Pro: pidä kirkkauden +-painiketta pohjassa 2 sekuntia. XREAL One: paina punaista X-painiketta kahdesti, valitse Spatial Screen, 3D Mode ja Full SBS. Tarkista, että näytön tarkkuudeksi tuli 3840&nbsp;×&nbsp;1080.</p></div>
+    <div><h3>Paina ”Avaa laseihin 3D:nä”</h3><p>Siirrä ensin selaimen ikkuna lasien näytölle. Ohjaa nuolilla ja Enterillä, Esc sulkee. Metan laseja voi toistaiseksi katsoa vain simulaattorissa: kuva on yhdessä silmässä ja sovellus pitää lisätä laseihin erikseen.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <h2>Oikean kokoinen muki kädessä ei onnistu</h2>
+  <p>Se on tärkein rajoitus, jonka laskelmat paljastivat. Lasit näyttävät hyvin isoja esineitä muutaman metrin päässä ja suurennoksia pienistä.</p>
+  <div class="facts">
+    <div><strong>1,9 m</strong><p>Lähin etäisyys, jolla esine pysyy mukavana katsoa, kun lasien näyttö on 4 metrissä. Käden mitan päässä ero silmien välillä olisi viisinkertainen.</p></div>
+    <div><strong>123 px</strong><p>Näin korkeana 9,5 cm:n muki näkyy kahden metrin päästä XREAL Air 2 Prossa. Jakkara (45 cm) täyttää samalla etäisyydellä runsaat puolet kuvan korkeudesta.</p></div>
+    <div><strong>24 px</strong><p>Pienin tekstikoko, jolla aloitetaan. XREALin ja Metan laseissa on noin 41–45 pikseliä astetta kohti, joten Metan valmis tekstiasteikko sopii lähtökohdaksi kaikkiin.</p></div>
+    <div><strong>0 varjoa</strong><p>Lasit vain lisäävät valoa. Musta näkyy läpinäkyvänä, joten varjot, tummat paneelit ja tekstin ääriviivat katoavat.</p></div>
+  </div>
+</div></section>
+
+<section class="band clay"><div class="in">
+  <h2>Mihin syvyyteen asiat sijoitetaan</h2>
+  <p>Asteikko kertoo, paljonko silmät joutuvat kääntymään. Raja on yksi aste lasien näytön tasosta. Se on yleinen nyrkkisääntö, ja syvyystesti mittaa oman rajasi.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Etäisyysasteikko"><div class="axis">
+    <q class="r" style="left:11.1%;top:8px;width:95px">Kaaren laidat, 5 m</q><q style="left:13.9%;top:8px;width:92px">Lasien näyttö, 4 m</q><q style="left:25.3%;top:8px">Esillä oleva esine, 2,2 m</q><q class="r" style="left:92.6%;top:8px;">Esine kädessä, 0,6&nbsp;m</q>
+    <div class="ok">Mukava alue</div><div class="bad">Silmät rasittuvat</div>
+    <i style="left:0"></i><em style="left:0;transform:none">hyvin kaukana</em><i style="left:13.9%"></i><em style="left:13.9%">4 m</em><i style="left:29.3%"></i><em style="left:29.3%">1,9 m</em><i style="left:55.6%"></i><em style="left:55.6%">1 m</em><i style="left:92.6%"></i><em style="left:92.6%">0,6 m</em>
+    <q style="left:18.5%;top:204px;width:230px">Teksti, 3 m: lähellä esinettä, jotta katse ei hypi syvyydestä toiseen</q>
+  </div></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Suunnittelusäännöt, joita koe noudattaa</h2>
+  <div class="rules">
+    <div><h3>Rakenna valosta</h3><p>Esine seisoo valokehällä, ei varjolla. Valinta näkyy kirkkaampana valona. Taustapaneeleja ei ole.</p></div>
+    <div><h3>Mitoita teksti asteina</h3><p>Pikkuteksti 0,57°, leipäteksti 0,7°, nimi 1,5°. Koodi muuntaa ne laitteen pikseleiksi, joten koko on sama kaikissa laseissa.</p></div>
+    <div><h3>Kerro aina mittakaava</h3><p>Pieni esine näkyy suurennettuna, joten vieressä lukee todellinen korkeus ja suurennos.</p></div>
+    <div><h3>Kolme läheisyyttä</h3><p>Vilkaisu jättää huoneen vapaaksi, selaus näyttää viisi esinettä ja tarkastelu yhden. Alas-nuoli vie aina poispäin.</p></div>
+    <div><h3>Viisi käskyä riittää</h3><p>Neljä suuntaa ja valinta. Metan lasit välittävät eleet juuri näin, ja samat käskyt tulevat näppäimistöstä ja puhelimen kosketuksesta.</p></div>
+    <div><h3>Pidä lähellä oleva kokonaisena</h3><p>Jos kuvan reuna leikkaa esineen, joka on näytön tasoa lähempänä, syvyys hajoaa. Lähin esine pysyy siksi reunoista irti.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <h2>VITURE sopii selaintutkimukseen parhaiten</h2>
+  <p>Se on vertailun ainoa, jolla on sekä 3D-kuva että valmistajan oma pään seuranta selaimelle. XREAL One kiinnittää kuvan huoneeseen itse, mutta sivu ei saa tietää, minne katsot. XREAL Air 2 Pro riittää hyvin 3D-kuvan, tekstin ja syvyyden kokeisiin.</p>
+  <table class="stack"><thead><tr><th>Lasit</th><th>Kuva-ala</th><th>Kuva silmälle</th><th>3D</th><th>Pään asento sivulle</th><th>Ohjaus</th></tr></thead><tbody>
+    <tr><th scope="row">XREAL Air 2 Pro</th><td data-l="Kuva-ala">46°</td><td data-l="Kuva silmälle">1920&nbsp;×&nbsp;1080</td><td data-l="3D">Kyllä, 3840&nbsp;×&nbsp;1080</td><td data-l="Pään asento">Vain epävirallisilla ajureilla</td><td data-l="Ohjaus">Kytketty laite</td></tr>
+    <tr><th scope="row">XREAL One</th><td data-l="Kuva-ala">50°</td><td data-l="Kuva silmälle">1920&nbsp;×&nbsp;1080</td><td data-l="3D">Kyllä, 3840&nbsp;×&nbsp;1080</td><td data-l="Pään asento">Ei virallista tapaa</td><td data-l="Ohjaus">Kytketty laite</td></tr>
+    <tr><th scope="row">XREAL One Pro</th><td data-l="Kuva-ala">57°</td><td data-l="Kuva silmälle">1920&nbsp;×&nbsp;1080</td><td data-l="3D">Kyllä, 3840&nbsp;×&nbsp;1080</td><td data-l="Pään asento">Ei virallista tapaa</td><td data-l="Ohjaus">Kytketty laite</td></tr>
+    <tr><th scope="row">VITURE Beast</th><td data-l="Kuva-ala">58°</td><td data-l="Kuva silmälle">1920&nbsp;×&nbsp;1200</td><td data-l="3D">Kyllä, tarkkuus varmistettava</td><td data-l="Pään asento">Kyllä, vain Chrome ja Chromium</td><td data-l="Ohjaus">Kytketty laite</td></tr>
+    <tr><th scope="row">Meta Ray-Ban Display</th><td data-l="Kuva-ala">20°</td><td data-l="Kuva silmälle">600&nbsp;×&nbsp;600, vain oikea silmä</td><td data-l="3D">Ei</td><td data-l="Pään asento">Kyllä, liikeanturi</td><td data-l="Ohjaus">Ranneke tai sanka: nuolet ja Enter</td></tr>
+  </tbody></table>
+</div></section>
+
+<section class="band dark"><div class="in">
+  <h2>Viisi koetta, joista kolme voi tehdä jo tällä sivulla</h2>
+  <ul class="tests">
+    <li><div><h3>Mikä teksti on luettavaa?</h3><span>Valmis: Lukutesti</span></div><p>Lue rivit laseilla ikkunaa ja seinää vasten. Oletus: 24 px riittää.</p><p>Päättää pienimmän tekstikoon.</p></li>
+    <li><div><h3>Kuinka lähelle esine voi tulla?</h3><span>Valmis: Syvyystesti</span></div><p>Tuo esinettä lähemmäs, kunnes katsominen tuntuu työltä. Oletus: 1,9 m.</p><p>Päättää, kuinka lähellä esillä oleva esine on.</p></li>
+    <li><div><h3>Paljonko lasien pitää tummentua?</h3><span>Valmis: Kauppa</span></div><p>Käytä kauppaa päivänvalossa lasien eri tummuuksilla.</p><p>Päättää, toimiiko käyttöliittymä ilman tummennusta.</p></li>
+    <li><div><h3>Huoneessa vai silmien edessä?</h3></div><p>Selaa kymmenen minuuttia kummallakin tavalla. Vaatii lasit ja VITURElla myös SDK:n liittämisen.</p><p>Päättää, tarvitaanko pään seurantaa lainkaan.</p></li>
+    <li><div><h3>Millä ohjataan?</h3></div><p>Tehtävä: etsi jakkara ja lisää se koriin. Vertaa puhelinta, näppäimistöä ja Metan ranneketta: aika ja virheet.</p><p>Päättää ensisijaisen ohjaimen.</p></li>
+  </ul>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Mikä on vielä epävarmaa</h2>
+  <p>XREALin, VITUREn ja Metan sivuja ei päästy avaamaan suoraan, joten niiden tiedot ovat hakukoneen otteista. Tarkista ne ennen lasien ostamista.</p>
+  <p>VITUREn selain-SDK vaatii palvelimelta COOP- ja COEP-otsakkeet. GitHub Pages ei salli niitä, joten pään seuranta tarvitsee toisen julkaisupaikan. Vielä ei tiedetä, antaako puhelin selaimelle koko 3840 pikselin leveyden.</p>
+  <p>Yhden asteen mukavuusraja tulee kirjallisuuskatsauksista. Alkuperäistä mittausta (Shibata ym. 2011) ei päästy lukemaan.</p>
+  <ul class="src">
+    <li><a href="https://us.shop.xreal.com/products/xreal-air-2-pro-refurbished">XREAL: Air 2 Pro, 46° ja 1920 × 1080 silmälle</a></li>
+    <li><a href="https://developer.xreal.com/?lang=en">XREAL: kehittäjäsivu, 3D-tila 3840 × 1080</a></li>
+    <li><a href="https://manuals.plus/xreal/air-2-pro-ar-glasses-manual">Air 2 Pron käyttöohje, 2D/3D-painike</a></li>
+    <li><a href="https://tutorials.xreal.com/docs/glasses/one-series/osd/3d-mode/">XREAL: One-sarjan 3D-tila</a></li>
+    <li><a href="https://tutorials.xreal.com/docs/glasses/one-series/spec/">XREAL: One-sarjan tekniset tiedot</a></li>
+    <li><a href="https://www.viture.com/developer/glasses-sdk/glasses">VITURE: XR Glasses SDK, selainversio</a></li>
+    <li><a href="https://www.bestbuy.com/product/viture-beast-xr-ar-glasses-biggest-brightest-58-1200p-built-in-3dof-9-level-dimming-harman-audio-regular-black/J3R84H9X7S">Best Buy: VITURE Beast, 58° ja 1200p</a></li>
+    <li><a href="https://wearables.developer.meta.com/docs/develop/webapps/build/">Meta: web-sovellukset laseihin</a></li>
+    <li><a href="https://www.meta.com/blog/meta-ray-ban-display-ai-glasses-connect-2025/">Meta: Ray-Ban Display, 42 pikseliä asteelle</a></li>
+    <li><a href="https://www.npmjs.com/package/@wearables-ui-toolkit/mrbd">Meta: UI Toolkit, tekstikoot 18–80 px (luettu paketista)</a></li>
+    <li><a href="https://developer.android.com/design/ui/ai-glasses/guides/foundations/made-for-glasses">Google: käyttöliittymä laseille</a></li>
+    <li><a href="https://arxiv.org/pdf/1703.04574">Katsaus stereokuvan epämukavuuteen</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3369815">Shibata ym. 2011: The zone of comfort</a></li>
+  </ul>
+</div></section>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+<script type="module">
+{
+  const note = document.getElementById("progress")
+  try {
+    const res = await fetch("nayttolasit-mallit.json"), reader = res.body.getReader(), parts = []
+    let got = 0
+    for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; note.textContent = `Ladataan huonetta ja esineitä, ${(got / 1e6).toFixed(1).replace(".", ",")} Mt` }
+    window.MODELS = JSON.parse(await new Blob(parts).text())
+    await import("./nayttolasit.js")
+  } catch (e) {
+    note.textContent = "3D-näkymä ei käynnistynyt tässä selaimessa. Tulokset ja koesuunnitelma ovat alla."
+    console.error(e)
+  }
+}
+</script>
+</body>
+</html>

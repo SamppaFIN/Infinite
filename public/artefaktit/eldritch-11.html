@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<title>Sammon takomo: Eldritch 11</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<style>
+:root{
+  --bg:#E8ECEF; --surface:#F4F6F7; --surface-2:#DDE3E8;
+  --ink:#0F1D28; --ink-2:#44525E; --rule:#AAB6BF;
+  --copper:#B3511C; --copper-ink:#8A3A10; --verdigris:#1D766B; --steel:#2F5D8A; --brass:#B38A1F;
+  --good-bg:#D5EAE6; --good-ink:#0F4F47; --warn-bg:#F3E6C4; --warn-ink:#6B4605; --stop-bg:#F2D6D3; --stop-ink:#7F1F19;
+  --phone:#0F1D28;
+  --disp:"Big Shoulders Display","Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --body:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1620; --surface:#15212C; --surface-2:#1C2B38; --ink:#E7EDF1; --ink-2:#9BA9B5; --rule:#2B3A47;
+    --copper:#E5834A; --copper-ink:#F0A070; --verdigris:#4DB6A6; --steel:#74A8DB; --brass:#D9B24A;
+    --good-bg:#17332F; --good-ink:#7FD6C8; --warn-bg:#3A2F14; --warn-ink:#F0C777; --stop-bg:#3D1F1D; --stop-ink:#F5A59E;
+    --phone:#05090D; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1620; --surface:#15212C; --surface-2:#1C2B38; --ink:#E7EDF1; --ink-2:#9BA9B5; --rule:#2B3A47;
+  --copper:#E5834A; --copper-ink:#F0A070; --verdigris:#4DB6A6; --steel:#74A8DB; --brass:#D9B24A;
+  --good-bg:#17332F; --good-ink:#7FD6C8; --warn-bg:#3A2F14; --warn-ink:#F0C777; --stop-bg:#3D1F1D; --stop-ink:#F5A59E;
+  --phone:#05090D; color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-text-size-adjust:100%;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding-block:0 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{overflow-wrap:break-word;hyphens:auto;font-family:var(--disp);text-transform:uppercase;line-height:.95;margin:0;text-wrap:balance;font-weight:800;letter-spacing:.005em}
+p,li,td{overflow-wrap:break-word}
+p{margin:0 0 1em;max-width:66ch}
+a{color:var(--copper-ink);text-underline-offset:3px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--copper-ink);font-weight:600;margin:0 0 10px;max-width:none}
+.small{font-size:14.5px;color:var(--ink-2);line-height:1.5}
+.mono{font-family:var(--mono);font-size:.86em}
+.scroll{overflow-x:auto;max-width:100%}
+.stripe{display:flex;height:6px;gap:2px}
+.stripe span{flex:1}
+.stripe span:nth-child(1){background:var(--steel);flex:3}
+.stripe span:nth-child(2){background:var(--verdigris);flex:2}
+.stripe span:nth-child(3){background:var(--copper);flex:4}
+.stripe span:nth-child(4){background:var(--brass);flex:1.5}
+.stripe span:nth-child(5){background:var(--ink);flex:1}
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding-block:18px 12px;border-bottom:2px solid var(--ink)}
+.brand{font-family:var(--disp);font-weight:900;font-size:26px;letter-spacing:.06em;text-transform:uppercase}
+.brand b{color:var(--copper)}
+.issue{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.nav{display:flex;gap:4px 18px;padding-block:10px;overflow-x:auto;white-space:nowrap;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.nav a{color:var(--ink-2);text-decoration:none;padding-block:4px;flex:none}
+.nav a:hover{color:var(--copper-ink)}
+.cover{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;padding-block:44px 40px}
+.cover h1{font-size:clamp(52px,10vw,120px);font-weight:900;line-height:.88;margin-bottom:22px;padding-top:.12em}
+.cover .kicker{margin-bottom:14px}
+.cover h1 em{font-style:normal;color:var(--copper)}
+.deck{font-size:21px;line-height:1.45;font-style:italic;color:var(--ink-2);max-width:34em}
+.byline{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-top:18px}
+.score{background:var(--surface);border:1px solid var(--rule);border-top:4px solid var(--copper);padding:20px 20px 14px;align-self:start}
+.score h2{font-size:22px;margin-bottom:2px}
+.total{display:flex;align-items:baseline;gap:10px;margin:4px 0 6px}
+.total b{font-family:var(--disp);font-weight:900;font-size:76px;line-height:.9;color:var(--copper)}
+.total span{font-family:var(--mono);font-size:13px;color:var(--ink-2)}
+.meter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding-block:9px;border-bottom:1px solid var(--rule);align-items:baseline}
+.meter:last-of-type{border-bottom:0}
+.meter .nm{font-size:15.5px}
+.meter .v{font-family:var(--mono);font-weight:600;font-size:14px}
+.meter .trk{grid-column:1/-1;height:8px;background:var(--surface-2);border-radius:0 4px 4px 0}
+.meter .fl{height:100%;background:var(--copper);border-radius:0 4px 4px 0}
+.meter.g .fl{background:var(--verdigris)}
+.sec{padding-block:44px 8px}
+.sec>.stripe{margin-bottom:26px}
+.sec h2{font-size:clamp(36px,6vw,64px);margin-bottom:18px}
+.lead{font-size:20px;line-height:1.5;max-width:46em}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-block:22px}
+.card{background:var(--surface);border:1px solid var(--rule);padding:18px 20px}
+.card h3{font-size:28px;margin-bottom:4px}
+.card .who{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink-2);display:block;margin-bottom:10px}
+.card p{font-size:16.5px;line-height:1.5;margin:0}
+.verdict{font-family:var(--disp);font-size:22px;text-transform:uppercase;letter-spacing:.03em;margin:12px 0 0;padding-top:8px;border-top:1px solid var(--rule)}
+.verdict.no{color:var(--stop-ink)}.verdict.yes{color:var(--verdigris)}
+.pull{border-left:5px solid var(--copper);padding:6px 0 6px 20px;margin:26px 0;font-size:25px;line-height:1.3;font-style:italic;max-width:30em}
+.pull cite{display:block;font-family:var(--mono);font-style:normal;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-block:22px}
+.fact{border-top:3px solid var(--ink);padding-top:8px}
+.fact .n{font-family:var(--disp);font-weight:900;font-size:46px;line-height:1;white-space:nowrap}
+.fact .n.hot{color:var(--copper)}
+.fact .t{font-size:14.5px;color:var(--ink-2);line-height:1.4}
+.galhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.galnav{display:flex;gap:8px}
+.galnav button{min-width:44px;min-height:44px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);font-family:var(--disp);font-size:22px;font-weight:800;cursor:pointer}
+.galnav button:hover{background:var(--surface-2)}
+.galnav button:focus-visible,.gal:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 2px 14px;scrollbar-width:thin}
+.ph{flex:0 0 min(236px,68vw);scroll-snap-align:start;margin:0;display:flex;flex-direction:column;gap:10px}
+.frame{background:var(--phone);border-radius:26px;padding:7px;box-shadow:0 0 0 1px var(--rule)}
+.frame img{display:block;width:100%;height:auto;border-radius:20px;aspect-ratio:990/2145;object-fit:cover}
+.ph figcaption{font-size:15px;line-height:1.45}
+.ph figcaption b{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--copper-ink);margin-bottom:2px}
+.finds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.find{background:var(--surface);border:1px solid var(--rule);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.find.big{grid-column:1/-1;border-top:5px solid var(--stop-ink);padding:22px 24px}
+.find h3{font-size:28px}
+.find.big h3{font-size:clamp(34px,5.5vw,56px)}
+.find p{font-size:16.5px;line-height:1.5;margin:0}
+.find p b{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.find .meta{font-family:var(--mono);font-size:12px;color:var(--ink-2);padding-top:8px;border-top:1px solid var(--rule);margin-top:auto;overflow-wrap:anywhere}
+.chip{display:inline-flex;align-self:flex-start;align-items:center;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.04em;padding:3px 9px;border-radius:3px;white-space:nowrap;border:1px solid}
+.chip.hi{background:var(--stop-bg);color:var(--stop-ink)}
+.chip.mid{background:var(--warn-bg);color:var(--warn-ink)}
+.chip.lo{background:var(--good-bg);color:var(--good-ink)}
+.obs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-block:22px}
+.obs .card{border-top:5px solid var(--verdigris)}
+.obs h4{font-size:21px;margin-bottom:6px;letter-spacing:.03em}
+.bars{background:var(--surface);border:1px solid var(--rule);padding:18px 20px;margin-block:18px}
+.hb{display:grid;grid-template-columns:minmax(110px,220px) minmax(0,1fr);gap:4px 14px;align-items:center;padding-block:6px}
+.hb .nm{font-size:15px;line-height:1.3}
+.hb .trk{display:flex;align-items:center;gap:8px;border-left:2px solid var(--ink-2)}
+.hb .fill{height:24px;border-radius:0 4px 4px 0;background:var(--steel);flex:none}
+.hb.hot .fill{background:var(--copper)}
+.hb .val{font-family:var(--mono);font-weight:600;font-size:13px;white-space:nowrap}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top;font-size:15.5px;line-height:1.4}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--ink-2);border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.acts{counter-reset:a;list-style:none;padding:0;margin:18px 0 0}
+.acts li{counter-increment:a;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding-block:11px;border-top:1px solid var(--rule);font-size:17px;line-height:1.45}
+.acts li::before{content:counter(a);font-family:var(--disp);font-weight:900;font-size:34px;line-height:1;color:var(--copper)}
+.acts li:last-child{border-bottom:1px solid var(--rule)}
+.acts .note{display:block;font-size:15px;color:var(--ink-2);margin-top:4px}
+.method{background:var(--surface-2);padding:22px 24px;margin-top:36px}
+.method h2{font-size:34px;margin-bottom:12px}
+.method ul{padding-left:1.1em;font-size:15.5px;line-height:1.5;margin:0 0 1em}
+.foot{margin-top:26px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+@media (max-width:900px){
+  .cover,.finds{grid-template-columns:minmax(0,1fr)}
+  .cols3,.obs{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .pull{font-size:21px}
+  .hb{grid-template-columns:minmax(0,1fr)}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
+  .stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}
+  .stack td::before{content:attr(data-l);font-family:var(--mono);font-size:12px;color:var(--ink-2);text-align:left}
+  .stack td:first-child{font-weight:600}
+}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.meter.new .nm::after{content:" uusi";font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--copper-ink);margin-left:6px}
+.meter .was{font-family:var(--mono);font-size:12px;color:var(--ink-2);margin-left:6px;font-weight:400}
+.wide{margin:22px 0 6px}
+.wide img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px var(--rule)}
+.wide figcaption{font-size:15px;line-height:1.45;margin-top:8px;max-width:60em}
+.wide figcaption b{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--copper-ink);margin-right:6px}
+.theme{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:start;margin-top:10px}
+.grade{display:inline-flex;align-items:baseline;gap:8px;font-family:var(--disp);font-weight:900;font-size:56px;line-height:1;color:var(--copper);margin:0 0 10px}
+.grade small{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--ink-2)}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.quote{margin:0;background:var(--surface);border:1px solid var(--rule);padding:16px 18px;font-style:italic;font-size:17.5px;line-height:1.45}
+.quote.best{border-top:5px solid var(--verdigris)}
+.quote.worst{border-top:5px solid var(--stop-ink)}
+.quote cite{display:block;font-style:normal;font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);margin-top:8px}
+@media (max-width:900px){.theme,.quotes{grid-template-columns:minmax(0,1fr)}}
+
+.road{counter-reset:ph;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.phase{background:var(--surface);border:1px solid var(--rule);border-top:5px solid var(--steel);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.phase:nth-child(2){border-top-color:var(--copper)}.phase:nth-child(3){border-top-color:var(--verdigris)}
+.phase h3{font-size:28px}
+.phase .to{font-family:var(--disp);font-weight:900;font-size:44px;line-height:1;color:var(--copper)}
+.phase .to small{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--ink-2);margin-left:6px}
+.phase ol{margin:0;padding-left:1.2em;font-size:16px;line-height:1.45}
+.phase li{margin-bottom:6px}
+.phase li b{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--copper-ink);font-weight:600}
+.five td:nth-child(2),.five td:nth-child(3){font-family:var(--mono);white-space:nowrap}
+.five td:nth-child(3){color:var(--verdigris);font-weight:600}
+.brief{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.ex{background:var(--surface);border:1px solid var(--rule);border-left:5px solid var(--brass);padding:14px 18px;font-size:16.5px;line-height:1.5}
+.ex b{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--copper-ink);margin-bottom:4px}
+@media (max-width:900px){.road,.brief{grid-template-columns:minmax(0,1fr)}}
+
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+@media (max-width:640px){.ba{grid-template-columns:minmax(0,1fr)}}
+.odds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+@media (max-width:640px){.odds{grid-template-columns:minmax(0,1fr)}}
+.odd{background:var(--surface);border:1px solid var(--rule);padding:16px 18px}
+.odd h3{margin:0 0 10px;font-size:22px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-family:var(--mono);font-size:13px;margin:6px 0}
+.bar .tr{height:12px;background:color-mix(in oklch,var(--ink) 10%,transparent);position:relative}
+.bar .f{position:absolute;inset:0 auto 0 0;background:var(--brass)}
+.bar.sim .f{background:var(--verdigris)}
+.bar.goal .f{background:var(--ink-2)}
+.bar b{text-align:right}
+.fixed{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--verdigris);color:#fff;padding:2px 7px;margin-left:6px;vertical-align:middle}
+html,body{margin:0}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.cover h1{font-size:clamp(50px,9vw,108px)}
+.frame.low img{aspect-ratio:auto}
+.chip.na{background:var(--surface-2);color:var(--ink-2)}
+.split{display:flex;height:44px;gap:2px;margin:4px 0 14px}
+.split span{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:15px;color:#fff}
+.split .a{background:#1D766B}.split .b{background:#B3511C}.split .c{background:#5B6975}.split .d{background:#3A4650}
+.keys{list-style:none;margin:0;padding:0;font-size:16px;line-height:1.45}
+.keys li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;padding-block:5px}
+.keys i{width:14px;height:14px;margin-top:5px}
+.keys .a{background:#1D766B}.keys .b{background:#B3511C}.keys .c{background:#5B6975}.keys .d{background:#3A4650}
+.ways{display:grid;gap:8px;margin-top:12px}
+.way{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;border:1px solid var(--rule);border-radius:10px;padding:10px 14px;background:var(--bg)}
+.way b{font-size:17px;line-height:1.25}.way .w{font-family:var(--mono);font-size:12.5px;font-weight:600}
+.way .r{grid-column:1/-1;font-size:15px;color:var(--ink-2);line-height:1.35}
+.way.gold{background:var(--warn-bg);color:var(--warn-ink);border-color:var(--brass)}.way.gold .r{color:inherit}
+.way.dead{opacity:.78}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.cat{background:var(--surface);border:1px solid var(--rule);padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.cat h3{font-size:28px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.cat .sc{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--ink-2);white-space:nowrap;letter-spacing:0}
+.cat .sc b{color:var(--copper);font-size:18px}
+.cat p,.cat ol{margin:0;font-size:16.5px;line-height:1.5}
+.cat ol{padding-left:1.25em}.cat li{margin-bottom:6px}
+.cat li b,.cat p b{font-family:var(--mono);font-size:12px;letter-spacing:.03em;font-weight:600;color:var(--copper-ink)}
+.cat .ok{margin-top:auto;padding-top:10px;border-top:1px solid var(--rule);font-size:15.5px;color:var(--ink-2)}
+.cat .ok b{color:var(--verdigris)}
+td .chip{white-space:nowrap}
+.dotted td:first-child{font-weight:600}
+a:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+@media (max-width:900px){.cats{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){
+.dotted,.dotted tbody,.prio,.prio tbody{display:block}
+.stack tr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k t" "e e" "m m";gap:3px 12px;align-items:baseline}
+.stack td,.stack td:first-child{display:block;text-align:left;padding:0;border:0}
+.stack td::before{content:none}
+.stack .k{grid-area:k}.stack .t{grid-area:t}.stack .e{grid-area:e}.stack .m{grid-area:m;font-size:14.5px;color:var(--ink-2)}
+.dotted .k{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.prio tr{grid-template-columns:28px minmax(0,1fr);grid-template-areas:"k t" "k e" "k m"}
+.prio .k{font-family:var(--disp);font-weight:900;font-size:26px;line-height:1;color:var(--copper)}
+}
+</style>
+<meta name="description" content="Eldritch-pelin pelitesti ja arvostelu aikakauslehden muodossa."><meta property="og:type" content="article"><meta property="og:site_name" content="Infinite"><meta property="og:title" content="Sammon takomo: Eldritch 11"><meta property="og:description" content="Eldritch-pelin pelitesti ja arvostelu aikakauslehden muodossa."></head>
+<body>
+<a href="../artefaktipankki/" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;background:#09141b;color:#eef7f5;border:1px solid #6ee7a8;border-radius:10px;padding:10px 14px;font:600 13px/1 system-ui,sans-serif;text-decoration:none">← Artefaktipankki</a>
+<div class="wrap" id="top">
+<header>
+  <div class="mast"><div class="brand">Sammon <b>takomo</b></div><div class="issue">Numero 11 · 25.12.2026 · Pelitesti v0.42.0</div></div>
+  <nav class="nav" aria-label="Sisältö">
+    <a href="#tuomio">Tuomio</a><a href="#valinta">Valinta</a><a href="#voitto">Voitto</a><a href="#lupaus">Lupaus</a><a href="#aanet">Äänet</a><a href="#ilta">Kuvina</a><a href="#loydokset">Löydökset</a><a href="#ehdot">Ehdot</a><a href="#viisi">Kohti 5/5</a><a href="#ideat">Ideat</a><a href="#lista">Järjestys</a><a href="#kysymykset">Kysymykset</a><a href="#metodi">Metodi</a>
+  </nav>
+</header>
+
+<section class="cover" aria-labelledby="cover-h">
+  <div>
+    <p class="kicker">Kansijuttu · Eldritch Sanctuary, Season 4 · v0.42.0</p>
+    <h1 id="cover-h">Kortti kysyy, <em>kulta</em> vastaa</h1>
+    <p class="deck">Kortti on nyt kauden selkein: kolme tietä, kolme palkintoa, kolme sanaa. Juuri siksi näkyy, että yksi teistä on usein paras kaikessa. Pelattavuus nousi eniten, hauskuus laski, ja suurin syy laskuun löytyi yhdestä säännöstä.</p>
+    <p class="byline">Sammon takomo · pelitestin kolme persoonaa (Eeva, Ilkka, Laura) · 360 × 780 ja 320 × 568 · kymmenen iltaa</p>
+  </div>
+  <aside class="score" aria-label="Takomon arvosanat">
+    <p class="kicker">Pelitesti · v0.42.0</p>
+    <div class="total"><b>4,4</b><span>kokonaisarvosana · oli 4,3</span></div>
+    <div class="meter g"><span class="nm">Ulkoasu</span><span class="v">4,3<span class="was">oli 4,0</span></span><div class="trk"><div class="fl" style="width:86%"></div></div></div>
+<div class="meter g"><span class="nm">Selkeys</span><span class="v">4,3<span class="was">oli 4,0</span></span><div class="trk"><div class="fl" style="width:86%"></div></div></div>
+<div class="meter"><span class="nm">Tarinan kiinnostavuus</span><span class="v">4,7<span class="was">oli 4,7</span></span><div class="trk"><div class="fl" style="width:94%"></div></div></div>
+<div class="meter g"><span class="nm">Pelattavuus</span><span class="v">4,7<span class="was">oli 4,0</span></span><div class="trk"><div class="fl" style="width:94%"></div></div></div>
+<div class="meter"><span class="nm">Tieto ruudulla</span><span class="v">4,3<span class="was">oli 4,3</span></span><div class="trk"><div class="fl" style="width:86%"></div></div></div>
+<div class="meter"><span class="nm">Hauskuus</span><span class="v">4,0<span class="was">oli 4,3</span></span><div class="trk"><div class="fl" style="width:80%"></div></div></div>
+<div class="meter"><span class="nm">Kivuus</span><span class="v">4,7<span class="was">oli 4,7</span></span><div class="trk"><div class="fl" style="width:94%"></div></div></div>
+<div class="meter"><span class="nm">Koukuttavuus</span><span class="v">4,3<span class="was">oli 4,7</span></span><div class="trk"><div class="fl" style="width:86%"></div></div></div>
+  </aside>
+</section>
+
+<div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+<section class="sec" id="tuomio">
+  <p class="kicker">Tuomio</p>
+  <h2>Uusi pelaaja jatkaisi</h2>
+  <p class="lead">Kolme mittaria nousi: Pelattavuus 0,7, Ulkoasu ja Selkeys 0,3. Pyyhkäisy toimii, Hall of Fame on ehjä, ja palaava pelaaja on kävelyllä kahdella napautuksella. Hauskuus laski 0,3 ja Koukuttavuus 0,4. Kumpikaan ei laskenut siksi, että jokin olisi mennyt rikki. Kun kortti selkeni, alta paljastui kaksi vanhaa vikaa: valinta on usein valmiiksi ratkaistu, eikä lähtölaskentaan voi luottaa. Yksikään löydös ei estä pelaamista.</p>
+  <div class="facts">
+    <div class="fact"><div class="n">20/20</div><div class="t">pyyhkäisyä valitsi tien. v0.40.0:ssa 0/8. Mitattu emuloidulla kosketuksella.</div></div>
+    <div class="fact"><div class="n">40</div><div class="t">sanaa valintakortissa keskimäärin. v0.40.0:ssa 58.</div></div>
+    <div class="fact"><div class="n hot">28/43</div><div class="t">kortilla yksi tie oli vähintään yhtä hyvä kuin muut sekä sanaltaan että palkinnoltaan.</div></div>
+    <div class="fact"><div class="n hot">0/23</div><div class="t">kertaa <i>Act complete</i> näkyi tulossivulla kokonaan ilman vieritystä.</div></div>
+  </div>
+</section>
+
+<section class="sec" id="valinta">
+  <div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="kicker">Teema 1 · Hauskuus</p>
+  <h2>Kolme tietä, joista yksi on aina turha</h2>
+  <div class="theme">
+    <div>
+      <p>Testaaja laski viiden illan 43 korttia ruudun omilla sanoilla. Vain 11 kortilla pelaajan piti oikeasti valita varman ja palkitsevan tien väliltä.</p>
+      <div class="split" role="img" aria-label="43 korttia: 11 aitoa valintaa, 17 valmiiksi ratkaistua kohtausta, 11 kauhukorttia ilman palkintoa, 4 yhden tien korttia"><span class="a" style="flex:11">11</span><span class="b" style="flex:17">17</span><span class="c" style="flex:11">11</span><span class="d" style="flex:4">4</span></div>
+      <ul class="keys">
+        <li><i class="a"></i><span><b>11 aitoa valintaa.</b> Varmempi tie antaa vähemmän.</span></li>
+        <li><i class="b"></i><span><b>17 valmiiksi ratkaistua kohtausta.</b> Yksi tie on vähintään yhtä todennäköinen ja yhtä palkitseva kuin muut.</span></li>
+        <li><i class="c"></i><span><b>11 kauhukorttia.</b> Mikään tie ei anna vihjettä, joten todennäköisin on aina paras.</span></li>
+        <li><i class="d"></i><span><b>4 korttia, joilla on vain yksi tie.</b></span></li>
+      </ul>
+      <p style="margin-top:1.1em">Toimitus etsi syyn koodista. Ensimmäinen tie tarvitsee yhden onnistumisen vähemmän ja antaa yhden vihjeen vähemmän. Tiet 2 ja 3 tarvitsevat aina yhtä monta onnistumista ja antavat aina yhtä monta vihjettä. Kaikilla 38 kolmitiekortilla niiden palkinto oli sama. Pelaajan parempi ominaisuus ratkaisee siis niiden välin jo ennen kuin kortti aukeaa. Hirviöillä on omat sääntönsä, joten tämä ei koske niitä.</p>
+      <p>Valinnalla on silti väliä. Kun testaaja mietti tien itse, ensimmäinen heitto onnistui 12/18 kertaa. Koneen pelaamissa illoissa se onnistui 10/43 kertaa.</p>
+    </div>
+    <div class="gal" style="padding-top:0"><figure class="ph"><div class="frame"><img alt="Kulta vastaa" src="kuvat/eldritch-11-02.webp" loading="lazy"></div><figcaption><b>Kulta vastaa</b><i>Pick a seed</i> on yhtä todennäköinen kuin varmin tie ja antaa tuplasti. Muut kaksi ovat turhia.</figcaption></figure><figure class="ph"><div class="frame"><img alt="Myrsky vie toivon" src="kuvat/eldritch-11-06.webp" loading="lazy"></div><figcaption><b>Myrsky vie toivon</b>Lumimyrskyssä kaikki kolme tietä ovat <i>needs help</i>. Näin kävi kolmella kortilla illassa A.</figcaption></figure></div>
+  </div>
+  <div class="ba">
+    <div class="card"><h3>Nyt</h3><span class="who">The Sunflower Arithmetic, kuten ruudulla</span>
+      <div class="ways"><div class="way dead"><b>Count the spiral</b><span class="w">likely</span><span class="r">+1 clue</span></div><div class="way dead"><b>Do not look away</b><span class="w">long shot</span><span class="r">+2 clues</span></div><div class="way gold"><b>Pick a seed</b><span class="w">likely</span><span class="r">+2 clues</span></div></div></div>
+    <div class="card"><h3>Ehdotus</h3><span class="who">Sama kortti, eri hinnat</span>
+      <div class="ways"><div class="way"><b>Count the spiral</b><span class="w">likely</span><span class="r">+1 clue · huti ei maksa mitään</span></div><div class="way"><b>Do not look away</b><span class="w">long shot</span><span class="r">+2 clues · huti nostaa Varjoa</span></div><div class="way"><b>Pick a seed</b><span class="w">likely</span><span class="r">Löytö, ei vihjettä · huti vie yhden Mielen</span></div></div></div>
+  </div>
+</section>
+
+<section class="sec" id="voitto">
+  <div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="kicker">Teema 2 · Tieto ja kivuus</p>
+  <h2>Illan paras hetki on napin alla</h2>
+  <div class="theme">
+    <div>
+      <p>Kun akti valmistuu, jono liikkuu ja joku takana huokaisee. Teksti on pelin parhaita. Tulossivulla se on kuitenkin palkintovalinnan alla, ja <i>Walk on</i> peittää sen. Pelaaja painaa nappia eikä tiedä voittaneensa.</p>
+      <p>Jos akti valmistuu jo ensimmäisellä heitolla, jatkoruutu näyttää sen juuri oikeassa paikassa. Malli on siis valmiina pelissä. Se pitää vain siirtää tulossivulle: ensin nopat, sitten akti tai Varjon kääntyminen, ja vasta sitten palkinto.</p>
+      <p>Sama koskee takaiskua. <i>The Shadow turns</i> on nyt pieni siru muiden sirujen joukossa, vaikka se on illan suurin huono uutinen.</p>
+    </div>
+    <div class="gal" style="padding-top:0"><figure class="ph"><div class="frame"><img alt="Mitä pelaaja näkee" src="kuvat/eldritch-11-04.webp" loading="lazy"></div><figcaption><b>Mitä pelaaja näkee</b><i>Act 1 complete</i> alkaa, ja nappi peittää loput.</figcaption></figure><figure class="ph"><div class="frame"><img alt="Mitä vierityksen takana on" src="kuvat/eldritch-11-05.webp" loading="lazy"></div><figcaption><b>Mitä vierityksen takana on</b>Vastaava hetki toisesta illasta, sivu vieritettynä alas.</figcaption></figure><figure class="ph"><div class="frame"><img alt="Näin sen pitäisi mennä" src="kuvat/eldritch-11-03.webp" loading="lazy"></div><figcaption><b>Näin sen pitäisi mennä</b>Jatkoruutu näyttää aktin heti noppien alla.</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="sec" id="lupaus">
+  <div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="kicker">Teema 3 · Selkeys ja koukuttavuus</p>
+  <h2>Seitsemäs yö tuli ensimmäisenä</h2>
+  <div class="theme">
+    <div>
+      <p>Aloitus lupaa: <i>One walk tells one chapter. On the seventh, it wakes.</i> Lupaus on kauden koukku, ja peli rikkoo sen kolmella tavalla.</p>
+      <p><b>Loppuhirviö tulee heti.</b> <i>LAST MONSTER</i> tuli vastaan 7 illassa 10:stä. Kuusi niistä oli lukua 1 ja yksi lukua 2. Sääntö on tarkoituksellinen: hirviö tulee missä luvussa tahansa kahden aktin jälkeen. Numeron 10 jälkeen lisätty <i>wakes for good</i> ei riittänyt korjaamaan vaikutelmaa.</p>
+      <p><b>Luku vaihtuu ilman kävelyä.</b> Neljä iltaa samasta paikasta, samana iltana ja ilman askelia vei tarinan luvusta 1 niin, että seuraava luku oli 5. Ainakin yhtenä niistä ei valmistunut yhtään aktia.</p>
+      <p><b>Voitto muuttuu tasapeliksi.</b> Epilogi sanoo <i>you won this tale</i>. Seuraavan päivän esiluku sanoo samasta illasta <i>you held</i>.</p>
+    </div>
+    <div class="gal" style="padding-top:0"><figure class="ph"><div class="frame"><img alt="Luku 2, kortti 6" src="kuvat/eldritch-11-08.webp" loading="lazy"></div><figcaption><b>Luku 2, kortti 6</b>Kauden viimeinen hirviö, viisi lukua etuajassa.</figcaption></figure><figure class="ph"><div class="frame"><img alt="Illan jälkeen" src="kuvat/eldritch-11-11.webp" loading="lazy"></div><figcaption><b>Illan jälkeen</b>”3 acts to the Shadow’s 2: you won this tale.”</figcaption></figure><figure class="ph"><div class="frame"><img alt="Seuraavana päivänä" src="kuvat/eldritch-11-12.webp" loading="lazy"></div><figcaption><b>Seuraavana päivänä</b>Sama ilta: ”you held”. Muuten esiluku on testin suurin ilo, koska se muistaa eilisen.</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="sec" id="aanet">
+  <div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="kicker">Äänet</p>
+  <h2>Kolme kävelijää</h2>
+  <p class="small">Persoonat ovat testaajan rooleja. Lainaukset on kirjoitettu ruutujen perusteella, eivätkä ne ole oikeiden pelaajien sanoja.</p>
+  <div class="quotes">
+    <blockquote class="quote best">Kolme tapaa, kolme sanaa. Koira ehti nuuhkia yhden lyhtypylvään, ja minä olin jo valinnut.<cite>Eeva · ensimmäinen ilta, koira mukana</cite></blockquote>
+    <blockquote class="quote worst">Peli kysyi, mitä teen, ja maalasi vastauksen kullalla.<cite>Laura · Lovecraft-lukija</cite></blockquote>
+    <blockquote class="quote best">Se muisti, että pidin pääni kylmänä. Lippu huomasi minut vasta, kun minä olin huomannut lipun.<cite>Laura · seuraavan päivän esiluvusta</cite></blockquote>
+    <blockquote class="quote worst">Kuulemma jono liikkui. Olin jo painanut Walk on.<cite>Ilkka · 12 minuutin iltakävelijä</cite></blockquote>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="galhead" id="ilta"><div><p class="kicker">Kuvina</p><h2 style="margin-bottom:0">Muu ilta ruuduilla</h2></div><div class="galnav"><button type="button" id="prev" aria-label="Edellinen kuva">←</button><button type="button" id="next" aria-label="Seuraava kuva">→</button></div></div>
+  <div class="gal" id="gal" tabindex="0" role="region" aria-label="Kuvanauha">
+    <figure class="ph"><div class="frame"><img alt="Uuden pelaajan esiluku" src="kuvat/eldritch-11-01.webp" loading="lazy"></div><figcaption><b>Uuden pelaajan esiluku</b>110 sanaa, oli 376. Kävelyn tyyppi kysytään heti.</figcaption></figure>
+    <figure class="ph"><div class="frame"><img alt="Kolme neljästä ei riitä" src="kuvat/eldritch-11-07.webp" loading="lazy"></div><figcaption><b>Kolme neljästä ei riitä</b>Myrskyssä kolme onnistumista neljästä nopasta on <i>1st · missed</i>.</figcaption></figure>
+    <figure class="ph"><div class="frame low"><img alt="Pieni puhelin" src="kuvat/eldritch-11-09.webp" loading="lazy"></div><figcaption><b>Pieni puhelin</b>320 × 568: kolmas tie leikkautuu.</figcaption></figure>
+    <figure class="ph"><div class="frame low"><img alt="Pieni puhelin, iso hirviö" src="kuvat/eldritch-11-10.webp" loading="lazy"></div><figcaption><b>Pieni puhelin, iso hirviö</b>320 × 568: yksikään tie ei näy kokonaan.</figcaption></figure>
+    <figure class="ph"><div class="frame"><img alt="Muisti vastaa ohi" src="kuvat/eldritch-11-13.webp" loading="lazy"></div><figcaption><b>Muisti vastaa ohi</b>”How many cards on Tuesday?” saa vastaukseksi paketin.</figcaption></figure>
+  </div>
+  <figure class="wide"><img src="kuvat/eldritch-11-15.webp" alt="Kolme eri paikkaa samalla obeliskikuvalla" loading="lazy" width="720" height="511"><figcaption><b>Sama obeliski</b>Aarre, pyhäkkö ja järvi. Sama kuva oli 26 kortissa 64:stä.</figcaption></figure>
+  <div class="ba">
+    <figure class="wide" style="margin-top:0"><img src="kuvat/eldritch-11-14.webp" alt="Mennyt kortti kahdella heitolla ja paluu Muistiin" loading="lazy" width="720" height="774"><figcaption><b>Korjattu</b>Mennyt kortti kertoo molemmat vaiheet, ja Muisti palaa samaan kohtaan.</figcaption></figure>
+    <figure class="wide" style="margin-top:0"><img src="kuvat/eldritch-11-16.webp" alt="Hall of Fame ehjänä 360 ja 320 pikselin leveydellä" loading="lazy" width="720" height="511"><figcaption><b>Korjattu</b>Hall of Fame ei enää piirry otsikon päälle.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="loydokset">
+  <div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="kicker">Löydökset</p>
+  <h2>Kymmenen kohtaa, ei yhtään estettä</h2>
+  <div class="finds">
+    <article class="find big"><span class="chip mid">Keski</span><h3>Valinta on valmiiksi ratkaistu</h3><p>28/43 kortilla yksi tie oli vähintään yhtä hyvä kuin muut. Säännön mukaan kultainen nappi osuu niistä 15:een. Tiet 2 ja 3 ovat aina yhtä vaikeita ja yhtä palkitsevia.</p><p><b>Korjaus</b> joka tiellä oma hinta: Mieli, Varjo, vihje tai askeleet. Kulta pois ensimmäisestä valinnasta kolmen ensimmäisen kortin jälkeen.</p><div class="meta">BRDC-STORY-011 · M</div></article>
+    <article class="find"><span class="chip mid">Keski</span><h3>Akti ja Varjo jäävät piiloon</h3><p><i>Act complete</i> näkyi tulossivulla kokonaan 0/15 kertaa (360 px) ja 0/8 kertaa (320 px).</p><p><b>Korjaus</b> akti ja Varjon kääntyminen heti noppien alle, palkinto vasta sitten.</p><div class="meta">BRDC-HUD-022 · S</div></article>
+    <article class="find"><span class="chip mid">Keski</span><h3>Peli rikkoo lupauksiaan</h3><p>Loppuhirviö tulee luvuissa 1–2, voitto muuttuu tasapeliksi ja luku vaihtuu ilman askelia.</p><p><b>Korjaus</b> luvuissa 1–6 hirviön <i>herald</i>, sama tulossana kaikkialla, luku vaihtuu enintään kerran kävelypäivässä.</p><div class="meta">BRDC-STORY-009 · M, BRDC-LORE-010 + BRDC-FAST-006 · S</div></article>
+    <article class="find"><span class="chip mid">Keski</span><h3>Myrsky tekee toivottomia kortteja</h3><p>Illassa A ensimmäinen heitto epäonnistui 11/11 kertaa. Siru <i>Snowstorm · +1 success</i> näyttää edulta, vaikka se on haitta.</p><p><b>Korjaus</b> joka kortilla vähintään yksi <i>even</i>-tie. Siruun <i>Snowstorm · tests are harder</i>.</p><div class="meta">BRDC-WINTER-002 · S</div></article>
+    <article class="find"><span class="chip mid">Keski</span><h3>Pienellä puhelimella tiet piilossa</h3><p>320 px:llä teistä näkyi kokonaan 50/70. Loppuhirviöillä <i>Flee</i> jää helposti näkemättä.</p><p><b>Korjaus</b> matala ruutu piilottaa kuvan valinnan ajaksi, <i>SPECIAL</i> yhdelle riville.</p><div class="meta">BRDC-UI-004 · S–M</div></article>
+    <article class="find"><span class="chip mid">Keski</span><h3>Jatko irtoaa kortista</h3><p>43 toista vaihetta, mutta vain 16 eri loppua. Tehtaan humina jatkuu liukastumisella jäällä.</p><p><b>Korjaus</b> jatko lainaa kortilta esineen tai henkilön, eikä sama loppu toistu illassa.</p><div class="meta">BRDC-LORE-007 · M</div></article>
+    <article class="find"><span class="chip mid">Keski</span><h3>Löydöt ovat samoja eri nimillä</h3><p>Jokainen nähty <i>Skill</i> antoi yhden nopan ja jokainen <i>Spell</i> kaksi. Sama kompassi tarjottiin kolmesti illassa.</p><p><b>Korjaus</b> yksi kolmesta löydöstä muuttaa sääntöä. Sama löytö enintään kerran illassa.</p><div class="meta">BRDC-LOOT-001 · M</div></article>
+    <article class="find"><span class="chip mid">Keski</span><h3>Muisti vastaa väärään kysymykseen</h3><p><i>How many cards on Tuesday?</i> ei kerro määrää, ja hirviökysymys löytää paketin.</p><p><b>Korjaus</b> <i>7 cards on Tuesday</i>, sitten ensimmäinen osuma. Hirviökysymys suodattaa hirviöt.</p><div class="meta">BRDC-JOURNAL-003 · S</div></article>
+    <article class="find"><span class="chip lo">Matala</span><h3>Sama obeliski 26 kortissa</h3><p>Aarre, pyhäkkö, järvi, erakon mökki ja savupiippu näyttävät samalta.</p><p><b>Korjaus</b> oma kuva ensin viidelle useimmin toistuneelle paikalle.</p><div class="meta">BRDC-ART-012 · M–L</div></article>
+    <article class="find"><span class="chip lo">Matala</span><h3>Huominen jää napin alle</h3><p><i>Tomorrow’s paper</i> ja tasovalinta ovat <i>Close</i>-napin takana. <i>Even</i> tarkoittaa mitä tahansa väliltä 32–56 %.</p><p><b>Korjaus</b> huomisen otsikko heti tuomion alle. Sana ja luku yhteen: <i>even · 41 %</i>.</p><div class="meta">BRDC-HUD-023 · S, BRDC-UI-007 · S</div></article>
+  </div>
+</section>
+
+<section class="sec" id="ehdot">
+  <div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="kicker">Numeron 10 ehdot</p>
+  <h2>Kymmenen ehtoa 18:sta täyttyi</h2>
+  <p class="lead">Viime numero antoi joka mittarille mitattavan ehdon. Kaksi täyttyi osittain, viisi ei täyttynyt ja yhtä ei voitu testata. Edellisen testin kymmenestä löydöksestä kuusi on korjattu ja neljä korjattu osittain.</p>
+  <table class="stack dotted"><thead><tr><th>Mittari</th><th>Ehto</th><th>Tulos</th><th>Mitattu</th></tr></thead><tbody>
+<tr><td class="k">Ulkoasu</td><td class="e">Hall of Fame ei leikkaa tekstiä (360 ja 320 px)</td><td class="t"><span class="chip lo">Täyttyi</span></td><td class="m">Molemmat sisäänkäynnit ehjät</td></tr>
+<tr><td class="k">Ulkoasu</td><td class="e">Enintään yksi kultainen nappi ruudussa</td><td class="t"><span class="chip lo">Täyttyi</span></td><td class="m">Noin 184 ruutua katsottu</td></tr>
+<tr><td class="k">Ulkoasu</td><td class="e">0 obeliskia maamerkkikorteissa</td><td class="t"><span class="chip hi">Ei</span></td><td class="m">26 korttia 64:stä</td></tr>
+<tr><td class="k">Selkeys</td><td class="e">Kolme iltaa ilman rikottua lupausta</td><td class="t"><span class="chip hi">Ei</span></td><td class="m">Loppuhirviö, <i>won</i>/<i>held</i>, luvut</td></tr>
+<tr><td class="k">Selkeys</td><td class="e">Voitetun illan epilogi sanoo <i>you won</i></td><td class="t"><span class="chip lo">Täyttyi</span></td><td class="m">3/3</td></tr>
+<tr><td class="k">Tarina</td><td class="e">Sama jatko ensimmäisellä kortilla enintään 2/5</td><td class="t"><span class="chip mid">Osittain</span></td><td class="m">Koneen illoissa kyllä, testaajan omissa 4/5 samaa</td></tr>
+<tr><td class="k">Tarina</td><td class="e">Uusi pelaaja lukee enintään 150 sanaa ennen ensimmäistä valintaa</td><td class="t"><span class="chip lo">Täyttyi</span></td><td class="m">Noin 84</td></tr>
+<tr><td class="k">Pelattavuus</td><td class="e">Tiet näkyvissä vähintään 90 % (360 px)</td><td class="t"><span class="chip lo">Täyttyi</span></td><td class="m">Valinnassa 58/64, jatkossa vain 5/7</td></tr>
+<tr><td class="k">Pelattavuus</td><td class="e">Tiet näkyvissä vähintään 80 % (320 px)</td><td class="t"><span class="chip hi">Ei</span></td><td class="m">50/70 eli 71 %</td></tr>
+<tr><td class="k">Pelattavuus</td><td class="e">Pyyhkäisy onnistuu vähintään 9/10</td><td class="t"><span class="chip lo">Täyttyi</span></td><td class="m">20/20 emuloidulla kosketuksella</td></tr>
+<tr><td class="k">Pelattavuus</td><td class="e">Kaksivaiheinen kortti enintään 120 sanaa</td><td class="t"><span class="chip hi">Ei</span></td><td class="m">Kertovaa tekstiä keskimäärin 165</td></tr>
+<tr><td class="k">Tieto</td><td class="e">Mennyt kortti näyttää 1st ja 2nd</td><td class="t"><span class="chip lo">Täyttyi</span></td><td class="m">6/6</td></tr>
+<tr><td class="k">Tieto</td><td class="e">Muisti vastaa ”7 cards on Tuesday”</td><td class="t"><span class="chip hi">Ei</span></td><td class="m">Vastaa löydöllä, ei määrällä</td></tr>
+<tr><td class="k">Hauskuus</td><td class="e">Envoylle häviäminen vie enintään 3 Mieltä</td><td class="t"><span class="chip lo">Täyttyi</span></td><td class="m">−2, yksi kohtaaminen</td></tr>
+<tr><td class="k">Hauskuus</td><td class="e">Vähintään 10 kortin illassa 2 aktia</td><td class="t"><span class="chip mid">Osittain</span></td><td class="m">5/6 iltaa</td></tr>
+<tr><td class="k">Kivuus</td><td class="e">Tarinan päätösruutu on puhdas</td><td class="t"><span class="chip lo">Täyttyi</span></td><td class="m">360 ja 320 px</td></tr>
+<tr><td class="k">Kivuus</td><td class="e">Muistin kortti palaa samaan kohtaan</td><td class="t"><span class="chip lo">Täyttyi</span></td><td class="m"><i>3 of 5</i> ennen ja jälkeen</td></tr>
+<tr><td class="k">Koukuttavuus</td><td class="e">Hall näyttää muiden pelaajien rivejä</td><td class="t"><span class="chip na">Ei testattavissa</span></td><td class="m">Vaatii julkaistun Workerin</td></tr>
+  </tbody></table>
+</section>
+
+<section class="sec" id="viisi">
+  <div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="kicker">Kohti 5/5</p>
+  <h2>Mitä viitosesta puuttuu</h2>
+  <p class="lead">Joka mittarilla on puute, korjaus ja ehto, jonka seuraava testi voi mitata. S, M ja L kertovat työn koon.</p>
+  <div class="cats">
+    <article class="cat"><h3>Hauskuus<span class="sc"><b>4,0</b> → 5</span></h3><p><b>Puuttuu:</b> aito päätös. Kortti kysyy, mutta vastaus on jo valmiina.</p><ol><li><b>STORY-011 · M</b> Teille 2 ja 3 eri hinta ja eri palkinto.</li><li><b>WINTER-002 · S</b> Ei yhtään korttia ilman kohtuullista tietä.</li><li><b>LOOT-001 · M</b> Löytöjä, jotka muuttavat tapaa pelata.</li></ol><p class="ok"><b>Hyväksytty, kun</b> vähintään 60 %:lla ensimmäisistä valinnoista mikään tie ei voita muita sekä sanassa että palkinnossa (nyt 26 %), yhdelläkään kortilla kaikki tiet eivät ole <i>needs help</i>, ja kuudessa pitkässä illassa (vähintään 10 korttia, kaksi iltaa myrskyssä) valmistuu aina vähintään 2 aktia.</p></article>
+    <article class="cat"><h3>Selkeys<span class="sc"><b>4,3</b> → 5</span></h3><p><b>Puuttuu:</b> lupaukset, jotka pitävät.</p><ol><li><b>STORY-009 · M</b> <i>LAST MONSTER</i> vasta luvussa 7. Sitä ennen <i>herald</i> omalla nimellään.</li><li><b>LORE-010 · S</b> Epilogi ja esiluku sanovat tuloksen samalla sanalla.</li><li><b>UI-007 · S</b> Sana ja prosentti yhdessä.</li></ol><p class="ok"><b>Hyväksytty, kun</b> kymmenessä illassa luvuissa 1–6 <i>LAST MONSTER</i> tulee 0 kertaa ja tulossana on sama 5/5 kertaa.</p></article>
+    <article class="cat"><h3>Koukuttavuus<span class="sc"><b>4,3</b> → 5</span></h3><p><b>Puuttuu:</b> lähtölaskenta, johon voi luottaa, ja huominen näkyvissä.</p><ol><li><b>FAST-006 · S</b> Luku vaihtuu enintään kerran kävelypäivässä.</li><li><b>HUD-023 · S</b> Huomisen otsikko heti tuomion alle.</li></ol><p class="ok"><b>Hyväksytty, kun</b> kolme iltaa samana päivänä siirtää lukua enintään yhdellä, <i>Tomorrow’s paper</i> näkyy ilman vieritystä 5/5 kertaa, ja julkaistu Hall näyttää vähintään yhden toisen pelaajan.</p></article>
+    <article class="cat"><h3>Tieto ruudulla<span class="sc"><b>4,3</b> → 5</span></h3><p><b>Puuttuu:</b> illan tärkein uutinen oikeassa paikassa.</p><ol><li><b>HUD-022 · S</b> Akti ja Varjo heti noppien alle.</li><li><b>JOURNAL-003 · S</b> Muisti osaa laskea.</li></ol><p class="ok"><b>Hyväksytty, kun</b> <i>Act complete</i> näkyy ilman vieritystä 10/10 kertaa 360 ja 320 px:llä, ja Muisti kertoo oikean määrän viiteen päiväkysymykseen.</p></article>
+    <article class="cat"><h3>Ulkoasu<span class="sc"><b>4,3</b> → 5</span></h3><p><b>Puuttuu:</b> paikat, jotka erottaa toisistaan.</p><ol><li><b>ART-012 · M–L</b> Oma kuva viidelle yleisimmälle maamerkille.</li><li><b>UI-007 · S</b> Kahdeksan noppaa ja löydön koko teksti mahtuvat.</li></ol><p class="ok"><b>Hyväksytty, kun</b> viidessä illassa obeliski on 0 kortissa, 60 kortissa on vähintään 12 eri kuvaa, eikä löydön teksti katkea 360 px:llä.</p></article>
+    <article class="cat"><h3>Pelattavuus<span class="sc"><b>4,7</b> → 5</span></h3><p><b>Puuttuu:</b> pieni puhelin ja lyhyempi jatko.</p><ol><li><b>UI-004 · S–M</b> Matala ruutu piilottaa kuvan valinnan ajaksi.</li></ol><p class="ok"><b>Hyväksytty, kun</b> 320 × 568:ssa vähintään 85 % teistä näkyy kokonaan, ja kaksivaiheisella kortilla on enintään 130 sanaa kertovaa tekstiä.</p></article>
+    <article class="cat"><h3>Tarinan kiinnostavuus<span class="sc"><b>4,7</b> → 5</span></h3><p><b>Puuttuu:</b> jatko, joka kuuluu korttiinsa.</p><ol><li><b>LORE-007 · M</b> Jatko ja loppu lainaavat kortin omaa esinettä tai henkilöä.</li></ol><p class="ok"><b>Hyväksytty, kun</b> 40 toisen vaiheen lopusta vähintään 30 on erilaisia, eikä mikään toistu saman illan aikana.</p></article>
+    <article class="cat"><h3>Kivuus<span class="sc"><b>4,7</b> → 5</span></h3><p><b>Puuttuu:</b> juhlahetki, jonka pelaaja näkee, ja ääni, jota joku on kuunnellut.</p><ol><li><b>HUD-022 · S</b> Aktille oma hetki: jono liikkuu, lippu leimataan.</li></ol><p class="ok"><b>Hyväksytty, kun</b> akti, Varjon kääntyminen ja kaadettu hirviö saavat oman hetkensä 10/10 kertaa, ja kolme ihmistä on kuunnellut <i>Read aloud</i> -kortin ulkona.</p></article>
+  </div>
+</section>
+
+<section class="sec" id="ideat">
+  <div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="kicker">Hauskuus · uusia mekaniikkoja</p>
+  <h2>Viisi ideaa, joista yksi pelaa jaloilla</h2>
+  <p class="lead">Testin hauskin hetki oli kolmen kierroksen Envoy, koska tilanne muuttui joka heiton jälkeen. Kaikki viisi ideaa tähtäävät samaan.</p>
+  <div class="brief">
+    <div class="ex"><b>Enne on tie · STORY-013 · M</b>Enne sanoo: ”The Boy could close the window. He is waiting for someone to ask him to.” Kun olet lukenut sen, sama paikka tarjoaa myöhemmin neljännen tien: <i>Ask him to close the window</i>. Lukeminen palkitaan.</div>
+    <div class="ex"><b>Vuoronumero · STORY-014 · L</b>Kun heitto jää yhden vajaaksi, voit päästää jonkun jonossa edellesi. Saat nopan lisää, mutta numerosi 1883 lähestyy tiskiä. Luvussa 7 numeroa kutsutaan, ja jokainen kiertotie tuntuu.</div>
+    <div class="ex"><b>Seuraaja, joka puhuu · FAST-007 · M</b>Kun joku seuraa, valitse kävellen. Hidasta, niin se kertoo vihjeen ja vie Mielen. Kävele reippaasti, niin se jää. Tämä on listan ainoa idea, jossa jalat pelaavat.</div>
+    <div class="ex"><b>Grugin argumentit · LOOT-001 · M</b>Väittelyn häviäjä saa jäätyneen argumentin, joka muuttaa yhtä sääntöä: ”Neloset kelpaavat tällä kortilla.” Löytö muuttaa tapaa pelata, ei vain noppien määrää.</div>
+    <div class="ex"><b>Nopat jäälle yksi kerrallaan · DICE-001 · S–M</b>Pudota nopat yksitellen, noin 0,2 sekunnin välein. Halutessasi jätät viimeisen heittämättä ja saat siitä vihjeen.</div>
+  </div>
+</section>
+
+<section class="sec" id="lista">
+  <div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="kicker">Järjestys</p>
+  <h2>Mistä aloittaa</h2>
+  <p class="lead">Toimitus nostaa kaksi ensimmäistä muiden edelle. <code>HUD-022</code> on pieni työ, joka näkyy joka illassa. <code>STORY-011</code> korjaa ainoan mittarin, joka on enää tasan neljässä.</p>
+  <table class="stack prio"><thead><tr><th>#</th><th>Tiketti</th><th>Työ</th><th>Nostaa</th></tr></thead><tbody>
+<tr><td class="k">1</td><td class="t"><code>HUD-022</code></td><td class="e">Akti ja Varjon kääntyminen tulossivun ylimmäksi, heti noppien alle · <span class="mono">S</span></td><td class="m">Tieto, Kivuus, Hauskuus</td></tr>
+<tr><td class="k">2</td><td class="t"><code>STORY-011</code></td><td class="e">Teille 2 ja 3 eri hinta ja eri palkinto, kulta pois valinnasta · <span class="mono">M</span></td><td class="m">Hauskuus</td></tr>
+<tr><td class="k">3</td><td class="t"><code>WINTER-002</code></td><td class="e">Joka kortilla vähintään yksi <i>even</i>-tie, myrskyn siru sanoo asian oikein · <span class="mono">S</span></td><td class="m">Hauskuus, Selkeys</td></tr>
+<tr><td class="k">4</td><td class="t"><code>LORE-010 + FAST-006</code></td><td class="e">Sama tulossana epilogissa ja esiluvussa, luku vaihtuu enintään kerran kävelypäivässä · <span class="mono">S</span></td><td class="m">Selkeys, Koukuttavuus</td></tr>
+<tr><td class="k">5</td><td class="t"><code>STORY-009</code></td><td class="e"><i>Herald</i> luvuissa 1–6, <i>LAST MONSTER</i> vasta luvussa 7 · <span class="mono">M</span></td><td class="m">Selkeys, Koukuttavuus</td></tr>
+<tr><td class="k">6</td><td class="t"><code>HUD-023</code></td><td class="e">Huomisen otsikko ja tasovalinta ennen <i>Close</i>-nappia · <span class="mono">S</span></td><td class="m">Koukuttavuus</td></tr>
+<tr><td class="k">7</td><td class="t"><code>JOURNAL-003</code></td><td class="e">Muisti kertoo määrän ja suodattaa hirviöt · <span class="mono">S</span></td><td class="m">Tieto</td></tr>
+<tr><td class="k">8</td><td class="t"><code>UI-007</code></td><td class="e">Sana ja prosentti samaan merkkiin, kahdeksan noppaa riville · <span class="mono">S</span></td><td class="m">Selkeys, Ulkoasu</td></tr>
+<tr><td class="k">9</td><td class="t"><code>UI-004</code></td><td class="e">Matala ruutu piilottaa kuvan valinnan ajaksi · <span class="mono">S–M</span></td><td class="m">Pelattavuus</td></tr>
+<tr><td class="k">10</td><td class="t"><code>LOOT-001</code></td><td class="e">Löytö muuttaa sääntöä, ei vain nopan määrää · <span class="mono">M</span></td><td class="m">Hauskuus</td></tr>
+<tr><td class="k">11</td><td class="t"><code>STORY-013</code></td><td class="e">Luettu enne avaa neljännen tien · <span class="mono">M</span></td><td class="m">Hauskuus, Tarina</td></tr>
+<tr><td class="k">12</td><td class="t"><code>LORE-007</code></td><td class="e">Jatko ja loppu lainaavat kortin omaa esinettä tai henkilöä · <span class="mono">M</span></td><td class="m">Tarina</td></tr>
+<tr><td class="k">13</td><td class="t"><code>ART-012</code></td><td class="e">Oma kuva viidelle yleisimmälle maamerkille · <span class="mono">M–L</span></td><td class="m">Ulkoasu</td></tr>
+  </tbody></table>
+  <p class="small" style="margin-top:14px">Testaajan arvio: pienet työt (S) vievät kokonaisarvosanan noin 4,6:een ja keskikokoiset noin 4,8:aan. Arvio ei ole mittaus. Tikettinumerot ovat ehdotuksia, eikä tikettejä ole vielä tehty.</p>
+  <h3 style="font-size:30px;margin:30px 0 8px">Loput pisteet ovat ulkona</h3>
+  <p>Viitosta hauskuudesta tai koukuttavuudesta ei voi antaa ruudulta. Siihen tarvitaan viisi oikeaa pelaajaa ja kolme iltaa. Kysymys on yksinkertainen: kuinka moni avaa pelin itse seuraavana iltana? Tavoite on kolme viidestä. Samalla kannattaa kokeilla pyyhkäisyä hanskalla, ääneenlukua koiran kanssa ja sitä, tuleeko kortti oikeassa kohdassa kävelyä.</p>
+</section>
+
+<section class="sec" id="kysymykset">
+  <div class="stripe" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="kicker">Avoimet päätökset</p>
+  <h2>Kysymykset Infinitelle</h2>
+  <ol class="acts">
+    <li><span>Kuuluuko loppuhirviön tulla jo luvussa 1?<span class="note">Jos kuuluu, lupaus ”On the seventh, it wakes” kannattaa kirjoittaa uudelleen. Jos ei, tehdään <i>herald</i>.</span></span></li>
+    <li><span>Saako koko illan pelata <i>Next card</i> -napilla ilman askelia, ja saako luku silloin vaihtua?</span></li>
+    <li><span>Onko kultainen nappi tarkoitettu suositukseksi?<span class="note">Pelaaja lukee sen niin. Koodissa se on tie, jolla on paras odotusarvo.</span></span></li>
+    <li><span>Onko Medium tarkoitettu vaikeaksi?<span class="note">Kahtena iltana ensimmäinen heitto onnistui 1/19 kertaa. Kone tosin poimi riskialttiita teitä.</span></span></li>
+    <li><span>Saako pelaajan ensimmäinen ilta osua lumimyrskyyn?</span></li>
+  </ol>
+</section>
+
+<section class="method" id="metodi">
+  <h2>Metodi</h2>
+  <ul>
+    <li>Pelitesti: v0.42.0 (commit 275df14), selaimessa puhelimen kokoisena. Viisi iltaa pelasi testikone (Medium kahdesti, Dockworker kahdesti, Librarian) ja viisi testaaja itse. Lisäksi palaava pelaaja kahtena seuraavana päivänä.</li>
+    <li>Testaaja oli erillinen tekoälyagentti, joka ei lukenut muutoslokia. Toimituksen tekoäly teki v0.42.0:n muutokset, joten se ei antanut pisteitä.</li>
+    <li>Arvosanat ovat kolmen persoonan keskiarvoja samoista kahdeksasta mittarista kuin numerossa 10.</li>
+    <li>Toimitus laski valintojen luvut uudelleen lokeista ja tarkisti loppuhirviön, lukujen ja tulossanojen säännöt koodista. Kaksi tarkennusta: kauhukortit on eroteltu 28 kortin luvusta, ja yksi loppuhirviöillan luvuista korjattiin.</li>
+    <li>Otokset ovat pieniä. Jatkon varma tie onnistui 27/34 kertaa (ruutu lupaa noin 70 %) ja rohkea 9/27 kertaa (noin 41 %).</li>
+    <li>Testikoneen ”varovainen” pelaaja ei enää ole varovainen, koska nopat siirtyivät <i>Details</i>-napin taakse. Se poimii eniten vihjeitä antavan tien, joten Mediumin illat ovat todellista synkempiä.</li>
+    <li>Ei testattu: oikea kävely ulkona, oikea sormi tai hanska, äänet, värinä, julkaistu Hall of Fame ja kartan ulkonäkö.</li>
+    <li>Raportti kokonaan: <code>files/playtest/reports/2026-12-25-season4-v0420.md</code>.</li>
+  </ul>
+  <div class="foot"><span>Sammon takomo · numero 11</span><span>Eldritch Sanctuary · Season 4</span><a href="#top">Alkuun ↑</a></div>
+</section>
+</div>
+<script>
+{
+const g=document.getElementById('gal');
+const step=d=>{const c=g.querySelector('.ph');if(c)g.scrollBy({left:d*(c.getBoundingClientRect().width+18),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+g.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+}
+</script>
+</body>
+</html>
