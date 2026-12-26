@@ -38,6 +38,7 @@ const themes = [
 ];
 // Neuvonantajien kortit joukoittain; CSS näyttää teeman joukon
 const casts = [['if-space', null], ['if-winter', 'bird'], ['if-christmas', 'elf'], ['if-kekri', 'ghost']] as const;
+const cvUrl = `https://samppafin.github.io/SamiRaisanenCV/${lang === 'en' ? '?lang=en' : ''}`;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -90,6 +91,7 @@ const casts = [['if-space', null], ['if-winter', 'bird'], ['if-christmas', 'elf'
           <div class="row">
             <a class="btn primary lg" href="#projektit">{ui.heroCta}</a>
             <a class="btn lg" href="https://github.com/SamppaFIN">{ui.heroGithub}</a>
+            <a class="btn lg" href={cvUrl}>CV</a>
           </div>
         </div>
       </div>
@@ -275,7 +277,7 @@ const casts = [['if-space', null], ['if-winter', 'bird'], ['if-christmas', 'elf'
             <ul class="reasons">
               {CONTACT_REASONS.map((r) => <li><strong>{r.label[lang]}</strong><span>{r.pitch[lang]}</span></li>)}
             </ul>
-            <div class="row"><button type="button" class="btn" data-open-ask>{ui.cAsk}</button><a class="btn" href="https://github.com/SamppaFIN">GitHub · SamppaFIN</a></div>
+            <div class="row"><button type="button" class="btn" data-open-ask>{ui.cAsk}</button><a class="btn" href="https://github.com/SamppaFIN">GitHub · SamppaFIN</a><a class="btn" href={cvUrl}>CV</a></div>
           </div>
           <form class="glass contact-form" id="contact-form" novalidate>
             <fieldset class="chips">
