@@ -34,13 +34,13 @@ export const ANALYSIS: Record<string, Analysis> = {
     philo: x('Äänestys ilman kirjautumista luottaa ihmisiin. Se on yhtä aikaa tekninen ratkaisu ja pieni kannanotto.', 'Voting without login trusts people. It is a technical choice and a small statement at the same time.'),
     fun: x('Harakka kerää kiiltäviä mielipiteitä, eikä sen tarvitse varastaa niitä: äänestäjät tuovat ne itse.', 'Harakka, the magpie, collects shiny opinions and never needs to steal them: the voters bring them in.') },
   roguereborn: {
-    tech: x('Tasot syntyvät proseduraalisesti, ja mukana ovat statusvaikutukset. Playwright on jo riippuvuutena, ja dokumentaatio on kattava.', 'The levels are procedural, with status effects. Playwright is already a dependency, and the documentation is thorough.'),
+    tech: x('Tasot syntyvät säännöistä, ja hirviöiden kuvat piirretään koodilla ilman kuvatiedostoja. 267 testiä ajaa pelin Nodessa ilman selainta.', 'Levels are generated from rules, and the monsters’ pictures are drawn by code without image files. 267 tests run the game in Node without a browser.'),
     philo: x('Roguelikessa kuolema on opettaja. Jokainen yritys alkaa alusta, mutta pelaaja ei.', 'In a roguelike, death is the teacher. Every run starts over, but the player does not.'),
-    fun: x('Ääretön luolasto, mutta kehitys loppui kesäkuussa. Ehkä kehittäjä on yhä jossain kerroksessa 47.', 'An endless dungeon, but development ended in June. Perhaps the developer is still somewhere on floor 47.') },
+    fun: x('Automaattipelaaja jäi ennen jumiin pankkiin, koska kukaan ei sulkenut ikkunaa. Kerrankin kone, johon voi samaistua.', 'The autoplayer used to get stuck in the bank because nobody closed the window. For once, a machine you can relate to.') },
   webshop: {
-    tech: x('Next.js, Prisma, Supabase, Stripe, NextAuth ja OpenAI. Kolme committia tehtiin lokakuussa 2025 ja varsinainen toteutus kesäkuussa 2026.', 'Next.js, Prisma, Supabase, Stripe, NextAuth and OpenAI. Three commits were made in October 2025 and the real implementation in June 2026.'),
-    philo: x('Semanttinen haku ymmärtää, mitä tarkoitat, vaikket osaisi sanoa sitä. Kauppa kuuntelee aikomusta eikä sanoja.', 'Semantic search understands what you mean even when you cannot say it. The shop listens to intent, not words.'),
-    fun: x('Kauppa on valmis myymään mitä tahansa. Mitä, sitä ei kerro edes README.', 'The shop is ready to sell anything. What, exactly, not even the README says.') },
+    tech: x('Next.js-kauppa, jonka tuotteet three.js piirtää 3D-malleina yhteen tilaan. Ostoskori, toimituskulut, ALV ja testimaksu toimivat selaimessa, ja Vitest tarkistaa laskut.', 'A Next.js shop whose products three.js draws as 3D models in one space. The cart, shipping, VAT and test payment work in the browser, and Vitest checks the sums.'),
+    philo: x('Valo kertoo kellonajan, ja tuote saa varjon. Kauppa muistuttaa, että esineet ovat olemassa jossakin.', 'The light tells the time, and the product gets a shadow. The shop reminds you that things exist somewhere.'),
+    fun: x('Kauppa, jossa voi ostaa kaiken eikä mikään tule perille. Postille konsepti on tuttu.', 'A shop where you can buy everything and nothing arrives. The postal service knows the concept.') },
   vaihtokaupat: {
     tech: x('Staattinen sivu ja Worker + R2 -rajapinta, ja Playwright ajaa axe-saavutettavuustestit. AI-avustajana on Hermes (Claude Opus 5.5).', 'A static page and a Worker + R2 API, and Playwright runs axe accessibility tests. The AI assistant is Hermes (Claude Opus 5.5).'),
     philo: x('Ilman rahaa arvo pitää sopia ihmisten kesken. Vanhin kaupankäynnin muoto tarvitsi uusimman mallin.', 'Without money, value has to be agreed between people. The oldest form of trade needed the newest model.'),
@@ -70,15 +70,15 @@ export const ANALYSIS: Record<string, Analysis> = {
     philo: x('Rytmipeli opettaa, että oikea hetki on taito. Liian aikaisin ja liian myöhään ovat yhtä väärin.', 'A rhythm game teaches that the right moment is a skill. Too early and too late are equally wrong.'),
     fun: x('Testit rytmipelille. Ainakin koodi pysyy tahdissa.', 'Tests for a rhythm game. At least the code keeps time.') },
   'nlp-ai': {
-    tech: x('Mallit tulevat OpenRouterin kautta, ja mukana on puheentunnistus. Projekti alkoi syyskuussa 2025.', 'The models come through OpenRouter, with speech recognition. The project started in September 2025.'),
-    philo: x('Kahdeksan persoonaa, yksi kuulija. Ehkä terapian ydin ei ole vastaus vaan se, että joku kuuntelee.', 'Eight personas, one listener. Maybe the core of therapy is not the answer but that someone listens.'),
-    fun: x('Kahdeksan terapeuttia samassa ikkunassa. Toinen mielipide on aina saatavilla, samoin kahdeksas.', 'Eight therapists in one window. A second opinion is always available, and so is an eighth.') },
+    tech: x('Paikallinen keskustelumoottori ilman riippuvuuksia, ja halutessa OpenRouter tai oma palvelin. Kriisintunnistus mitataan 288 esimerkkilauseella, ja testi kaatuu, jos tulos heikkenee.', 'A local conversation engine without dependencies, with OpenRouter or your own server as an option. Crisis detection is measured with 288 example sentences, and a test fails if the result gets worse.'),
+    philo: x('Yhdeksän korttia ja yksi puhuja. Ehkä keskustelun ydin ei ole vastaus vaan se, että joku kuuntelee.', 'Nine cards and one speaker. Perhaps the heart of a conversation is not the answer but that someone listens.'),
+    fun: x('Yhdeksän kuuntelijaa samassa pakassa. Toisen mielipiteen saa nostamalla uuden kortin.', 'Nine listeners in one deck. For a second opinion, draw another card.') },
   'ai-pasianssi': {
     tech: x('Malli tulee OpenRouterin tai Groqin kautta. Peli tehtiin kahdessa päivässä, ja README on hyvä.', 'The model comes through OpenRouter or Groq. It was made in two days, and the README is good.'),
     philo: x('Pasianssi on peli yhdelle. Nyt joku pelaa sen puolestasi, ja yksinäisyys siirtyy katsojalle.', 'Solitaire is a game for one. Now someone plays it for you, and the solitude moves to the spectator.'),
     fun: x('Vihdoin tekoäly, joka tekee sen, mihin toimistoissa on käytetty työaikaa vuosikymmeniä.', 'Finally an AI that does what offices have spent working hours on for decades.') },
   eldrichhorror: {
-    tech: x('README on laaja ja konsepti GPS-pohjainen. Kaikki 19 committia ovat kahdelta päivältä lokakuussa 2025.', 'The README is extensive and the concept GPS-based. All 19 commits are from two days in October 2025.'),
+    tech: x('README on laaja ja konsepti GPS-pohjainen. Commitit ovat kahdelta päivältä lokakuussa 2025, ja jouluaattona 2026 tuli yksi lisää omaan haaraansa.', 'The README is extensive and the concept GPS-based. The commits are from two days in October 2025, and one more came on its own branch on Christmas Eve 2026.'),
     philo: x('Edeltäjät jäävät usein näkymättömiksi. Tämä luonnos on päätelty Eldritchin edeltäjäksi.', 'Predecessors often stay invisible. This sketch is inferred to be Eldritch’s predecessor.'),
     fun: x('Nimestä puuttuu t-kirjain. Lovecraftin mukaan jotkin asiat on parempi jättää lausumatta.', 'The name is missing a t. According to Lovecraft, some things are better left unspoken.') },
   newsscaper: {
@@ -86,7 +86,7 @@ export const ANALYSIS: Record<string, Analysis> = {
     philo: x('Viisi lähdettä, viisi totuutta. Työkalu ei valitse puolta vaan näyttää, miltä sama asia kuulostaa eri huoneissa.', 'Five sources, five truths. The tool does not take sides but shows how the same thing sounds in different rooms.'),
     fun: x('Se lukee Redditin puolestasi. Vaarallisten töiden lisää olisi kohtuullinen.', 'It reads Reddit for you. Hazard pay would be reasonable.') },
   hallituspaatokset: {
-    tech: x('Commiteja on viisi toukokuulta 2026, ja README:ssä on 88 merkkiä.', 'There are five commits from May 2026, and the README has 88 characters.'),
+    tech: x('Kaikki sisältö luetaan kahdesta JSON-tiedostosta, ja sivu laskee luvut niistä. Jokaisella päätöksellä on lähteet, tulos ja näytön vahvuus.', 'All content is read from two JSON files, and the page computes its figures from them. Every decision has sources, an outcome and a strength of evidence.'),
     philo: x('Lupaus on puhetta tulevaisuudelle. Infografiikka tuo sen takaisin nykyhetkeen ja kysyy, mitä tapahtui.', 'A promise is speech addressed to the future. The infographic brings it back to the present and asks what happened.'),
     fun: x('Ainoa projekti, jonka kohteet voi äänestää ulos. Neljän vuoden välein.', 'The only project whose subjects can be voted out. Every four years.') },
   'globeciv2-0': {
@@ -102,9 +102,9 @@ export const ANALYSIS: Record<string, Analysis> = {
     philo: x('Varjo kertoo, mistä valo tulee. Epäkohtien kartta on myös kartta siitä, mitä yhteiskunnalta odotetaan.', 'A shadow tells you where the light comes from. A map of grievances is also a map of what we expect from society.'),
     fun: x('Käsikirja, jonka luettuaan haluaa tehdä valituksen. Onneksi kirja kertoo, minne.', 'A handbook that makes you want to file a complaint. Luckily it tells you where.') },
   suomisimulaattori: {
-    tech: x('Väestö ja talous ovat samassa mallissa, ja aikajana kattaa 1800–2024. Commiteja on kuusi kahdessa päivässä.', 'Population and economy are in one model, and the timeline covers 1800–2024. There are six commits in two days.'),
+    tech: x('Väestö, talous, sodat ja vaihtoehtohistoria ovat samassa mallissa, joka etenee kuukausi kerrallaan. WebGL2 piirtää pisteet, ja testit vertaavat väkilukua tilastoon.', 'Population, economy, wars and alternative history share one model that moves month by month. WebGL2 draws the dots, and tests compare the population with the statistics.'),
     philo: x('Simulaatio on väite siitä, mikä historiassa oli olennaista. Jokainen pois jätetty muuttuja on myös valinta.', 'A simulation is a claim about what mattered in history. Every variable left out is a choice too.'),
-    fun: x('224 vuotta Suomen historiaa kahdessa päivässä. Nopeampi kuin yksikään hallitusohjelma.', '224 years of Finnish history in two days. Faster than any government programme.') },
+    fun: x('Kolmesataa vuotta Suomea, eikä yksikään piste valita parkkipaikoista. Siitä tunnistaa simulaation.', 'Three hundred years of Finland, and not one dot complains about parking. That is how you know it is a simulation.') },
   'factory-ultra': {
     tech: x('README on yli 20 000 merkkiä, ja BRDC-työnkulku näkyy myöhemmin Eldritchin tiketeissä.', 'The README is over 20,000 characters, and the BRDC workflow later shows up in Eldritch’s tickets.'),
     philo: x('Tehdas, joka tekee tehtaita. Kun prosessi kirjoitetaan auki, sen voi antaa eteenpäin, myös tekoälylle.', 'A factory that makes factories. Once a process is written down, you can hand it on, even to an AI.'),
@@ -146,11 +146,31 @@ export const ANALYSIS: Record<string, Analysis> = {
     philo: x('Opettaja, joka aloittaa kysymällä, on jo puolet perillä.', 'A teacher who starts by asking is already halfway there.'),
     fun: x('Ensimmäinen koulu, jossa opettaja tekee läksyt ensin itse ja tarkistaa, että ne menevät läpi.', 'The first school where the teacher does the homework first and checks that it passes.') },
   kali2030: {
-    tech: x('Seitsemän React Three Fiber -näkymää ladataan yksi kerrallaan. Eleet tunnistetaan geometrialla ilman tekoälyä, ja puhelimessa lasi vaihtuu kevyempään materiaaliin. Repossa on vain valmis build.', 'Seven React Three Fiber views load one at a time. Gestures are recognised with geometry, without AI, and on a phone the glass is swapped for a lighter material. The repo holds only the finished build.'),
+    tech: x('Konseptit on tehty React Three Fiberillä. Työtila on React-sovellus, jossa Claude käyttää sovelluksia työkaluina, eleet tunnistetaan geometrialla ja logiikalla on Vitest-testit.', 'The concepts are made with React Three Fiber. The desktop is a React app where Claude uses the apps as tools, gestures are recognised with geometry, and the logic has Vitest tests.'),
     philo: x('Käyttöliittymä on lupaus siitä, mihin huomio riittää. Täällä lupaus annetaan seitsemällä tavalla.', 'A user interface is a promise about what your attention can hold. Here the promise is made in seven ways.'),
-    fun: x('Tulevaisuudessa ei ole ikkunoita, valikoita eikä nappeja. Palaverit ovat yhä torstaisin kello 10.', 'The future has no windows, menus or buttons. The meetings are still on Thursdays at 10.') },
+    fun: x('Tulevaisuuden työtilassa on pasianssi, miinaharava ja syvä fokus. Järjestys on oikea.', 'The desktop of the future has solitaire, minesweeper and deep focus. The order is correct.') },
   angelicwaves: {
     tech: x('YIN-menetelmä mittaa sävelkorkeuden selaimessa hertsin murto-osan tarkkuudella. Mukana ovat React, TypeScript ja Vite, palvelinta ei ole, ja testit ajetaan ennen jokaista julkaisua.', 'The YIN method measures pitch in the browser to a fraction of a hertz. It uses React, TypeScript and Vite, there is no server, and the tests run before every release.'),
     philo: x('Mikrofoni kuulee värähtelyn, ihminen merkityksen. Sovellus pitää nämä kaksi erillään ja kertoo, mistä kumpikin tulee.', 'A microphone hears a vibration, a person hears a meaning. The app keeps the two apart and says where each comes from.'),
     fun: x('Ainoa mittari, jonka lukemaa voi korjata hyräilemällä. Kylpyhuoneen vaa’an kanssa sama ei onnistunut.', 'The only meter whose reading you can fix by humming. It did not work on the bathroom scales.') },
+  'toisen-nahoissa': {
+    tech: x('Three.js ja tavallinen JavaScript ilman käännösvaihetta. Suhteet, raha, vuodenajat ja tarinat ovat kukin omassa tiedostossaan, ja koko kaupunki tallentuu selaimeen.', 'Three.js and plain JavaScript without a build step. Relationships, money, seasons and stories each have their own file, and the whole town is saved in the browser.'),
+    philo: x('Toisen ihmisen päivä on aina ollut vieressä, mutta siihen ei ole päässyt sisälle. Peli kysyy, mitä näkisit, jos pääsisit.', 'Another person’s day has always been right next to you, but there was no way in. The game asks what you would see if there were.'),
+    fun: x('Ainoa peli, jossa kannattaa vaihtaa toimitusjohtajasta koiraksi. Palaverit vähenevät ja rapsutukset lisääntyvät.', 'The only game where it pays to switch from CEO to dog. Fewer meetings, more scratches behind the ear.') },
+  venho: {
+    tech: x('React ja Leaflet edessä, Express ja PostgreSQL takana, ja sama TypeScript-logiikka hinnoille ja säännöille molemmissa. Selaindemossa palvelimen paikalla on korvike, joten sitä voi kokeilla heti.', 'React and Leaflet in front, Express and PostgreSQL behind, and the same TypeScript logic for prices and rules in both. In the browser demo a stand-in replaces the server, so you can try it right away.'),
+    philo: x('Yhteiskäyttö alkaa luottamuksesta, ja luottamus alkaa siitä, että vene on illalla rannassa. Lukko on vain tapa sanoa se.', 'Sharing begins with trust, and trust begins with the boat being back on the shore in the evening. The lock is only a way of saying so.'),
+    fun: x('Nimi on työnimi, mutta vene kelluu jo. Useimmissa projekteissa järjestys on päinvastainen.', 'The name is a working title, but the boat already floats. In most projects it is the other way round.') },
+  ajanvaraus: {
+    tech: x('Node ilman riippuvuuksia: oma HTTP-palvelin, sisäänrakennettu SQLite ja testit Noden omalla ajurilla. Varausydin on sama koodi palvelimella ja selaimessa.', 'Node without dependencies: its own HTTP server, built-in SQLite and tests with Node’s own runner. The booking core is the same code on the server and in the browser.'),
+    philo: x('Yhteinen tila on sopimus siitä, että jokainen vuorollaan luopuu siitä. Kalenteri tekee sopimuksesta näkyvän.', 'A shared space is an agreement that everyone gives it up in turn. A calendar makes the agreement visible.'),
+    fun: x('Taloyhtiön saunavuorot ilman ruutupaperia. Kynä ei enää katoa narun päästä.', 'Sauna turns for the housing company without squared paper. The pen can no longer vanish from its string.') },
+  retrogames: {
+    tech: x('Yksi HTML-tiedosto peliä kohden, canvas-piirto ja WebAudio-äänet. Uudemmat pelit käyttävät yhteistä runkoa, jossa ovat ruudut, tallennus, ääni ja kosketusohjaus.', 'One HTML file per game, canvas drawing and WebAudio sound. The newer games use a shared frame with screens, saving, sound and touch controls.'),
+    philo: x('Retro ei ole menneisyyttä vaan rajaus: pieni ruutu, yksi idea ja uusi yritys heti perään.', 'Retro is not the past but a limit: a small screen, one idea and another try right away.'),
+    fun: x('Kokonainen pelihalli, eikä yksikään peli kysy sähköpostiosoitetta. Sekin on retroa.', 'A whole arcade, and not one game asks for your email address. That is retro too.') },
+  ragplayground: {
+    tech: x('Selaimessa malli toimii wllama-kirjastolla, ja omalla koneella Ollama ja Python hoitavat haun ja LoRA-opetuksen. Sama aineisto näyttää, mitä haku tekee ja mitä opetus muuttaa.', 'In the browser the model runs with the wllama library, and on your own computer Ollama and Python handle retrieval and LoRA training. The same material shows what retrieval does and what training changes.'),
+    philo: x('Tieto on sitä, mitä luetaan, taito sitä, mitä sillä tehdään. Harvoin eron saa kokeilla omin käsin.', 'Knowledge is what you read, skill is what you do with it. One rarely gets to try the difference with one’s own hands.'),
+    fun: x('Tekoäly, joka tietää vain sen, mitä itse kirjoitit. Jos se on väärässä, peili on lähellä.', 'An AI that knows only what you wrote yourself. If it is wrong, the mirror is close by.') },
 };

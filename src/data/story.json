@@ -1,5 +1,5 @@
 {
- "total": 3406,
+ "total": 3531,
  "months": [
   67,
   6,
@@ -22,11 +22,13 @@
   613,
   616,
   563,
-  434
+  559
  ],
  "chapters": [
   {
    "n": 1,
+   "since": "2025-03-01",
+   "commits": 113,
    "from": 0,
    "to": 3,
    "period": "03–06/2025",
@@ -52,6 +54,8 @@
   },
   {
    "n": 2,
+   "since": "2025-07-01",
+   "commits": 465,
    "from": 4,
    "to": 7,
    "period": "07–10/2025",
@@ -77,6 +81,8 @@
   },
   {
    "n": 3,
+   "since": "2025-11-01",
+   "commits": 47,
    "from": 8,
    "to": 12,
    "period": "11/2025–03/2026",
@@ -102,6 +108,8 @@
   },
   {
    "n": 4,
+   "since": "2026-04-01",
+   "commits": 208,
    "from": 13,
    "to": 16,
    "period": "04–07/2026",
@@ -129,6 +137,8 @@
   },
   {
    "n": 5,
+   "since": "2026-08-01",
+   "commits": 960,
    "from": 17,
    "to": 18,
    "period": "08–09/2026",
@@ -139,12 +149,12 @@
    },
    "paras": {
     "fi": [
-     "Toni1.0, Glow ja SpotifyPlaylistTherapist alkoivat samana päivänä 3.8.2026. Toni1.0:sta tuli koko historian suurin repo (958 commitia, joista marraskuun jälkeiset 302 ovat ajastetun botin).",
+     "Toni1.0, Glow ja SpotifyPlaylistTherapist alkoivat samana päivänä 3.8.2026. Toni1.0:sta tuli koko historian suurin repo (972 commitia, joista marraskuun jälkeiset 316 ovat ajastetun botin).",
      "Harakka toi Cloudflare Workerin, R2:n ja ensimmäisen tuotanto-osoitteen. Eldritch kirjoitettiin uudelleen monorepona: WCAG 2.2 AA, mobiili-ensin Playwright ja Claude Code. Sen claude.md:tä on muutettu vähintään 100 kertaa.",
      "Syyskuussa tehtiin 613 committia, ja mukaan tulivat BandRock ja Koodikoulu, jossa tekoälymentori suunnittelee oppitunnit."
     ],
     "en": [
-     "Toni1.0, Glow and SpotifyPlaylistTherapist all started on 3 August 2026. Toni1.0 became the largest repo in the whole history (958 commits, and the 302 since November are by a scheduled bot).",
+     "Toni1.0, Glow and SpotifyPlaylistTherapist all started on 3 August 2026. Toni1.0 became the largest repo in the whole history (972 commits, and the 316 since November are by a scheduled bot).",
      "Harakka brought a Cloudflare Worker, R2 and the first production address. Eldritch was rewritten as a monorepo: WCAG 2.2 AA, mobile-first Playwright and Claude Code. Its claude.md has been changed at least 100 times.",
      "September saw 613 commits, and BandRock joined, as did Koodikoulu, where an AI mentor plans the lessons."
     ]
@@ -156,6 +166,8 @@
   },
   {
    "n": 6,
+   "since": "2026-10-01",
+   "commits": 1572,
    "from": 19,
    "to": 21,
    "period": "10–12/2026",
@@ -168,17 +180,46 @@
     "fi": [
      "Lokakuu on historian kiireisin kuukausi (616 committia). Neljä uutta projektia alkoi viikon sisällä: Lihastohtori (React Three Fiber ja glTF-putki), Vaihtokaupat (Worker ja R2, axe-testit), Nekapool 2 (joukkueen kotisivu, live-pöytäkirja ntfy.sh:n kautta) ja GlobeCiv3, sarjan kolmas versio.",
      "Marraskuussa tämä sivu sai uuden ilmeen, AI-Koulu kirjoitettiin uusiksi ja käännettiin englanniksi, ja alkoi Ihanus1.0, vakioveikkauksen arvomoottori ja Toni1.0:n sisarprojekti. GlobeCiv3 sai viiden tekoälyagentin tiimin, joka on nimetty sumerilaisten jumalien mukaan.",
-     "Joulukuussa Eldritchistä tuli myös Android-sovellus (Capacitor), ja GlobeCiv3:n keksintöpuu ylsi atomiaikaan. Jouluviikolla syntyi Käli 2030: seitsemän 3D-konseptia siitä, miltä käyttöliittymä voisi tuntua vuonna 2030. Samalla viikolla Angelic Waves, lokakuussa 2025 alkanut sävelmittari, kirjoitettiin kokonaan uudelleen. Osa loppuvuoden commiteista on ajastettujen bottien tekemiä: ne hakevat ottelut, kertoimet ja sarjataulukot, kun muut nukkuvat."
+     "Joulukuussa Eldritchistä tuli myös Android-sovellus (Capacitor). Osa loppuvuoden commiteista on ajastettujen bottien tekemiä: ne hakevat ottelut, kertoimet ja sarjataulukot, kun muut nukkuvat."
     ],
     "en": [
      "October is the busiest month in the history (616 commits). Four new projects started within a week: Lihastohtori (React Three Fiber and a glTF pipeline), Vaihtokaupat (Worker and R2, axe tests), Nekapool 2 (a team’s home page with a live score sheet over ntfy.sh) and GlobeCiv3, the third version of the series.",
      "In November this site got a new look, AI-Koulu was rewritten and translated into English, and Ihanus1.0 began: a value engine for football pools and a sister project to Toni1.0. GlobeCiv3 got a team of five AI agents named after Sumerian gods.",
-     "In December Eldritch also became an Android app (Capacitor), and GlobeCiv3’s science tree reached the atomic age. Christmas week brought Käli 2030: seven 3D concepts of how a user interface might feel in 2030. The same week Angelic Waves, a pitch meter begun in October 2025, was rewritten from scratch. Some of the late-year commits were made by scheduled bots: they fetch matches, odds and league tables while everyone else sleeps."
+     "In December Eldritch also became an Android app (Capacitor). Some of the late-year commits were made by scheduled bots: they fetch matches, odds and league tables while everyone else sleeps."
     ]
    },
    "ai": {
     "fi": "Agenttitiedosto on 20 repossa. Delta, Hermes ja Väinämöinen ovat Claude Opus 5.5 -pareja. GlobeCiv3:ssa työ on jaettu rooleihin: Enki kehittää (Opus 5.5), Utu testaa ja Inanna pelaa sokkona (Sonnet 5.5), Nisaba kirjaa (Haiku 5.5) ja Anu ratkoo vaikeimmat kohdat (Fable 5.2).",
     "en": "20 repos have an agent file. Delta, Hermes and Väinämöinen are Claude Opus 5.5 partners. In GlobeCiv3 the work is split into roles: Enki develops (Opus 5.5), Utu tests and Inanna plays blind (Sonnet 5.5), Nisaba keeps the records (Haiku 5.5) and Anu solves the hardest parts (Fable 5.2)."
+   }
+  },
+  {
+   "n": 7,
+   "since": "2026-12-23",
+   "commits": 166,
+   "from": 21,
+   "to": 21,
+   "period": "12/2026–",
+   "key": "toisen-nahoissa",
+   "title": {
+    "fi": "Vuodenvaihde",
+    "en": "The turn of the year"
+   },
+   "paras": {
+    "fi": [
+     "Jouluviikolla alkoi kuusi uutta projektia neljässä päivässä. Käli 2030 aloitti 23.12.: ensin seitsemän 3D-konseptia, sitten niistä toimiva työtila. Aattona syntyivät Toisen nahoissa, elämäpeli, jossa samaa kaupunkia katsotaan eri ihmisten silmin, Venho, soutuveneiden vuokraus GPS-lukoilla, ja Ajanvarausbotti. Tapaninpäivänä aukesivat Retrogames, pelikokoelma puhelimelle, ja RAG-leikkikenttä, jossa kielimalli toimii selaimen sisällä.",
+     "Samalla viikolla vanhat projektit pantiin kuntoon. Angelic Waves, TerapiaAI, WebShop, Suomisimulaattori ja Hallituspäätökset rakennettiin uudelleen, ja RogueReborn sai kuvan jokaiselle hirviölle. Pohjasta tuli kauppa, simulaatiosta kolmensadan vuoden historia, ja lupauslistaan tulivat lähteet.",
+     "GlobeCiv3:n keksintöpuu ylsi atomiaikaan, Lihastohtori sai verisuonet ja hermot, AI-Koulu luvun tuotannon valvonnasta, ja Eldritchissä on nyt kauppa. Luku jatkuu vuoden 2027 puolelle."
+    ],
+    "en": [
+     "Six new projects began within four days of Christmas week. Käli 2030 started on 23 December: first seven 3D concepts, then a working desktop built from them. Christmas Eve brought Toisen nahoissa (In Someone Else’s Skin), a life game that shows one town through different people’s eyes, Venho, rowing-boat rental with GPS locks, and Ajanvarausbotti, a booking bot. On Boxing Day came Retrogames, a game collection for the phone, and RAG-leikkikenttä, a playground where a language model runs inside the browser.",
+     "The same week the old projects were put in order. Angelic Waves, TerapiaAI, WebShop, Suomisimulaattori and Hallituspäätökset were rebuilt, and RogueReborn got a picture for every monster. A template became a shop, a simulation became three hundred years of history, and a list of promises got its sources.",
+     "GlobeCiv3’s science tree reached the atomic age, Lihastohtori gained blood vessels and nerves, AI-Koulu a chapter on production monitoring, and Eldritch now has a shop. The chapter continues into 2027."
+    ]
+   },
+   "ai": {
+    "fi": "Claude on merkitty tekijäksi viiden uuden projektin commiteihin ja kaikkiin kuuteen uudistettuun. Venhossa on lisäksi oma käyttötestaaja-agentti, joka ei saa lukea koodia.",
+    "en": "Claude is credited in the commits of five of the new projects and all six rebuilt ones. Venho also has a usability-tester agent of its own that may not read the code."
    }
   }
  ],
@@ -296,6 +337,10 @@
   [
    "toni1-0",
    "ihanus1-0"
+  ],
+  [
+   "rag-demo",
+   "ragplayground"
   ]
  ],
  "lanes": [
@@ -601,6 +646,10 @@
     {
      "id": "bandrock",
      "date": "2026-09-21"
+    },
+    {
+     "id": "venho",
+     "date": "2026-12-24"
     }
    ],
    "note": {
@@ -636,6 +685,14 @@
     {
      "id": "spotifyplaylisttherapist",
      "date": "2026-08-03"
+    },
+    {
+     "id": "kali2030",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "ragplayground",
+     "date": "2026-12-26"
     }
    ],
    "note": {
@@ -655,6 +712,10 @@
     {
      "id": "rag-demo",
      "date": "2025-07-26"
+    },
+    {
+     "id": "ragplayground",
+     "date": "2026-12-26"
     }
    ],
    "note": {
@@ -872,6 +933,10 @@
     {
      "id": "ai-koulu",
      "date": "2026-05-30"
+    },
+    {
+     "id": "ragplayground",
+     "date": "2026-12-26"
     }
    ],
    "note": {
@@ -955,6 +1020,10 @@
     {
      "id": "kali2030",
      "date": "2026-12-23"
+    },
+    {
+     "id": "venho",
+     "date": "2026-12-24"
     }
    ],
    "note": {
@@ -1006,6 +1075,10 @@
     {
      "id": "kali2030",
      "date": "2026-12-23"
+    },
+    {
+     "id": "venho",
+     "date": "2026-12-24"
     }
    ],
    "note": {
@@ -1061,6 +1134,18 @@
     {
      "id": "angelicwaves",
      "date": "2026-12-23"
+    },
+    {
+     "id": "nlp-ai",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "venho",
+     "date": "2026-12-24"
+    },
+    {
+     "id": "retrogames",
+     "date": "2026-12-26"
     }
    ],
    "note": {
@@ -1096,6 +1181,10 @@
     {
      "id": "nekapool-2",
      "date": "2026-10-06"
+    },
+    {
+     "id": "ragplayground",
+     "date": "2026-12-26"
     }
    ],
    "note": {
@@ -1158,6 +1247,14 @@
     {
      "id": "kali2030",
      "date": "2026-12-23"
+    },
+    {
+     "id": "toisen-nahoissa",
+     "date": "2026-12-24"
+    },
+    {
+     "id": "webshop",
+     "date": "2026-12-25"
     }
    ],
    "note": {
@@ -1185,6 +1282,14 @@
     {
      "id": "resonance",
      "date": "2026-06-05"
+    },
+    {
+     "id": "toisen-nahoissa",
+     "date": "2026-12-24"
+    },
+    {
+     "id": "retrogames",
+     "date": "2026-12-26"
     }
    ],
    "note": {
@@ -1298,6 +1403,10 @@
     },
     {
      "id": "angelicwaves",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "kali2030",
      "date": "2026-12-23"
     }
    ],
@@ -1495,5 +1604,5 @@
    }
   }
  ],
- "fetched": "2026-12-23"
+ "fetched": "2026-12-26"
 }

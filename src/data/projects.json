@@ -6,16 +6,16 @@
   "top": 5,
   "score": 100,
   "parts": {
-   "R": 0.98,
+   "R": 1.0,
    "L": 1,
    "D": 1.0,
    "Doc": 1.0,
    "T": 1.0,
-   "K": 1
+   "K": 1.0
   },
   "review": {
-   "fi": "Kurinalaisin työ: pnpm-monorepo, testattu puhdas ydin, mobiili-ensin Playwright ja WCAG 2.2 AA. Joulukuussa peli kasvoi neljänteen kauteen ja sai Android-version Capacitorilla. Oma pelitestiraportti antoi versiolle 0.33 arvosanan 4,2/5. Heikkous: README väittää yhä, että vasta vaihe 0 on valmis ja kartta puuttuu, vaikka versio on jo 0.41.",
-   "en": "The most disciplined work: a pnpm monorepo, a tested pure core, mobile-first Playwright and WCAG 2.2 AA. In December the game grew into its fourth season and got an Android version with Capacitor. Its own playtest report gave version 0.33 a grade of 4.2/5. Weakness: the README still claims that only phase 0 is done and the map is missing, although the version is already 0.41."
+   "fi": "Kurinalaisin työ: pnpm-monorepo, testattu puhdas ydin, mobiili-ensin Playwright ja WCAG 2.2 AA. Joulukuussa peli kasvoi neljänteen kauteen ja sai Android-version Capacitorilla. Oma pelitestiraportti antoi versiolle 0.42 arvosanan 4,4/5, ja sen jälkeen tulivat kauppa ja viholliset, joilla on kullakin oma sääntönsä. Heikkous: README väittää yhä, että vasta vaihe 0 on valmis ja kartta puuttuu, vaikka versio on jo 0.43.",
+   "en": "The most disciplined work: a pnpm monorepo, a tested pure core, mobile-first Playwright and WCAG 2.2 AA. In December the game grew into its fourth season and got an Android version with Capacitor. Its own playtest report gave version 0.42 a grade of 4.4/5, and after that came a shop and foes with a rule each. Weakness: the README still claims that only phase 0 is done and the map is missing, although the version is already 0.43."
   },
   "recs": {
    "fi": [
@@ -30,8 +30,8 @@
    ]
   },
   "start": "2026-08-26",
-  "last": "2026-12-15",
-  "commits": 542,
+  "last": "2026-12-26",
+  "commits": 552,
   "techAt": "2026-08-26",
   "one": {
    "fi": "GPS-valtauspeli: kävele suljettu lenkki, ja sen sisään jäävä alue on sinun.",
@@ -114,16 +114,16 @@
   "top": 2,
   "score": 100,
   "parts": {
-   "R": 1.0,
+   "R": 0.99,
    "L": 1,
    "D": 1.0,
    "Doc": 1.0,
    "T": 1.0,
-   "K": 1
+   "K": 1.0
   },
   "review": {
-   "fi": "Sarjan kypsin versio: Three.js ja Zustand, saumaton zoom planeetalta ruutuun ja keksintöpuu, joka ylsi joulukuussa renessanssista atomiaikaan. Kehitystä tekee viiden tekoälyagentin tiimi, jossa yksi on sokea pelitestaaja, ja Vitest ja Playwright vahtivat jokaista muutosta. Heikkous: README kertoo yhä aloituksen ja kartoituksen, ei tiedettä, laivoja eikä hallitusmuotoja.",
-   "en": "The most mature version of the series: Three.js and Zustand, a seamless zoom from planet to tile, and a science tree that went from the renaissance to the atomic age in December. A team of five AI agents does the development, one of them a blind playtester, and Vitest and Playwright guard every change. Weakness: the README still describes the start and the mapping, not science, ships or governments."
+   "fi": "Sarjan kypsin versio: Three.js ja Zustand, saumaton zoom planeetalta ruutuun ja keksintöpuu, joka ylsi joulukuussa renessanssista atomiaikaan. Nyt myös kilpailijat oppivat tiedettä. Kehitystä tekee viiden tekoälyagentin tiimi, jossa yksi on sokea pelitestaaja, ja Vitest ja Playwright vahtivat jokaista muutosta. Heikkous: README kertoo yhä aloituksen ja kartoituksen, ei tiedettä, laivoja eikä hallitusmuotoja.",
+   "en": "The most mature version of the series: Three.js and Zustand, a seamless zoom from planet to tile, and a science tree that went from the renaissance to the atomic age in December. Now the rivals learn science too. A team of five AI agents does the development, one of them a blind playtester, and Vitest and Playwright guard every change. Weakness: the README still describes the start and the mapping, not science, ships or governments."
   },
   "recs": {
    "fi": [
@@ -138,8 +138,8 @@
    ]
   },
   "start": "2026-10-09",
-  "last": "2026-12-23",
-  "commits": 477,
+  "last": "2026-12-24",
+  "commits": 483,
   "techAt": "2026-10-09",
   "one": {
    "fi": "Sivilisaatiosimulaatio heksaplaneetalla. Kartta piirtyy sitä mukaa kuin tutkit, ja zoom vie planeetalta yksittäiseen ruutuun.",
@@ -219,7 +219,7 @@
    "D": 1.0,
    "Doc": 0.01,
    "T": 1.0,
-   "K": 1
+   "K": 1.0
   },
   "review": {
    "fi": "Repo, jossa on eniten työtä: skrapperi, Supabase, Express sekä Playwright- ja Vitest-testit. Malli on Poisson ja panostus Kelly. Marraskuusta alkaen repoon on kirjoittanut vain ajastettu botti, joka hakee ottelut ja arvioi kierrokset. Heikkous: README:ssä on 30 merkkiä, joten mallia ja sen mittareita (osumatarkkuus, Brier ja CLV) ei selitetä lukijalle.",
@@ -238,8 +238,8 @@
    ]
   },
   "start": "2026-08-03",
-  "last": "2026-12-23",
-  "commits": 958,
+  "last": "2026-12-25",
+  "commits": 972,
   "techAt": "2026-08-03",
   "one": {
    "fi": "BetTracker: kerää kertoimet ja tilastot ja laskee Poisson-mallilla ja Kelly-panostuksella, missä on todellista arvoa.",
@@ -318,15 +318,15 @@
   "score": 87,
   "parts": {
    "R": 1.0,
-   "L": 0.85,
+   "L": 0.86,
    "D": 1.0,
    "Doc": 0.0,
    "T": 1.0,
-   "K": 1
+   "K": 1.0
   },
   "review": {
-   "fi": "Teknisesti kunnianhimoinen: React Three Fiber, glTF-putki Draco- ja meshoptimizer-pakkauksella sekä anatomia, joka kuoriutuu kerros kerrokselta zoomatessa. Sovellus sanoo selvästi, ettei kyse ole diagnoosista. Heikkous: README puuttuu kokonaan, ja testejä on vain Vitestillä.",
-   "en": "Technically ambitious: React Three Fiber, a glTF pipeline with Draco and meshoptimizer compression, and anatomy that peels away layer by layer as you zoom. The app states clearly that it is not a diagnosis. Weakness: there is no README at all, and tests exist only in Vitest."
+   "fi": "Teknisesti kunnianhimoinen: React Three Fiber, glTF-putki Draco- ja meshoptimizer-pakkauksella sekä anatomia, joka kuoriutuu kerros kerrokselta zoomatessa. Jouluviikolla malliin tulivat verisuonet, hermot ja nivelsiteet. Sovellus sanoo selvästi, ettei kyse ole diagnoosista. Heikkous: README puuttuu kokonaan, ja testejä on vain Vitestillä.",
+   "en": "Technically ambitious: React Three Fiber, a glTF pipeline with Draco and meshoptimizer compression, and anatomy that peels away layer by layer as you zoom. In Christmas week the model gained blood vessels, nerves and ligaments. The app states clearly that it is not a diagnosis. Weakness: there is no README at all, and tests exist only in Vitest."
   },
   "recs": {
    "fi": [
@@ -341,8 +341,8 @@
    ]
   },
   "start": "2026-10-04",
-  "last": "2026-12-23",
-  "commits": 27,
+  "last": "2026-12-25",
+  "commits": 36,
   "techAt": "2026-10-04",
   "one": {
    "fi": "Lihastohtori: klikkaa mallista kohtaa, johon sattuu, niin näet lihakset, jotka voivat liittyä kipuun.",
@@ -425,7 +425,7 @@
   "top": 0,
   "score": 86,
   "parts": {
-   "R": 0.77,
+   "R": 0.76,
    "L": 0.81,
    "D": 1.0,
    "Doc": 1.0,
@@ -534,9 +534,9 @@
   "repo": "RogueReborn",
   "name": "RogueReborn",
   "top": 9,
-  "score": 85,
+  "score": 99,
   "parts": {
-   "R": 0.44,
+   "R": 0.99,
    "L": 0.94,
    "D": 1.0,
    "Doc": 1.0,
@@ -544,40 +544,41 @@
    "K": 1.0
   },
   "review": {
-   "fi": "Iso ja hyvin dokumentoitu roguelike: kaupunki, ääretön luolasto, kolme luokkaa, statusvaikutukset ja proseduraaliset tasot. 47 committia neljän kuukauden aikana, ja Playwright on riippuvuutena. Heikkous: kehitys pysähtyi kesäkuussa 2026, eikä agenttitiedostoa ole.",
-   "en": "A large, well-documented roguelike: a town, an endless dungeon, three classes, status effects and procedural levels. 47 commits over four months, with Playwright as a dependency. Weakness: development stopped in June 2026, and there is no agent file."
+   "fi": "Iso ja hyvin dokumentoitu roguelike, joka heräsi jouluviikolla 2026 puolen vuoden tauon jälkeen. Jokainen hirviö, esine ja karttaruutu sai koodilla piirretyn kuvan, 24 hirviötä, jotka eivät olleet koskaan ilmestyneet, löysivät peliin, ja 267 testiä menee läpi. Heikkous: peli on vain englanniksi, ja Playwright on asennettu, mutta yksikään testi ei vielä pelaa oikeassa selaimessa.",
+   "en": "A large, well-documented roguelike that woke up in Christmas week 2026 after half a year’s break. Every monster, item and map tile got a picture drawn by code, 24 monsters that had never appeared found their way into the game, and 267 tests pass. Weakness: Playwright is installed, but no test plays in a real browser yet, and the game is in English only."
   },
   "recs": {
    "fi": [
-    "Lisää Playwright-testi, joka pelaa ensimmäisen kerroksen läpi.",
-    "Kirjaa tunnetut bugit ja tiekartta README:hen.",
-    "Kokeile LLM-kertojaa, joka kuvaa luolaston tapahtumat."
+    "Käytä asennettua Playwrightia: yksi testi, joka luo hahmon ja pelaa ensimmäisen kerroksen läpi.",
+    "Kirjaa automaattipelaajan sadan pelin tulokset, niin näet, missä kerroksessa peli on liian vaikea.",
+    "Kokeile LLM-kertojaa, joka kuvaa luolaston tapahtumat. RAG-leikkikentän moottori toimii ilman palvelinta."
    ],
    "en": [
-    "Add a Playwright test that plays through the first floor.",
-    "Record known bugs and a roadmap in the README.",
-    "Try an LLM narrator that describes events in the dungeon."
+    "Use the installed Playwright: one test that creates a hero and plays through the first floor.",
+    "Record the results of a hundred autoplay games to see on which floor the game gets too hard.",
+    "Try an LLM narrator that describes events in the dungeon. The RAG playground’s engine needs no server."
    ]
   },
   "start": "2026-03-11",
-  "last": "2026-06-02",
-  "commits": 47,
+  "last": "2026-12-24",
+  "commits": 57,
   "techAt": "2026-03-11",
   "one": {
-   "fi": "Vuoropohjainen HTML5-roguelike: kaupunki, ääretön luolasto ja taistelujärjestelmä.",
-   "en": "Turn-based HTML5 roguelike: a town, an endless dungeon and a combat system."
+   "fi": "Vuoropohjainen roguelike selaimessa: kaupunki, ääretön luolasto, kolme hahmoluokkaa ja viisiosainen päätarina.",
+   "en": "A turn-based roguelike in the browser: a town, an endless dungeon, three classes and a main story in five parts."
   },
   "result": {
    "fi": "",
    "en": ""
   },
   "note": {
-   "fi": "",
-   "en": ""
+   "fi": "Kehitys jatkui 23.–24.12.2026.",
+   "en": "Development resumed on 23–24 Dec 2026."
   },
   "tags": [
    "p-peli",
-   "t-test"
+   "t-test",
+   "a-claude"
   ],
   "evidence": {
    "p-peli": {
@@ -586,10 +587,14 @@
    },
    "t-test": {
     "src": "P",
-    "q": "playwright"
+    "q": "node tests/run_tests.js"
+   },
+   "a-claude": {
+    "src": "G",
+    "q": "Co-Authored-By: Claude"
    }
   },
-  "pair": "",
+  "pair": "Claude",
   "agent": "",
   "agentEdits": {
    "fi": "",
@@ -604,8 +609,8 @@
    "en": ""
   },
   "image": "roguereborn.jpg",
-  "imageW": 1180,
-  "imageH": 720,
+  "imageW": 1200,
+  "imageH": 760,
   "demoUrl": "https://samppafin.github.io/RogueReborn/",
   "repoUrl": "https://github.com/SamppaFIN/RogueReborn"
  },
@@ -614,55 +619,56 @@
   "repo": "WebShop",
   "name": "WebShop",
   "top": 0,
-  "score": 77,
+  "score": 92,
   "parts": {
-   "R": 0.46,
-   "L": 0.8,
+   "R": 1.0,
+   "L": 0.83,
    "D": 1.0,
-   "Doc": 0.48,
+   "Doc": 0.52,
    "T": 1.0,
    "K": 1.0
   },
   "review": {
-   "fi": "Tekninen pohja on laaja: Next.js, Prisma, Supabase, Stripe, NextAuth ja OpenAI. Varsinainen toteutus tehtiin kesäkuussa 2026. Heikkous: README on Next.js-oletuspohja, joten repo ei kerro, mitä kauppa myy tai miten semanttinen haku toimii.",
-   "en": "A broad technical base: Next.js, Prisma, Supabase, Stripe, NextAuth and OpenAI. The actual build happened in June 2026. Weakness: the README is the Next.js default, so the repo does not say what the shop sells or how the semantic search works."
+   "fi": "Jouluviikolla 2026 pohjasta tuli kauppa: 24 tuotetta seisoo 3D-malleina yhteisessä tilassa, valo kulkee oikean kellon mukaan, ja ostopolku toimii testimaksuun asti. README kertoo, mitä demo tekee ja mitä oikea maksu vaatisi. Heikkous: palvelinta ei ole, joten Prisma-, Supabase- ja semanttisen haun koodi odottaa käyttämättömänä.",
+   "en": "In Christmas week 2026 the template became a shop: 24 products stand as 3D models in one space, the light follows the real clock, and the purchase path works up to a test payment. The README says what the demo does and what a real payment would need. Weakness: there is no server, so the Prisma, Supabase and semantic search code waits unused."
   },
   "recs": {
    "fi": [
-    "Korvaa oletus-README kuvauksella arkkitehtuurista ja hausta.",
-    "Lisää testit kassaprosessille Stripen testitilassa.",
-    "Mittaa semanttisen haun osuvuus muutamalla esimerkkikyselyllä."
+    "Siirrä käyttämätön taustajärjestelmän koodi omaan haaraansa tai ota se käyttöön.",
+    "Tee pieni palvelin, joka tarkistaa hinnat ja luo Stripen testi-istunnon.",
+    "Mittaa latausaika ja ruudunpäivitys halvalla puhelimella, koska 3D-tila on kaupan etusivu."
    ],
    "en": [
-    "Replace the default README with a description of the architecture and search.",
-    "Add tests for checkout in Stripe’s test mode.",
-    "Measure the relevance of the semantic search with a few sample queries."
+    "Move the unused backend code to a branch of its own or put it to use.",
+    "Build a small server that checks the prices and creates a Stripe test session.",
+    "Measure loading time and frame rate on a cheap phone, because the 3D space is the shop’s front page."
    ]
   },
   "start": "2025-10-02",
-  "last": "2026-06-10",
-  "commits": 13,
+  "last": "2026-12-25",
+  "commits": 16,
   "techAt": "2026-06-09",
   "one": {
-   "fi": "Verkkokauppapohja semanttisella haulla: Next.js, Prisma, Stripe ja OpenAI.",
-   "en": "Web shop template with semantic search: Next.js, Prisma, Stripe and OpenAI."
+   "fi": "Suomenkielinen demokauppa, jossa tuotteet ovat 3D-malleja samassa tilassa ja ostopolun voi kulkea testimaksuun asti.",
+   "en": "A Finnish demo shop where the products are 3D models in one shared space and you can walk the whole purchase path to a test payment."
   },
   "result": {
    "fi": "",
    "en": ""
   },
   "note": {
-   "fi": "Kolme committia 10/2025, varsinainen toteutus 06/2026.",
-   "en": "Three commits in 10/2025, the actual build in 06/2026."
+   "fi": "Kolme committia 10/2025, varsinainen toteutus 06/2026, uudistettu 12/2026.",
+   "en": "Three commits in 10/2025, the actual build in 06/2026, rebuilt in 12/2026."
   },
   "tags": [
    "p-tyo",
    "t-react",
    "t-ts",
+   "t-3d",
    "t-back",
    "t-test",
-   "a-prod",
-   "a-ds"
+   "a-ds",
+   "a-claude"
   ],
   "evidence": {
    "p-tyo": {
@@ -677,6 +683,10 @@
     "src": "L",
     "q": "TypeScript GitHubin kielitilastossa"
    },
+   "t-3d": {
+    "src": "P",
+    "q": "three"
+   },
    "t-back": {
     "src": "P",
     "q": "@supabase/supabase-js, prisma, stripe"
@@ -685,16 +695,16 @@
     "src": "P",
     "q": "vitest, @testing-library/react"
    },
-   "a-prod": {
-    "src": "P",
-    "q": "Moderni AI-semanttinen verkkokauppa · openai"
-   },
    "a-ds": {
     "src": "A",
     "q": "malli: DeepSeek V4 Pro"
+   },
+   "a-claude": {
+    "src": "G",
+    "q": "Co-Authored-By: Claude"
    }
   },
-  "pair": "DeepSeek V4 Pro",
+  "pair": "DeepSeek V4 Pro, Claude",
   "agent": "9.6.2026",
   "agentEdits": {
    "fi": "1",
@@ -716,9 +726,9 @@
    "fi": "",
    "en": ""
   },
-  "image": "",
-  "imageW": 0,
-  "imageH": 0,
+  "image": "webshop.jpg",
+  "imageW": 1200,
+  "imageH": 760,
   "demoUrl": "https://samppafin.github.io/WebShop/",
   "repoUrl": "https://github.com/SamppaFIN/WebShop"
  },
@@ -734,7 +744,7 @@
    "D": 1.0,
    "Doc": 0.0,
    "T": 1.0,
-   "K": 1
+   "K": 1.0
   },
   "review": {
    "fi": "Tuore ja selkeä palvelu: staattinen sivu ja Worker + R2 -rajapinta sekä axe-saavutettavuustestit Playwrightilla. AI-avustajana on Hermes (Claude Opus 5.5). Heikkous: README puuttuu, eikä käyttöä ole mitattu.",
@@ -819,7 +829,7 @@
   "top": 0,
   "score": 73,
   "parts": {
-   "R": 0.62,
+   "R": 0.61,
    "L": 0.84,
    "D": 1.0,
    "Doc": 0.52,
@@ -917,9 +927,9 @@
   "repo": "Spatial-3D-UI-framework",
   "name": "Spatial-3D-UI",
   "top": 0,
-  "score": 87,
+  "score": 86,
   "parts": {
-   "R": 0.46,
+   "R": 0.45,
    "L": 1,
    "D": 1.0,
    "Doc": 1.0,
@@ -1020,7 +1030,7 @@
    "D": 1.0,
    "Doc": 1.0,
    "T": 1.0,
-   "K": 1
+   "K": 1.0
   },
   "review": {
    "fi": "Toimiva ja hyvin dokumentoitu palvelu: staattinen GitHub Pages -sivu ja Worker + R2 -tallennus ilman kirjautumista, muokkaus 5-merkkisellä koodilla. CLAUDE.md:tä on muutettu 30 kertaa, joten työtä on ohjattu järjestelmällisesti. Yksikkötestit kattavat koodit, kuvat ja syötteet. Heikkous: selaintestejä ei ole, eikä käyttömääriä ole mitattu.",
@@ -1109,7 +1119,7 @@
   "top": 0,
   "score": 69,
   "parts": {
-   "R": 0.46,
+   "R": 0.45,
    "L": 0.88,
    "D": 1.0,
    "Doc": 1.0,
@@ -1213,9 +1223,9 @@
   "repo": "Sein-",
   "name": "Seinä",
   "top": 0,
-  "score": 69,
+  "score": 68,
   "parts": {
-   "R": 0.45,
+   "R": 0.44,
    "L": 0.8,
    "D": 1.0,
    "Doc": 0.64,
@@ -1509,35 +1519,35 @@
   "score": 99,
   "parts": {
    "R": 1.0,
-   "L": 0.95,
+   "L": 0.96,
    "D": 1.0,
    "Doc": 1.0,
    "T": 1.0,
-   "K": 1
+   "K": 1.0
   },
   "review": {
-   "fi": "Opetussivusto insinööriopiskelijalle, uudistettu kokonaan 11/2026 ja laajennettu sen jälkeen: 26 lukua lähteineen, demo jokaisessa luvussa, koko sivusto englanniksi ja uusina aiheina autonomiset agentit, botit ja OWASP Top 10. Vitest tarkistaa lähteet ja datan, Playwright ja axe käyttöliittymän, ja punainen testi estää julkaisun. Heikkous: sisältö vanhenee nopeasti, ja oppimista ei mitata.",
-   "en": "A course site for engineering students, fully overhauled in 11/2026 and extended since: 26 chapters with sources, a demo in every chapter, the whole site in English and new topics such as autonomous agents, bots and the OWASP Top 10. Vitest checks the sources and data, Playwright and axe check the UI, and a failing test blocks the deploy. Weakness: the content ages fast, and learning is not measured."
+   "fi": "Opetussivusto insinööriopiskelijalle, uudistettu kokonaan 11/2026 ja laajennettu sen jälkeen: 27 lukua lähteineen, demo jokaisessa luvussa, koko sivusto englanniksi ja uusina aiheina autonomiset agentit, botit, OWASP Top 10 ja tuotantovalvonta. Vitest tarkistaa lähteet ja datan, Playwright ja axe käyttöliittymän, ja punainen testi estää julkaisun. Heikkous: sisältö vanhenee nopeasti, ja oppimista ei mitata.",
+   "en": "A course site for engineering students, fully overhauled in 11/2026 and extended since: 27 chapters with sources, a demo in every chapter, the whole site in English and new topics such as autonomous agents, bots, the OWASP Top 10 and production monitoring. Vitest checks the sources and data, Playwright and axe check the UI, and a failing test blocks the deploy. Weakness: the content ages fast, and learning is not measured."
   },
   "recs": {
    "fi": [
-    "Ajasta mallimaiseman ja hintojen tarkistus, koska ”tilanne 11/2026” vanhenee nopeasti.",
+    "Ajasta mallimaiseman ja hintojen tarkistus, koska ”tilanne 12/2026” vanhenee nopeasti.",
     "Lisää lukuihin tehtävä, jonka tekoäly arvioi. Nyt Kysy toimii ilman kielimallia.",
     "Kysy viideltä opiskelijalta, mihin lukuun he jäivät, ja korjaa se luku ensin."
    ],
    "en": [
-    "Schedule a check of the model landscape and prices, because “as of 11/2026” goes stale fast.",
+    "Schedule a check of the model landscape and prices, because “as of 12/2026” goes stale fast.",
     "Add an exercise to the chapters that an AI assesses. For now, Ask works without a language model.",
     "Ask five students which chapter they stopped at, and fix that chapter first."
    ]
   },
   "start": "2026-05-30",
-  "last": "2026-12-23",
-  "commits": 57,
+  "last": "2026-12-25",
+  "commits": 58,
   "techAt": "2026-05-30",
   "one": {
-   "fi": "Opetussivusto tekoälyjärjestelmien arkkitehtuurista ja UI/UX:stä suomeksi ja englanniksi: 26 lukua, demo jokaisessa ja kolme keskustelevaa insinööriä.",
-   "en": "Course site on AI system architecture and UI/UX in Finnish and English: 26 chapters, a demo in each and three engineers who talk it over."
+   "fi": "Opetussivusto tekoälyjärjestelmien arkkitehtuurista ja UI/UX:stä suomeksi ja englanniksi: 27 lukua, demo jokaisessa ja kolme keskustelevaa insinööriä.",
+   "en": "Course site on AI system architecture and UI/UX in Finnish and English: 27 chapters, a demo in each and three engineers who talk it over."
   },
   "result": {
    "fi": "",
@@ -1616,8 +1626,8 @@
    "en": ""
   },
   "image": "ai-koulu.jpg",
-  "imageW": 1180,
-  "imageH": 720,
+  "imageW": 1200,
+  "imageH": 760,
   "demoUrl": "https://samppafin.github.io/AI-Koulu/",
   "repoUrl": "https://github.com/SamppaFIN/AI-Koulu"
  },
@@ -1626,62 +1636,77 @@
   "repo": "NLP-AI",
   "name": "TerapiaAI",
   "top": 10,
-  "score": 63,
+  "score": 97,
   "parts": {
-   "R": 0.44,
-   "L": 0.81,
+   "R": 1.0,
+   "L": 0.84,
    "D": 1.0,
-   "Doc": 0.56,
-   "T": 0.0,
+   "Doc": 1.0,
+   "T": 1.0,
    "K": 1.0
   },
   "review": {
-   "fi": "Varhainen ja rohkea AI-kokeilu: kahdeksan terapiapersoonaa, OpenRouter ja puheentunnistus. Heikkous: testejä ei ole, ja huomautus siitä, ettei chat korvaa ammattiapua, on vain tietoikkunassa.",
-   "en": "An early, bold AI experiment: eight therapy personas, OpenRouter and speech recognition. Weakness: there are no tests, and the note that the chat does not replace professional help is only in the info window."
+   "fi": "Jouluviikolla 2026 kokonaan uudelleen rakennettu keskustelukumppani. Oletuksena vastaa pieni ohjelma laitteella ilman avainta, ja tekoälyn voi kytkeä mukaan. Kriisiapu on aina näkyvissä, ja hätäviestien tunnistus on mitattu ja testattu. Heikkous: uusista esimerkkiviesteistä yli puolet jää yhä tunnistamatta, minkä README sanoo suoraan, eikä terveydenhuollon ammattilainen ole arvioinut sovellusta.",
+   "en": "A conversation partner rebuilt from scratch in Christmas week 2026. By default a small program answers on the device without a key, and an AI can be connected. Crisis help is always in view, and the detection of distress messages is measured and tested. Weakness: more than half of new example messages still go undetected, as the README says openly, and no health care professional has assessed the app."
   },
   "recs": {
    "fi": [
-    "Tuo tietoikkunan huomautus keskustelun viereen ja lisää siihen kriisinumero.",
-    "Päivitä mallit ja testaa persoonien vastaukset vakiokysymyksillä.",
-    "Kerro selvemmin, että AI-tilassa viestit lähtevät OpenRouterille. Nyt ohje sanoo keskustelujen pysyvän selaimessa."
+    "Pyydä terveydenhuollon ammattilaista arvioimaan kysymyspakat ja kriisin esimerkkiviestit.",
+    "Jatka kriisintunnistuksen parantamista: testijoukon 30 hätäviestistä 19 jäi vielä huomaamatta.",
+    "Siirrä sovellus omaan verkkotunnukseen, jotta saman osoitteen muut sivut eivät voi lukea keskusteluja."
    ],
    "en": [
-    "Bring the note from the info window next to the chat and add a crisis number to it.",
-    "Update the models and test the personas’ answers with standard questions.",
-    "Say more clearly that in AI mode the messages go to OpenRouter. For now the help text says conversations stay in the browser."
+    "Ask a health care professional to assess the question packs and the crisis example messages.",
+    "Keep improving the crisis detection: 19 of the 30 distress messages in the test set were still missed.",
+    "Move the app to its own domain so that other pages at the same address cannot read the conversations."
    ]
   },
   "start": "2025-09-16",
-  "last": "2026-06-02",
-  "commits": 27,
+  "last": "2026-12-25",
+  "commits": 36,
   "techAt": "2025-09-16",
   "one": {
-   "fi": "Terapia-chat kahdeksalla AI-persoonalla ja puheentunnistuksella.",
-   "en": "Therapy chat with eight AI personas and speech recognition."
+   "fi": "Keskustelukumppani tarotpakan hahmoissa: yhdeksän korttia, kolme kysymyspakkaa ja kriisiapu aina näkyvissä.",
+   "en": "A Finnish conversation partner in the form of a tarot deck: nine cards, three question packs and crisis help always in view."
   },
   "result": {
    "fi": "",
    "en": ""
   },
   "note": {
-   "fi": "",
-   "en": ""
+   "fi": "Ensimmäinen versio 09/2025, rakennettu uudelleen 23.12.2026.",
+   "en": "First version 09/2025, rebuilt on 23 Dec 2026."
   },
   "tags": [
    "p-hyv",
-   "a-prod"
+   "t-test",
+   "t-mob",
+   "a-prod",
+   "a-claude"
   ],
   "evidence": {
    "p-hyv": {
-    "src": "V",
-    "q": "terapia-chat kahdeksalla tekoälypersoonalla"
+    "src": "R",
+    "q": "Suomenkielinen keskustelukumppani tarotpakan hahmoissa"
+   },
+   "t-test": {
+    "src": "P",
+    "q": "node --test"
+   },
+   "t-mob": {
+    "src": "R",
+    "q": "toiminta ilman verkkoa"
    },
    "a-prod": {
     "src": "R",
-    "q": "AI-tila (OpenRouter)"
+    "q": "Yhdistä OpenRouteriin"
+   },
+   "a-claude": {
+    "src": "G",
+    "q": "Co-Authored-By: Claude"
    }
   },
-  "pair": "",
+  "pair": "Claude",
   "agent": "",
   "agentEdits": {
    "fi": "",
@@ -1702,8 +1727,8 @@
    "en": ""
   },
   "image": "nlp-ai.jpg",
-  "imageW": 1180,
-  "imageH": 720,
+  "imageW": 1200,
+  "imageH": 760,
   "demoUrl": "https://samppafin.github.io/NLP-AI/",
   "repoUrl": "https://github.com/SamppaFIN/NLP-AI"
  },
@@ -1714,7 +1739,7 @@
   "top": 0,
   "score": 53,
   "parts": {
-   "R": 0.34,
+   "R": 0.33,
    "L": 0.79,
    "D": 1.0,
    "Doc": 0.88,
@@ -1794,9 +1819,9 @@
   "repo": "EldrichHorror",
   "name": "EldrichHorror",
   "top": 0,
-  "score": 57,
+  "score": 81,
   "parts": {
-   "R": 0,
+   "R": 0.99,
    "L": 0.83,
    "D": 1.0,
    "Doc": 1.0,
@@ -1804,20 +1829,22 @@
    "K": 1.0
   },
   "review": {
-   "fi": "Laaja README ja GPS-pohjainen pelikonsepti. Heikkous: kaikki 19 committia ovat kahdelta päivältä (10/2025), ja Eldritch on korvannut sen (päätelty).",
-   "en": "An extensive README and a GPS-based game concept. Weakness: all 19 commits are from two days (10/2025), and Eldritch has replaced it (inferred)."
+   "fi": "Laaja README ja GPS-pohjainen pelikonsepti, jonka Eldritch on korvannut (päätelty). Jouluaattona 2026 syntyi haara, jossa kortit ja aloitus ovat selkeämmät ja karttamerkit pysyvät paikallaan. Heikkous: haaraa ei ole vielä yhdistetty, joten pelattava versio on yhä lokakuulta 2025, ja testejä ei ole.",
+   "en": "An extensive README and a GPS-based game concept that Eldritch has replaced (inferred). On Christmas Eve 2026 a branch appeared with clearer cards, a clearer start and map markers that stay in place. Weakness: the branch is not merged yet, so the playable version is still from October 2025, and there are no tests."
   },
   "recs": {
    "fi": [
+    "Yhdistä jouluaaton haara, niin korjaukset näkyvät myös pelaajalle.",
     "Merkitse repo edeltäjäksi ja linkitä Eldritchiin."
    ],
    "en": [
+    "Merge the Christmas Eve branch so that players see the fixes too.",
     "Mark the repo as the predecessor and link it to Eldritch."
    ]
   },
   "start": "2025-10-07",
-  "last": "2025-10-08",
-  "commits": 19,
+  "last": "2026-12-24",
+  "commits": 20,
   "techAt": "2025-10-07",
   "one": {
    "fi": "Sijaintipohjainen Lovecraft-tutkimuspeli. Päätelty: Eldritchin edeltäjä.",
@@ -1828,8 +1855,8 @@
    "en": ""
   },
   "note": {
-   "fi": "Repo luotiin 5/2025, ja commitit ovat lokakuulta 2025.",
-   "en": "The repo was created in 5/2025; its commits are from October 2025."
+   "fi": "Repo luotiin 5/2025. Commitit ovat lokakuulta 2025, uusin jouluaatolta 2026 omassa haarassaan.",
+   "en": "The repo was created in 5/2025. The commits are from October 2025, the latest from Christmas Eve 2026 on its own branch."
   },
   "tags": [
    "p-peli",
@@ -1962,60 +1989,65 @@
   "repo": "Hallituspaatokset",
   "name": "Hallituspäätökset",
   "top": 0,
-  "score": 50,
+  "score": 77,
   "parts": {
-   "R": 0.43,
-   "L": 0.8,
+   "R": 0.99,
+   "L": 0.74,
    "D": 1.0,
-   "Doc": 0.03,
+   "Doc": 0.7,
    "T": 0.0,
-   "K": 0.25
+   "K": 1.0
   },
   "review": {
-   "fi": "Selkeä infografiikka hallituksen lupauksista. Heikkous: README:ssä on 88 merkkiä, ja lähteet on nimetty ilman linkkejä. Lisäksi sivun Kysy analyytikolta -kutsusta puuttuu API-avain, joten se ei voi vastata.",
-   "en": "A clear infographic of the government’s promises. Weakness: the README has 88 characters and the sources are named without links. The page’s Ask the analyst call also lacks an API key, so it cannot answer."
+   "fi": "Jouluaattona 2026 uudelleen rakennettu sivu: 25 päätöstä ja joulutodistus luetaan JSON-tiedostoista, jokaisella väitteellä on linkki lähteeseen, ja mielipide pidetään erillään tiedosta. Heikkous: päätösten 64 lähteestä 28:sta on luettu vasta hakutuloksen tiivistelmä, minkä data kertoo itse, eikä testejä ole.",
+   "en": "A site rebuilt on Christmas Eve 2026: 25 decisions and a report card are read from JSON files, every claim links to a source, and opinion is kept apart from fact. Weakness: for 28 of the decisions’ 64 sources only the search summary has been read so far, as the data itself says, and there are no tests."
   },
   "recs": {
    "fi": [
-    "Lisää linkit lähteisiin ja päivityspäivä.",
-    "Automatisoi päivitys julkisista lähteistä."
+    "Avaa loput lähteet ja poista haku-merkinnät sitä mukaa kuin väite on tarkistettu.",
+    "Lisää pieni testi, joka tarkistaa JSON-tiedostot ja linkit ennen julkaisua."
    ],
    "en": [
-    "Add links to the sources and an update date.",
-    "Automate updates from public sources."
+    "Open the remaining sources and remove the search marks as each claim is checked.",
+    "Add a small test that checks the JSON files and links before every release."
    ]
   },
   "start": "2026-05-14",
-  "last": "2026-05-29",
-  "commits": 5,
+  "last": "2026-12-24",
+  "commits": 6,
   "techAt": "2026-05-14",
   "one": {
-   "fi": "Infografiikka hallituksen lupauksista ja niiden toteutumisesta.",
-   "en": "Infographic of the Finnish government’s promises and how they were kept."
+   "fi": "Vertaa Suomen hallitusten lupauksia siihen, mitä tapahtui: 25 päätöstä vuodesta 2003 alkaen lähteineen ja joulutodistus 2026.",
+   "en": "Compares the promises of Finnish governments with what happened: 25 decisions since 2003 with sources, and a Christmas report card for 2026."
   },
   "result": {
    "fi": "",
    "en": ""
   },
   "note": {
-   "fi": "",
-   "en": ""
+   "fi": "Ensimmäinen versio 05/2026, rakennettu uudelleen 24.12.2026.",
+   "en": "First version 05/2026, rebuilt on 24 Dec 2026."
   },
   "tags": [
    "p-yhk",
-   "p-data"
+   "p-data",
+   "a-claude"
   ],
   "evidence": {
    "p-yhk": {
-    "src": "K",
-    "q": "hallituksen lupauksista ja niiden toteutumisista"
+    "src": "R",
+    "q": "vertaa Suomen hallitusten lupauksia siihen, mitä tapahtui"
    },
    "p-data": {
-    "src": "K",
-    "q": "Infograafinen sivu"
+    "src": "R",
+    "q": "Kaikki sisältö luetaan JSON-tiedostoista"
+   },
+   "a-claude": {
+    "src": "G",
+    "q": "Co-Authored-By: Claude"
    }
   },
-  "pair": "",
+  "pair": "Claude",
   "agent": "",
   "agentEdits": {
    "fi": "",
@@ -2030,8 +2062,8 @@
    "en": ""
   },
   "image": "hallituspaatokset.jpg",
-  "imageW": 1180,
-  "imageH": 720,
+  "imageW": 1200,
+  "imageH": 760,
   "demoUrl": "https://samppafin.github.io/Hallituspaatokset/",
   "repoUrl": "https://github.com/SamppaFIN/Hallituspaatokset"
  },
@@ -2136,7 +2168,7 @@
   "top": 0,
   "score": 47,
   "parts": {
-   "R": 0.46,
+   "R": 0.45,
    "L": 0.77,
    "D": 1.0,
    "Doc": 0.0,
@@ -2219,7 +2251,7 @@
   "top": 0,
   "score": 45,
   "parts": {
-   "R": 0.44,
+   "R": 0.43,
    "L": 0.7,
    "D": 1.0,
    "Doc": 0.0,
@@ -2290,60 +2322,75 @@
   "repo": "Suomisimulaattori",
   "name": "Suomisimulaattori",
   "top": 0,
-  "score": 44,
+  "score": 97,
   "parts": {
-   "R": 0.39,
-   "L": 0.71,
+   "R": 0.99,
+   "L": 0.86,
    "D": 1.0,
-   "Doc": 0.0,
-   "T": 0.0,
-   "K": 0.0
+   "Doc": 1.0,
+   "T": 1.0,
+   "K": 1.0
   },
   "review": {
-   "fi": "Kunnianhimoinen yhteiskuntasimulaatio vuosille 1800–2024: väestöpyramidi ja valtion talous. Heikkous: kuusi committia kahdessa päivässä, eikä mallin oletuksia ole kuvattu.",
-   "en": "An ambitious society simulation for 1800–2024: a population pyramid and state finances. Weakness: six commits in two days, and the model’s assumptions are not described."
+   "fi": "Jouluaattona 2026 uudelleen rakennettu yhteiskuntasimulaatio. Väestö seuraa tilastoja vuoteen 2024, sodat kulkevat kuukausi kerrallaan, ja käännekohdissa Viaporista Moskovan vaatimuksiin voi valita toisin. Malli, lähteet ja rajat on kuvattu, ja testit vertaavat väkilukua tilastoon joka vuosi. Heikkous: osa luvuista on tarkistettu vain hakutulosten otteista, ja vaihtoehtojen seuraukset on arvioitu peliä varten, minkä README sanoo itse.",
+   "en": "A society simulation rebuilt on Christmas Eve 2026. The population follows the statistics until 2024, wars run month by month, and at turning points from the siege of Sveaborg to Moscow’s demands you can choose differently. The model, sources and limits are described, and tests compare the population with the statistics for every year. Weakness: some figures were checked only from search excerpts, and the consequences of the alternatives are estimates made for the game, as the README says."
   },
   "recs": {
    "fi": [
-    "Dokumentoi mallin oletukset ja datalähteet.",
-    "Vertaa simulaatiota toteutuneeseen dataan."
+    "Korvaa otteista poimitut luvut suoraan Tilastokeskuksen StatFin-taulukoilla.",
+    "Pyydä historian tuntijaa arvioimaan vaihtoehtohistorian seuraukset."
    ],
    "en": [
-    "Document the model’s assumptions and data sources.",
-    "Compare the simulation with actual data."
+    "Replace the figures taken from excerpts with Statistics Finland’s StatFin tables.",
+    "Ask someone who knows history to assess the consequences in the alternative history."
    ]
   },
   "start": "2026-05-14",
-  "last": "2026-05-15",
-  "commits": 6,
+  "last": "2026-12-24",
+  "commits": 9,
   "techAt": "2026-05-14",
   "one": {
-   "fi": "Yhteiskuntasimulaatio: väestöpyramidi ja valtion talous 1800–2024.",
-   "en": "Society simulation: population pyramid and state finances 1800–2024."
+   "fi": "Suomi vuodesta 1800 vuoteen 2100: yksi piste kartalla on sata ihmistä, ja historian voi pelata myös toisin.",
+   "en": "Finland from 1800 to 2100: one dot on the map is a hundred people, and you can also play history differently."
   },
   "result": {
    "fi": "",
    "en": ""
   },
   "note": {
-   "fi": "",
-   "en": ""
+   "fi": "Ensimmäinen versio 05/2026, rakennettu uudelleen 24.12.2026.",
+   "en": "First version 05/2026, rebuilt on 24 Dec 2026."
   },
   "tags": [
    "p-yhk",
-   "p-peli"
+   "p-peli",
+   "t-3d",
+   "t-test",
+   "a-claude"
   ],
   "evidence": {
    "p-yhk": {
-    "src": "K",
-    "q": "tarkastellaan suomalaista yhteiskuntaa"
+    "src": "R",
+    "q": "Suomi vuodesta 1800 vuoteen 2100 selaimessa"
    },
    "p-peli": {
-    "src": "K",
-    "q": "Simulaatio"
+    "src": "R",
+    "q": "Pelaa historia toisin"
+   },
+   "t-3d": {
+    "src": "R",
+    "q": "WebGL2-pisteet"
+   },
+   "t-test": {
+    "src": "P",
+    "q": "node --test"
+   },
+   "a-claude": {
+    "src": "G",
+    "q": "Co-Authored-By: Claude"
    }
   },
-  "pair": "",
+  "pair": "Claude",
   "agent": "",
   "agentEdits": {
    "fi": "",
@@ -2357,9 +2404,9 @@
    "fi": "",
    "en": ""
   },
-  "image": "",
-  "imageW": 0,
-  "imageH": 0,
+  "image": "suomisimulaattori.jpg",
+  "imageW": 1200,
+  "imageH": 760,
   "demoUrl": "https://samppafin.github.io/Suomisimulaattori/",
   "repoUrl": "https://github.com/SamppaFIN/Suomisimulaattori"
  },
@@ -2457,7 +2504,7 @@
   "top": 0,
   "score": 38,
   "parts": {
-   "R": 0,
+   "R": 0.0,
    "L": 0.7,
    "D": 1.0,
    "Doc": 0.39,
@@ -2534,7 +2581,7 @@
   "top": 0,
   "score": 32,
   "parts": {
-   "R": 0,
+   "R": 0.0,
    "L": 0.83,
    "D": 0.0,
    "Doc": 1.0,
@@ -2542,16 +2589,16 @@
    "K": 0.55
   },
   "review": {
-   "fi": "Hyvä opetusidea (AI Candy Store) ja kaksikielinen README. Heikkous: demoa ei ole, ja viimeisin commit on elokuulta 2025.",
-   "en": "A good teaching idea (AI Candy Store) with a bilingual README. Weakness: there is no demo, and the last commit is from August 2025."
+   "fi": "Hyvä opetusidea (AI Candy Store) ja kaksikielinen README. Joulukuussa 2026 aihe sai jatkoa: RAG-leikkikenttä toimii suoraan selaimessa. Heikkous: tästä versiosta ei ole demoa, ja viimeisin commit on elokuulta 2025.",
+   "en": "A good teaching idea (AI Candy Store) with a bilingual README. In December 2026 the subject got a sequel: the RAG playground runs right in the browser. Weakness: this version has no demo, and the last commit is from August 2025."
   },
   "recs": {
    "fi": [
-    "Julkaise selainversio tai video.",
+    "Linkitä README:stä RAG-leikkikenttään, jota voi kokeilla heti.",
     "Päivitä upotus- ja kielimallit nykyisiin."
    ],
    "en": [
-    "Publish a browser version or a video.",
+    "Link from the README to the RAG playground, which you can try right away.",
     "Update the embedding and language models to current ones."
    ]
   },
@@ -2617,8 +2664,8 @@
    ]
   },
   "thread": {
-   "fi": "",
-   "en": ""
+   "fi": "RAG-opetus",
+   "en": "Teaching RAG"
   },
   "image": "",
   "imageW": 0,
@@ -2633,7 +2680,7 @@
   "top": 0,
   "score": 28,
   "parts": {
-   "R": 0,
+   "R": 0.0,
    "L": 0.91,
    "D": 0.0,
    "Doc": 1.0,
@@ -2713,7 +2760,7 @@
   "top": 0,
   "score": 42,
   "parts": {
-   "R": 0,
+   "R": 0.0,
    "L": 0.86,
    "D": 0.0,
    "Doc": 1.0,
@@ -2805,7 +2852,7 @@
   "top": 0,
   "score": 20,
   "parts": {
-   "R": 0,
+   "R": 0.0,
    "L": 0,
    "D": 1.0,
    "Doc": 0.01,
@@ -2881,7 +2928,7 @@
   "top": 0,
   "score": 17,
   "parts": {
-   "R": 0,
+   "R": 0.0,
    "L": 0.86,
    "D": 0.0,
    "Doc": 0.0,
@@ -2973,7 +3020,7 @@
    "D": 1.0,
    "Doc": 1.0,
    "T": 1.0,
-   "K": 0.73
+   "K": 0.77
   },
   "review": {
    "fi": "Laskee vakiorivin odotusarvon tarkasti käymällä läpi kaikki tulokset, ei arpomalla, ja laskenta on testattu raakaa läpikäyntiä vastaan. Peliprosentit tulevat Teksti-TV:n sivulta 479 ja kertoimet ilman API-avaimia. README erottelee poikkeuksellisen selvästi, mikä on vahvistettu ja mikä ei. Heikkous: mallin toimivuutta ei ole todistettu, kuten README itsekin sanoo.",
@@ -2992,8 +3039,8 @@
    ]
   },
   "start": "2026-11-09",
-  "last": "2026-12-23",
-  "commits": 262,
+  "last": "2026-12-25",
+  "commits": 276,
   "techAt": "2026-11-09",
   "one": {
    "fi": "Vakio-arvomoottori: etsii veikkausrivin, jota kukaan muu ei ole pelannut, ja laskee sen odotetun voiton tarkasti.",
@@ -3076,12 +3123,12 @@
   "top": 7,
   "score": 83,
   "parts": {
-   "R": 1.0,
-   "L": 0.93,
+   "R": 0.99,
+   "L": 0.94,
    "D": 1.0,
    "Doc": 0.95,
    "T": 0.0,
-   "K": 1
+   "K": 1.0
   },
   "review": {
    "fi": "Oikeassa käytössä oleva joukkuesivu: ottelupöytäkirja kulkee puhelimesta kaikille reaaliajassa ilmaisen ntfy.sh-palvelun kautta, ja liigadata päivittyy kolmen tunnin välein. Palvelinta ei ole. Omalla sivullaan on myös 3D-peli, jossa ysipalloa pelataan Claudea vastaan. Heikkous: testejä ei ole, ja kuka tahansa aiheen nimen tietävä voi kirjoittaa pöytäkirjaan, minkä README sanoo suoraan.",
@@ -3100,8 +3147,8 @@
    ]
   },
   "start": "2026-10-06",
-  "last": "2026-12-23",
-  "commits": 109,
+  "last": "2026-12-24",
+  "commits": 110,
   "techAt": "2026-10-06",
   "one": {
    "fi": "Biljardijoukkueen kotisivu: live-pöytäkirja puhelimesta, sarjataulukko, otteluraportit, vetokassa kumikolikoilla ja 3D-biljardi Claudea vastaan.",
@@ -3194,9 +3241,9 @@
   "repo": "Koodikoulu",
   "name": "Koodikoulu",
   "top": 0,
-  "score": 34,
+  "score": 33,
   "parts": {
-   "R": 0.72,
+   "R": 0.71,
    "L": 0.77,
    "D": 0.0,
    "Doc": 0.0,
@@ -3278,38 +3325,38 @@
   "repo": "Kali2030",
   "name": "Käli 2030",
   "top": 6,
-  "score": 68,
+  "score": 85,
   "parts": {
-   "R": 1.0,
-   "L": 0.85,
+   "R": 0.99,
+   "L": 0.88,
    "D": 1.0,
-   "Doc": 0.55,
-   "T": 0.0,
-   "K": 0.0
+   "Doc": 0.7,
+   "T": 1.0,
+   "K": 0.02
   },
   "review": {
-   "fi": "Seitsemän kokeiltavaa konseptia, joista jokaisella on oma ulkoasu ja yksi selvä ajatus: syvyys, agentit, aika, eleet, tehtävästä koottu näkymä, tilanteeseen mukautuva näyttö ja lopuksi neljä niistä yhdessä työpöydässä. README kertoo suoraan, että sisältö on keksittyä ja agentit simuloituja. Heikkous: repossa on vain valmis build ilman lähdekoodia ja testejä, ja puhelimessa kortit peittävät osan otsikoista.",
-   "en": "Seven concepts to try, each with its own look and one clear idea: depth, agents, time, gestures, a view assembled from the task, a display that adapts to the situation, and finally four of them together in one desktop. The README says openly that the content is made up and the agents are simulated. Weakness: the repo holds only a finished build without source code or tests, and on a phone the cards cover some of the titles."
+   "fi": "Seitsemän kokeiltavaa konseptia ja niiden pohjalta rakennettu toimiva työtila: yksitoista sovellusta, jotka jakavat saman tilan, historian ja tiedostot, ja Claude, joka käyttää niitä työkaluina. README erottaa selvästi, mikä on oikeaa ja mikä simuloitua. Heikkous: itse konsepteista on repossa vain valmis build, ja GitHub Pagesissa Claude vaatii oman API-avaimen.",
+   "en": "Seven concepts to try and a working desktop built on them: eleven apps that share the same state, history and files, and Claude, which uses them as tools. The README clearly separates what is real from what is simulated. Weakness: the concepts themselves are in the repo only as a finished build, and on GitHub Pages Claude needs your own API key."
   },
   "recs": {
    "fi": [
-    "Vie lähdekoodi samaan repoon ja rakenna sivu GitHub Actionsissa. Nyt muut näkevät vain pakatun tuloksen.",
-    "Testaa eleiden tunnistus Vitestillä: se on puhdas funktio, joten syötteeksi riittää lista pisteitä.",
-    "Siirrä otsikko pois korttien alta puhelimessa. Elessä ja Tila OS:ssä se jää nyt osin piiloon."
+    "Vie konseptien lähdekoodi samaan repoon kuin työtilan, jotta koko sivun voi rakentaa alusta asti.",
+    "Tee työtilassa yksi kokonainen työpäivä ja kirjaa, missä kohdassa palasit vanhaan.",
+    "Lisää selaintesti, joka avaa työtilan, muokkaa tiedostoa ja palauttaa aiemman hetken Muistista."
    ],
    "en": [
-    "Move the source code into the same repo and build the page in GitHub Actions. For now others see only the bundled result.",
-    "Test the gesture recognition with Vitest: it is a pure function, so a list of points is all the input it needs.",
-    "Move the title out from under the cards on a phone. In Ele and Tila OS it is now partly hidden."
+    "Move the concepts’ source code into the same repo as the desktop so that the whole page can be built from scratch.",
+    "Do one full working day in the desktop and write down when you went back to the old way.",
+    "Add a browser test that opens the desktop, edits a file and restores an earlier moment from Muisti."
    ]
   },
   "start": "2026-12-23",
-  "last": "2026-12-23",
-  "commits": 1,
+  "last": "2026-12-24",
+  "commits": 5,
   "techAt": "2026-12-23",
   "one": {
-   "fi": "Seitsemän kokeiltavaa 3D-konseptia siitä, miltä käyttöliittymä voisi tuntua vuonna 2030: ikkunoiden tilalla on syvyys, agentit, aika ja eleet.",
-   "en": "Käli 2030 (“UI 2030”): seven 3D concepts to try of how a user interface might feel in 2030, with depth, agents, time and gestures instead of windows."
+   "fi": "Seitsemän 3D-konseptia siitä, miltä käyttöliittymä voisi tuntua vuonna 2030, ja niistä rakennettu toimiva työtila, jossa Claude tekee töitä.",
+   "en": "Käli 2030 (“UI 2030”): seven 3D concepts of how a user interface might feel in 2030, and a working desktop built from them where Claude does the work."
   },
   "result": {
    "fi": "",
@@ -3325,7 +3372,10 @@
    "t-react",
    "t-ts",
    "t-mob",
-   "a-aihe"
+   "t-test",
+   "a-prod",
+   "a-aihe",
+   "a-claude"
   ],
   "evidence": {
    "p-tyo": {
@@ -3348,12 +3398,24 @@
     "src": "D",
     "q": "Liikuta osoitinta tai kallista puhelinta"
    },
+   "t-test": {
+    "src": "R",
+    "q": "puhdas logiikka ilman käyttöliittymää … ja testit"
+   },
+   "a-prod": {
+    "src": "R",
+    "q": "Kun säännöt eivät riitä, aikomuksen voi antaa Claudelle"
+   },
    "a-aihe": {
     "src": "R",
     "q": "Ikkunoiden ja valikoiden tilalla on syvyys, agentit, aika ja eleet"
+   },
+   "a-claude": {
+    "src": "G",
+    "q": "Co-Authored-By: Claude"
    }
   },
-  "pair": "",
+  "pair": "Claude",
   "agent": "",
   "agentEdits": {
    "fi": "",
@@ -3375,16 +3437,25 @@
   "imageW": 1200,
   "imageH": 760,
   "demoUrl": "https://samppafin.github.io/Kali2030/",
-  "repoUrl": "https://github.com/SamppaFIN/Kali2030"
+  "repoUrl": "https://github.com/SamppaFIN/Kali2030",
+  "pages": [
+   {
+    "label": {
+     "fi": "Toimiva työtila",
+     "en": "Working desktop"
+    },
+    "url": "https://samppafin.github.io/Kali2030/poc/"
+   }
+  ]
  },
  {
   "id": "angelicwaves",
   "repo": "AngelicWaves",
   "name": "Angelic Waves",
   "top": 8,
-  "score": 96,
+  "score": 95,
   "parts": {
-   "R": 1.0,
+   "R": 0.99,
    "L": 0.79,
    "D": 1.0,
    "Doc": 0.97,
@@ -3482,5 +3553,498 @@
   "imageH": 760,
   "demoUrl": "https://samppafin.github.io/AngelicWaves/",
   "repoUrl": "https://github.com/SamppaFIN/AngelicWaves"
+ },
+ {
+  "id": "toisen-nahoissa",
+  "repo": "Toisen-Nahoissa",
+  "name": "Toisen nahoissa",
+  "top": 0,
+  "score": 75,
+  "parts": {
+   "R": 1.0,
+   "L": 0.98,
+   "D": 1.0,
+   "Doc": 1.0,
+   "T": 0.0,
+   "K": 0.02
+  },
+  "review": {
+   "fi": "Jouluaattona 2026 alkanut elämäpeli, jossa idea ja toteutus tukevat toisiaan: lapsi, taksinkuljettaja, toimitusjohtaja, koditon ja koira elävät samassa kaupungissa, ja jokaisella on oma käsityksensä muista. Työvuorot, vuodenajat, raha ja viisi tarinaa tulivat kahdessa päivässä, samoin kolme kieltä. Heikkous: testejä ei ole, ja three.js haetaan ulkopuolisesta palvelusta, joten peli ei käynnisty ilman verkkoa.",
+   "en": "A life game begun on Christmas Eve 2026 in which idea and execution support each other: a child, a taxi driver, a CEO, a homeless man and a dog live in the same town, and each has their own view of the others. Work shifts, seasons, money and five stories arrived in two days, as did three languages. Weakness: there are no tests, and three.js comes from an outside service, so the game does not start offline."
+  },
+  "recs": {
+   "fi": [
+    "Tallenna three.js omaan repoon, niin peli käynnistyy, vaikka ulkopuolinen palvelu ei vastaa.",
+    "Testaa ensin raha ja suhteet: ne ovat laskentaa, joten selainta ei tarvita.",
+    "Anna kolmen ihmisen pelata tunti ja kysy, kenen nahkoihin he jäivät."
+   ],
+   "en": [
+    "Store three.js in the repo so that the game starts even when the outside service does not answer.",
+    "Test money and relationships first: they are calculation, so no browser is needed.",
+    "Let three people play for an hour and ask whose skin they stayed in."
+   ]
+  },
+  "start": "2026-12-24",
+  "last": "2026-12-25",
+  "commits": 8,
+  "techAt": "2026-12-24",
+  "one": {
+   "fi": "3D-elämäpeli, jossa katsot samaa pikkukaupunkia eri ihmisten silmin ja vaihdat nahkaa milloin tahansa.",
+   "en": "In Someone Else’s Skin: a 3D life game where you see the same small town through different people’s eyes and switch skin at any time."
+  },
+  "result": {
+   "fi": "",
+   "en": ""
+  },
+  "note": {
+   "fi": "",
+   "en": ""
+  },
+  "tags": [
+   "p-peli",
+   "t-3d",
+   "t-mob",
+   "a-claude"
+  ],
+  "evidence": {
+   "p-peli": {
+    "src": "R",
+    "q": "3D-elämäpeli selaimessa"
+   },
+   "t-3d": {
+    "src": "R",
+    "q": "hakee three.js-kirjaston"
+   },
+   "t-mob": {
+    "src": "R",
+    "q": "Puhelimella vasen peukalo kävelee ja ajaa, oikea katselee"
+   },
+   "a-claude": {
+    "src": "G",
+    "q": "Co-Authored-By: Claude"
+   }
+  },
+  "pair": "Claude",
+  "agent": "",
+  "agentEdits": {
+   "fi": "",
+   "en": ""
+  },
+  "firstTech": {
+   "fi": [
+    "Ensimmäisen persoonan 3D-peli",
+    "Kolmikielinen käyttöliittymä"
+   ],
+   "en": [
+    "First-person 3D game",
+    "Interface in three languages"
+   ]
+  },
+  "thread": {
+   "fi": "",
+   "en": ""
+  },
+  "image": "toisen-nahoissa.jpg",
+  "imageW": 1200,
+  "imageH": 760,
+  "demoUrl": "https://samppafin.github.io/Toisen-Nahoissa/",
+  "repoUrl": "https://github.com/SamppaFIN/Toisen-Nahoissa"
+ },
+ {
+  "id": "venho",
+  "repo": "Venho",
+  "name": "Venho",
+  "top": 0,
+  "score": 87,
+  "parts": {
+   "R": 1.0,
+   "L": 0.86,
+   "D": 1.0,
+   "Doc": 1.0,
+   "T": 1.0,
+   "K": 0.02
+  },
+  "review": {
+   "fi": "Kahdessa päivässä syntynyt mutta poikkeuksellisen valmis kokeilu: varaukset, lukot, hälytykset ja omistajan näkymä toimivat oikean tietokannan päällä, testit ajetaan ennen julkaisua, ja selaindemoa voi kokeilla ilman palvelinta. Oma käyttötestaaja-agentti löysi vikoja, jotka korjattiin kahteen kertaan. Heikkous: oikeaa lukkoa ei ole vielä kokeiltu, eikä varsinaista palvelinta ole käynnissä.",
+   "en": "Built in two days yet unusually complete: bookings, locks, alerts and the owner’s view run on a real database, the tests run before every release, and the browser demo works without a server. The project’s own usability-tester agent found flaws that were fixed in two rounds. Weakness: no real lock has been tried yet, and no actual server is running."
+  },
+  "recs": {
+   "fi": [
+    "Kokeile yhtä oikeaa GPS-lukkoa laiturilla: akku, katve ja märät sormet eivät näy demossa.",
+    "Kysy viideltä veneen omistajalta, millä hinnalla he antaisivat veneen vieraalle.",
+    "Lisää selaintesti, joka kulkee reissun varauksesta palautukseen."
+   ],
+   "en": [
+    "Try one real GPS lock on a jetty: battery, dead zones and wet fingers do not show in a demo.",
+    "Ask five boat owners at what price they would lend their boat to a stranger.",
+    "Add a browser test that follows a trip from booking to return."
+   ]
+  },
+  "start": "2026-12-24",
+  "last": "2026-12-25",
+  "commits": 8,
+  "techAt": "2026-12-24",
+  "one": {
+   "fi": "Soutuveneiden vuokrauspalvelu Pyhäjärvelle: omistaja päättää hinnan, ja vene avautuu puhelimella GPS-lukosta.",
+   "en": "A rowing-boat rental service for lake Pyhäjärvi in Tampere: the owner sets the price, and a phone opens the boat’s GPS lock."
+  },
+  "result": {
+   "fi": "",
+   "en": ""
+  },
+  "note": {
+   "fi": "",
+   "en": ""
+  },
+  "tags": [
+   "p-yht",
+   "t-ts",
+   "t-react",
+   "t-back",
+   "t-mob",
+   "t-test",
+   "a-claude"
+  ],
+  "evidence": {
+   "p-yht": {
+    "src": "R",
+    "q": "Soutuveneiden vuokrauspalvelu"
+   },
+   "t-ts": {
+    "src": "P",
+    "q": "typescript"
+   },
+   "t-react": {
+    "src": "P",
+    "q": "react, react-leaflet"
+   },
+   "t-back": {
+    "src": "P",
+    "q": "express, pg"
+   },
+   "t-mob": {
+    "src": "R",
+    "q": "Asennettavissa puhelimen kotinäytölle"
+   },
+   "t-test": {
+    "src": "P",
+    "q": "node --test"
+   },
+   "a-claude": {
+    "src": "G",
+    "q": "Co-Authored-By: Claude"
+   }
+  },
+  "pair": "Claude",
+  "agent": "",
+  "agentEdits": {
+   "fi": "",
+   "en": ""
+  },
+  "firstTech": {
+   "fi": [
+    "Leaflet Reactissa",
+    "WebMCP (kokeellinen)",
+    "Etäohjattava lukko"
+   ],
+   "en": [
+    "Leaflet in React",
+    "WebMCP (experimental)",
+    "Remote-controlled lock"
+   ]
+  },
+  "thread": {
+   "fi": "",
+   "en": ""
+  },
+  "image": "venho.jpg",
+  "imageW": 1200,
+  "imageH": 760,
+  "demoUrl": "https://samppafin.github.io/Venho/",
+  "repoUrl": "https://github.com/SamppaFIN/Venho"
+ },
+ {
+  "id": "ajanvaraus",
+  "repo": "Ajanvaraus",
+  "name": "Ajanvarausbotti",
+  "top": 0,
+  "score": 86,
+  "parts": {
+   "R": 0.99,
+   "L": 0.85,
+   "D": 1.0,
+   "Doc": 0.89,
+   "T": 1.0,
+   "K": 0.0
+  },
+  "review": {
+   "fi": "Pieni ja huolellinen varausjärjestelmä ilman yhtään riippuvuutta. Päällekkäiset varaukset estetään kahteen kertaan, kellojen siirto on otettu huomioon, ja sama ydin toimii palvelimella ja selaimessa. README luettelee puutteet itse. Heikkous: varaaja tunnistetaan vain selaimen evästeestä, joten avoimeen verkkoon palvelinta ei voi vielä laittaa, ja luvatut chat-kanavat puuttuvat.",
+   "en": "A small, careful booking system without a single dependency. Double bookings are prevented twice over, daylight saving is taken into account, and the same core runs on the server and in the browser. The README lists the gaps itself. Weakness: a booker is recognised only by a browser cookie, so the server cannot go on the open web yet, and the planned chat channels are missing."
+  },
+  "recs": {
+   "fi": [
+    "Lisää kevyt kirjautuminen, esimerkiksi taloyhtiön oma koodi, ennen kuin palvelin avataan verkkoon.",
+    "Kytke yksi chat-kanava loppuun asti ennen kuin aloitat toista.",
+    "Kokeile yhdessä taloyhtiössä kuukausi ja laske, montako varausta tehtiin tekstillä ja montako kalenterista."
+   ],
+   "en": [
+    "Add a light login, such as a code for the housing company, before the server goes online.",
+    "Finish one chat channel completely before starting another.",
+    "Try it in one housing company for a month and count how many bookings came as text and how many from the calendar."
+   ]
+  },
+  "start": "2026-12-24",
+  "last": "2026-12-24",
+  "commits": 2,
+  "techAt": "2026-12-24",
+  "one": {
+   "fi": "Botti, jolta varataan sauna, pesutupa tai peräkärry kalenterista tai kirjoittamalla omin sanoin.",
+   "en": "A booking bot for the sauna, the laundry room or the trailer, from a calendar or in your own words."
+  },
+  "result": {
+   "fi": "",
+   "en": ""
+  },
+  "note": {
+   "fi": "",
+   "en": ""
+  },
+  "tags": [
+   "p-yht",
+   "t-back",
+   "t-test",
+   "a-claude"
+  ],
+  "evidence": {
+   "p-yht": {
+    "src": "R",
+    "q": "Botti, jolta varataan yhteisiä resursseja"
+   },
+   "t-back": {
+    "src": "R",
+    "q": "HTTP-palvelin ja SQLite-tallennus"
+   },
+   "t-test": {
+    "src": "P",
+    "q": "node --test"
+   },
+   "a-claude": {
+    "src": "G",
+    "q": "Co-Authored-By: Claude"
+   }
+  },
+  "pair": "Claude",
+  "agent": "",
+  "agentEdits": {
+   "fi": "",
+   "en": ""
+  },
+  "firstTech": {
+   "fi": [
+    "Noden sisäänrakennettu SQLite"
+   ],
+   "en": [
+    "Node’s built-in SQLite"
+   ]
+  },
+  "thread": {
+   "fi": "",
+   "en": ""
+  },
+  "image": "ajanvaraus.jpg",
+  "imageW": 1200,
+  "imageH": 760,
+  "demoUrl": "https://samppafin.github.io/Ajanvaraus/",
+  "repoUrl": "https://github.com/SamppaFIN/Ajanvaraus"
+ },
+ {
+  "id": "retrogames",
+  "repo": "Retrogames",
+  "name": "Retrogames",
+  "top": 0,
+  "score": 68,
+  "parts": {
+   "R": 1.0,
+   "L": 0.89,
+   "D": 1.0,
+   "Doc": 0.52,
+   "T": 0.0,
+   "K": 0.0
+  },
+  "review": {
+   "fi": "Tapaninpäivänä 2026 avattu pelikokoelma. Jokaisella pelillä on oma idea ja oma ilme, ja aiheet ovat suomalaisesta arjesta: sauna, räsymatto, jokkis, kaamos ja lumisota. Pelit ovat yhden tiedoston sivuja ilman riippuvuuksia, ja uudemmat jakavat saman rungon. Heikkous: testejä ei ole, README ei kerro ohjauksesta, ja peliä valitessa ei näe, mitkä niistä ovat uusia.",
+   "en": "A game collection opened on Boxing Day 2026. Every game has its own idea and look, and the themes come from Finnish everyday life: sauna, rag rugs, banger racing, polar night and snowball fights. The games are single-file pages without dependencies, and the newer ones share the same frame. Weakness: there are no tests, the README does not explain the controls, and when choosing a game you cannot see which ones are new."
+  },
+  "recs": {
+   "fi": [
+    "Testaa yhteinen runko: tallennus ja kosketusohjaus toimivat silloin varmasti kaikissa uusissa peleissä.",
+    "Merkitse katalogiin uusin peli ja se, kuinka kauan yksi kierros kestää.",
+    "Siirrä kolme ensimmäistä peliä samaan runkoon, kun niitä muutenkin korjataan."
+   ],
+   "en": [
+    "Test the shared frame: saving and touch controls then work for sure in every new game.",
+    "Mark the newest game in the catalogue, and how long one round takes.",
+    "Move the first three games to the same frame the next time they are fixed anyway."
+   ]
+  },
+  "start": "2026-12-26",
+  "last": "2026-12-26",
+  "commits": 10,
+  "techAt": "2026-12-26",
+  "one": {
+   "fi": "Kasvava kokoelma retropelejä puhelimelle: vanhat selainpelit uusina versioina ja kokonaan uusia saunasta romuralliin.",
+   "en": "A growing collection of retro games for the phone: old browser games in new versions and brand new ones, from sauna to banger racing."
+  },
+  "result": {
+   "fi": "",
+   "en": ""
+  },
+  "note": {
+   "fi": "",
+   "en": ""
+  },
+  "tags": [
+   "p-peli",
+   "t-mob"
+  ],
+  "evidence": {
+   "p-peli": {
+    "src": "R",
+    "q": "kokonaan uusia retropelejä"
+   },
+   "t-mob": {
+    "src": "R",
+    "q": "uusina kännykkäversioina"
+   }
+  },
+  "pair": "",
+  "agent": "",
+  "agentEdits": {
+   "fi": "",
+   "en": ""
+  },
+  "firstTech": {
+   "fi": [
+    "Monen pelin yhteinen runko"
+   ],
+   "en": [
+    "A shared frame for several games"
+   ]
+  },
+  "thread": {
+   "fi": "",
+   "en": ""
+  },
+  "image": "retrogames.jpg",
+  "imageW": 1200,
+  "imageH": 760,
+  "demoUrl": "https://samppafin.github.io/Retrogames/",
+  "repoUrl": "https://github.com/SamppaFIN/Retrogames"
+ },
+ {
+  "id": "ragplayground",
+  "repo": "RAGPlayground",
+  "name": "RAG-leikkikenttä",
+  "top": 0,
+  "score": 80,
+  "parts": {
+   "R": 1.0,
+   "L": 0.84,
+   "D": 1.0,
+   "Doc": 0.33,
+   "T": 1.0,
+   "K": 0.0
+  },
+  "review": {
+   "fi": "Kolme asiaa samassa repossa: leikkikenttä selaimessa, opetusohjelma omalle koneelle ja kielimallimoottori, jota pelit voivat käyttää. Mitään ei lähetetä palvelimelle, ja opetuksen vaikutus on mitattu: täysin oikeat vastaukset nousivat uusissa aiheissa yhdeksästä viiteentoista kahdestakymmenestä. Heikkous: juuren README on lyhyt, ja opetusohjelma on kokeiltu vasta yhdellä Linux-koneella, minkä ohje sanoo itse.",
+   "en": "Three things in one repo: a playground in the browser, a tutorial for your own computer and a language-model engine that games can use. Nothing is sent to a server, and the effect of the training is measured: fully correct answers on new topics rose from nine to fifteen out of twenty. Weakness: the root README is short, and the tutorial has been tried on only one Linux machine so far, as the guide itself says."
+  },
+  "recs": {
+   "fi": [
+    "Kokeile opetusohjelma Windowsissa ja Macissa ja kirjaa ajat samaan taulukkoon.",
+    "Näytä leikkikentässä yksi kysymys, johon vastausta ei ole, jotta malli pääsee myöntämään sen.",
+    "Kerro juuren README:ssä kolmella rivillä, kenelle kukin osa on."
+   ],
+   "en": [
+    "Try the tutorial on Windows and Mac and record the times in the same table.",
+    "Show one question in the playground that has no answer, so the model gets to admit it.",
+    "Say in three lines in the root README who each part is for."
+   ]
+  },
+  "start": "2026-12-26",
+  "last": "2026-12-26",
+  "commits": 4,
+  "techAt": "2026-12-26",
+  "one": {
+   "fi": "Pieni tekoäly, joka lukee omat lauseesi ja vastaa niiden perusteella selaimessa, sekä yhdeksän askeleen opetusohjelma.",
+   "en": "RAG playground: a small AI that reads your own sentences and answers from them in the browser, plus a nine-step tutorial."
+  },
+  "result": {
+   "fi": "",
+   "en": ""
+  },
+  "note": {
+   "fi": "",
+   "en": ""
+  },
+  "tags": [
+   "p-opp",
+   "t-py",
+   "t-test",
+   "a-prod",
+   "a-aihe",
+   "a-claude"
+  ],
+  "evidence": {
+   "p-opp": {
+    "src": "R",
+    "q": "Opetusohjelma, jossa rakennat pienen tekoälyn omista lauseistasi"
+   },
+   "t-py": {
+    "src": "Q",
+    "q": "torch, transformers, peft"
+   },
+   "t-test": {
+    "src": "R",
+    "q": "python -m unittest testit.testaa"
+   },
+   "a-prod": {
+    "src": "D",
+    "q": "pieni kielimalli vastaa niiden perusteella"
+   },
+   "a-aihe": {
+    "src": "R",
+    "q": "Tieto (RAG) · Taito (hienosäätö)"
+   },
+   "a-claude": {
+    "src": "G",
+    "q": "Co-Authored-By: Claude"
+   }
+  },
+  "pair": "Claude",
+  "agent": "",
+  "agentEdits": {
+   "fi": "",
+   "en": ""
+  },
+  "firstTech": {
+   "fi": [
+    "Kielimalli selaimen sisällä",
+    "Mallin hienosäätö (LoRA)"
+   ],
+   "en": [
+    "A language model inside the browser",
+    "Model fine-tuning (LoRA)"
+   ]
+  },
+  "thread": {
+   "fi": "RAG-opetus",
+   "en": "Teaching RAG"
+  },
+  "image": "ragplayground.jpg",
+  "imageW": 1200,
+  "imageH": 760,
+  "demoUrl": "https://samppafin.github.io/RAGPlayground/",
+  "repoUrl": "https://github.com/SamppaFIN/RAGPlayground"
  }
 ]

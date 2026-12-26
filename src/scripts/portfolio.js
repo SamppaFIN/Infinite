@@ -516,10 +516,11 @@ void main(){
 
   /* ---------- Projektit: luku ja aiheet rajaavat samaa korttilistaa, luvut ovat suljettavia otsikoita ---------- */
   const finder = (() => {
-    const root = $('#finder'), chips = $$('.chip[data-tag]', root), chs = $$('.chip[data-ch]', root), tl = $('#finder-tl'), count = $('#finder-count'), clear = $('#finder-clear'), selN = $('#topics-sel'), NM = 22;
+    const root = $('#finder'), chips = $$('.chip[data-tag]', root), chs = $$('.chip[data-ch]', root), tl = $('#finder-tl'), count = $('#finder-count'), clear = $('#finder-clear'), selN = $('#topics-sel'), NM = 24; // 03/2025–02/2027
     const cards = Object.fromEntries($$('.acard[data-card]', root).map((c) => [c.dataset.card, c])), groups = $$('.pch', root), C = D.story.chapters;
     const PS = D.projects.slice().sort((a, b) => a.start.localeCompare(b.start));
-    const CH = Object.fromEntries(PS.map((p) => [p.id, C.findIndex((c) => mIdx(p.start) >= c.from && mIdx(p.start) <= c.to)]));
+    const CH = Object.fromEntries(Object.entries(cards).map(([id, c]) => [id, +c.closest('.pch').dataset.ch]));
+    const pos = (d) => mIdx(d) + (+d.slice(8, 10) - 1) / 31; // päivän paikka aikajanalla kuukausina
     const st = { ch: null, sel: [], hits: PS };
     // Projekti näkyy, kun se kuuluu valittuun lukuun ja osuu jokaiseen valittuun aiheeseen
     const fits = (p, ch, sel) => (ch === null || CH[p.id] === ch) && sel.every((t) => p.tags.includes(t));
@@ -527,12 +528,12 @@ void main(){
     const label = (m) => { const mo = (m + 2) % 12 + 1, y = 2025 + Math.floor((m + 2) / 12); return `${String(mo).padStart(2, '0')}/${String(y).slice(2)}`; };
     // Aikajana: luvut nauhoina, commitit palkkeina ja kuukausimerkit. Valittu luku korostuu.
     const maxM = Math.max(...D.story.months);
-    const bands = C.map((c) => el('span', { class: 'ftl-band', style: `left:${c.from / NM * 100}%;width:${(c.to + 1 - c.from) / NM * 100}%`, 'aria-hidden': 'true' }, el('b', { text: c.title })));
+    const bands = C.map((c, i) => el('span', { class: 'ftl-band', style: `left:${pos(c.since) / NM * 100}%;width:${((C[i + 1] ? pos(C[i + 1].since) : NM) - pos(c.since)) / NM * 100}%`, 'aria-hidden': 'true' }, el('b', { text: c.title })));
     const bars = D.story.months.map((v, m) => (v ? el('span', { class: 'ftl-bar', 'data-m': m, style: `left:${(m + 0.2) / NM * 100}%;width:${0.6 / NM * 100}%;height:${Math.max(3, Math.round(v / maxM * 72))}px`, 'aria-hidden': 'true' }) : null)).filter(Boolean);
     const axis = Array.from({ length: NM }, (_, m) => (m % 3 === 0 ? el('span', { class: 'ftl-tick', style: `left:${(m + 0.5) / NM * 100}%`, 'aria-hidden': 'true', text: label(m) }) : null)).filter(Boolean);
     // Uusimmat projektit lippuina aloituspäivän kohdalla, uusin ylimpänä. Nimi on tangon vasemmalla puolella, joten liput eivät mene päällekkäin.
     const flags = PS.filter((p) => D.fresh.includes(p.id)).reverse().map((p, i) => el('button', { type: 'button', class: 'ftl-flag', 'data-project': p.id, 'aria-haspopup': 'dialog',
-      style: `right:${(1 - (mIdx(p.start) + +p.start.slice(8, 10) / 31) / NM) * 100}%;--t:${22 + i * 25}px` }, el('b', { text: p.name }), ' ', el('span', { text: fdate(p.start) })));
+      style: `right:${(1 - pos(p.start) / NM) * 100}%;--t:${22 + i * 25}px` }, el('b', { text: p.name }), ' ', el('span', { text: fdate(p.start) })));
     tl.replaceChildren(...bands, ...bars, ...axis, ...flags);
     const renderTl = () => {
       bands.forEach((b, i) => { b.classList.toggle('on', st.ch === i); b.classList.toggle('dim', st.ch !== null && st.ch !== i); });
@@ -1118,7 +1119,7 @@ void main(){
       const s = norm(q), toks = s.split(/[^a-z0-9]+/).filter(Boolean), has = (re) => re.test(s), pre = (stems) => toks.some((w) => stems.some((x) => w.startsWith(x)));
       const named = P.filter((p) => s.includes(norm(p.name)) || s.includes(p.id)).sort((a, b) => b.name.length - a.name.length)[0];
       if (named) return projectLines(named);
-      if (has(/\bkuka\b|\bwho\b|taiteilija|artist|kuka on|about/)) return [
+      if (has(/\bkuka\b|\bwho\b|taiteilija|artist|kuka on|about|oikea nimi|real name|tekijan nimi/)) return [
         { who: 'loiste', text: fill(T.askWho, { n: P.length }) }, { who: 'hionta', text: fill(T.askWho2, { a: P.filter((p) => p.agent).length }) }, { who: 'kirkkaus', text: T.askWho3 }];
       if (has(/yhtey|contact|reach|email|gmail|whatsapp|sahkopost|puhelinnum|phone number|soita|\bcall\b|palkkaa|hire|tilaa|yhteisty/)) return D.contact.m || D.contact.w
         ? [{ who: 'loiste', text: T.askContactForm }, { who: 'kirkkaus', text: T.askContact }] : [{ who: 'loiste', text: T.askContact }, { who: 'kirkkaus', text: T.askContact2 }];

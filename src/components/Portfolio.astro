@@ -11,17 +11,16 @@ const { ui, top, byDim, label, counts, client, mm } = page(lang);
 const other: Lang = lang === 'fi' ? 'en' : 'fi';
 const dims: [string, string][] = [['purpose', ui.dimPurpose], ['tech', ui.dimTech], ['ai', ui.dimAi]];
 const nf = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'fi' ? ' ' : ',');
-const mIdx = (d: string) => (+d.slice(0, 4) - 2025) * 12 + +d.slice(5, 7) - 3;
 
-// Tarinan luvut: luvun projektit aikajärjestyksessä, commitit, uudet tekniikat ja käytetyt AI-mallit
-const inCh = (c: { from: number; to: number }, d: string) => mIdx(d) >= c.from && mIdx(d) <= c.to;
+// Tarinan luvut: luvun projektit aikajärjestyksessä, uudet tekniikat ja käytetyt AI-mallit. Päivä kuuluu lukuun, joka on alkanut viimeksi (since).
+const chOf = (d: string) => story.chapters.findLastIndex((c) => d >= c.since);
 const models = story.lanes.filter((x) => x.group === 'model');
-const chapters = story.chapters.map((c) => ({ ...c,
-  items: projects.filter((p) => inCh(c, p.start)).sort((a, b) => a.start.localeCompare(b.start)),
-  commits: story.months.slice(c.from, c.to + 1).reduce((a, b) => a + b, 0),
-  newTech: projects.filter((p) => inCh(c, p.techAt)).flatMap((p) => p.firstTech[lang]),
-  models: models.filter((x) => x.uses.some((u) => inCh(c, u.date))).map((x) => x.label[lang]) }));
+const chapters = story.chapters.map((c, i) => ({ ...c,
+  items: projects.filter((p) => chOf(p.start) === i).sort((a, b) => a.start.localeCompare(b.start)),
+  newTech: projects.filter((p) => chOf(p.techAt) === i).flatMap((p) => p.firstTech[lang]),
+  models: models.filter((x) => x.uses.some((u) => chOf(u.date) === i)).map((x) => x.label[lang]) }));
 if (chapters.reduce((a, c) => a + c.items.length, 0) !== projects.length) throw new Error('Kaikki projektit eivät osu lukuihin');
+if (chapters.reduce((a, c) => a + c.commits, 0) !== story.total) throw new Error('Lukujen commitit eivät täsmää kokonaismäärään');
 
 const real = REDIRECTS.filter((r) => r.from !== r.to);
 const chains = real.filter((r) => real.some((x) => x.from === r.to)).length;

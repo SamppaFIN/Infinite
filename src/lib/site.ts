@@ -24,8 +24,8 @@ const laneSchema = z.object({ id: z.string(), group: z.enum(['model', 'aitech', 
   uses: z.array(z.object({ id: z.string(), date: z.string() })).min(1) });
 const storySchema = z.object({
   total: z.number(), months: z.array(z.number()).length(22), fetched: z.string(), threads: z.array(z.array(z.string())),
-  chapters: z.array(z.object({ n: z.number(), from: z.number(), to: z.number(), period: z.string(), key: z.string(), title: l10n,
-    paras: z.object({ fi: z.array(z.string()), en: z.array(z.string()) }), ai: l10n })).length(6),
+  chapters: z.array(z.object({ n: z.number(), since: z.string(), commits: z.number(), from: z.number(), to: z.number(), period: z.string(), key: z.string(), title: l10n,
+    paras: z.object({ fi: z.array(z.string()), en: z.array(z.string()) }), ai: l10n })).length(7),
   milestones: z.array(z.object({ date: z.string(), row: z.number(), label: l10n })),
   others: z.array(z.object({ id: z.string(), repo: z.string(), name: z.string(), start: z.string(), last: z.string(), commits: z.number(), one: l10n, repoUrl: z.string() })),
   lanes: z.array(laneSchema),
@@ -82,7 +82,7 @@ export function page(lang: Lang) {
     fresh: FRESH,
     story: { total: story.total, months: story.months, threads: story.threads,
       lanes: story.lanes.filter((x) => x.group === 'model').map((x) => ({ id: x.id, group: x.group, label: x.label[lang], src: x.src, note: x.note[lang], uses: x.uses })),
-      chapters: story.chapters.map((c) => ({ n: c.n, from: c.from, to: c.to, period: c.period, key: c.key, title: c.title[lang], paras: c.paras[lang], ai: c.ai[lang] })),
+      chapters: story.chapters.map((c) => ({ n: c.n, since: c.since, from: c.from, to: c.to, period: c.period, key: c.key, title: c.title[lang], paras: c.paras[lang], ai: c.ai[lang] })),
       others: story.others.map((o) => ({ id: o.id, name: o.name, start: o.start, last: o.last, commits: o.commits, one: o.one[lang], code: o.repoUrl })) },
     sections: SECTIONS.map((s) => ({ id: s.id, name: s.nav[lang], summary: s.summary[lang], status: s.status === 'new' ? ui.statusNew : ui.statusUpdated })),
     personas: Object.fromEntries(Object.entries(PERSONAS).map(([k, v]) => [k, { name: v.name, bird: v.bird.name, elf: v.elf.name, ghost: v.ghost.name, role: v.role[lang] }])),
@@ -116,7 +116,7 @@ export function llmsTxt() {
   const rest = projects.filter((p) => !p.top).sort((a, b) => b.score - a.score);
   const line = (p: (typeof projects)[number]) => `- [${p.name}](${p.demoUrl || p.repoUrl}): ${p.one.en}${p.pages.map((x) => ` ${x.label.en}: ${x.url}`).join('')} Source: ${p.repoUrl}`;
   const art = ARTIFACTS.map((a) => `- ${a.url ? `[${a.title.en}](${artUrl(a.url)})` : a.title.en}: ${a.text.en}`).join('\n');
-  return `# Infinite\n\n> Portfolio of the artist Infinite: ${projects.length} public projects since March 2025, with a top 10 and the story of every project in six chapters. Data fetched ${FETCHED} from GitHub.\n\nPages: ${pageUrl('fi')} (Finnish), ${pageUrl('en')} (English), ${pageUrl('en', BANK)} (Artifact bank)\n\n## Top 7\n\n${top.map(line).join('\n')}\n\n## Other projects\n\n${rest.map(line).join('\n')}\n\n## Artifact bank\n\n${art}\n\n## Contact\n\n- GitHub: https://github.com/SamppaFIN\n`;
+  return `# Infinite\n\n> Portfolio of the artist Infinite: ${projects.length} public projects since March 2025, with a top 10 and the story of every project in seven chapters. Data fetched ${FETCHED} from GitHub.\n\nPages: ${pageUrl('fi')} (Finnish), ${pageUrl('en')} (English), ${pageUrl('en', BANK)} (Artifact bank)\n\n## Top 7\n\n${top.map(line).join('\n')}\n\n## Other projects\n\n${rest.map(line).join('\n')}\n\n## Artifact bank\n\n${art}\n\n## Contact\n\n- GitHub: https://github.com/SamppaFIN\n`;
 }
 
 export function bankLd(lang: Lang) {

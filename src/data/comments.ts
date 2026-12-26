@@ -1,6 +1,6 @@
 // Neuvonantajien repliikit: jokaisesta projektista 3–5 kommenttia per neuvonantaja. Kohtaan saavuttaessa kukin sanoo yhden,
 // ja neuvonantajaa klikkaamalla kuulee seuraavan. Loiste vitsailee, Hionta kertoo tekniikan ja Kirkkaus kysyy, mitä varten ja mitä puuttuu.
-// Tekniset väitteet ovat repojen README-, agentti- ja package.json-tiedostoista (23.12.2026); vitsit ja pohdinnat ovat tulkintaa.
+// Tekniset väitteet ovat repojen README-, agentti- ja package.json-tiedostoista (26.12.2026); vitsit ja pohdinnat ovat tulkintaa.
 // Loiste ei laske committeja eikä päiviä: luvut näkyvät jo kortissa. Repliikit eivät mainitse puhujan lajia, koska sama rooli on eri teemoissa eri hahmo.
 type L10n = { fi: string; en: string };
 export type Who = 'loiste' | 'hionta' | 'kirkkaus';
@@ -14,11 +14,11 @@ export const COMMENTS: Record<string, Comments> = {
       x('Luin luvun boteista kolmesti. En vieläkään tiedä, olenko sellainen.', 'I read the chapter on bots three times. I still do not know whether I am one.'),
       x('Sivusto puhuu nyt myös englantia. Hyvään suomalaiseen tapaan se harjoitteli ensin puoli vuotta kotona.', 'The site now speaks English too. In good Finnish fashion, it practised at home for six months first.'),
       x('Visassa saa vastata väärin, eikä kukaan saa tietää. Paitsi minä. Ja minä kerron kaikille.', 'You can answer the quiz wrong and nobody will know. Except me. And I tell everyone.'),
-      x('Insinöörit Ktesibios, Heron ja Hypatia kommentoivat sitä, mitä katsot. Tunsin saman viimeksi kirjastossa, ja silloin minut poistettiin.', 'The engineers Ctesibius, Heron and Hypatia comment on whatever you look at. I last felt this in a library, and that time I was removed.') ],
+      x('Insinöörejä voi klikata, ja he sanovat joka kerta jotain muuta. Tunnistan idean, mutta en aio syyttää ketään.', 'You can click the engineers, and they say something different every time. I recognise the idea, but I will not accuse anyone.') ],
     hionta: [
       x('Punainen testi estää julkaisun. Se on halvin laatupäällikkö, jonka voi palkata.', 'A red test blocks the release. It is the cheapest quality manager you can hire.'),
       x('Sivut ovat staattisia, ja React herää vain demoissa. Pelkkää tekstiä lukeva ei lataa turhaa koodia.', 'The pages are static and React wakes up only in the demos. If you just read the text, you download no needless code.'),
-      x('Suomen ja englannin luvuilla on samat tiedostonimet, joten puuttuva käännös löytyy vertaamalla kahta kansiota.', 'The Finnish and English chapters share file names, so a missing translation shows up when you compare two folders.'),
+      x('Uusin luku kertoo, miten tekoälyä valvotaan julkaisun jälkeen. Testi sanoo, että malli toimi eilen, valvonta sanoo, toimiiko se nyt.', 'The newest chapter is about monitoring an AI after release. A test says the model worked yesterday, monitoring says whether it works now.'),
       x('Lähteet ovat omassa tiedostossaan, ja testit käyvät ne läpi. Vanhentuneen faktan voi vaihtaa avaamatta lukua.', 'The sources live in their own file and the tests go through them. An outdated fact can be replaced without opening the chapter.'),
       x('Demot käynnistyvät vasta, kun ne vierivät näkyviin. Pitkä luku aukeaa siksi nopeasti, vaikka lopussa odottaisi raskas kuva.', 'The demos start only when they scroll into view. A long chapter therefore opens fast even if something heavy waits at the end.') ],
     kirkkaus: [
@@ -36,7 +36,7 @@ export const COMMENTS: Record<string, Comments> = {
       x('Pelissäkin on neuvonantaja. Olen nähnyt sen. Ei huono, mutta ei se osaa ”!”-hyppyä.', 'The game has an advisor too. I have seen it. Not bad, but it cannot do the “!” hop.') ],
     hionta: [
       x('Zoom kulkee planeetalta yhteen ruutuun ilman näkymän vaihtoa. Kun se toimii, sitä ei huomaa. Se on koko idea.', 'The zoom goes from planet to single tile without a view change. When it works you do not notice it. That is the point.'),
-      x('Svelte poistettiin marraskuussa, koska mikään ei käyttänyt sitä. Käyttämätön kirjasto on kevein refaktorointi, minkä voi tehdä.', 'Svelte was removed in November because nothing used it. An unused library is the lightest refactoring there is.'),
+      x('Nyt kilpailijatkin oppivat: kolmen kokoinen kaupunki tuottaa vähintään yhden tieteen päivässä. Alaraja pitää huolen, ettei kukaan jää kivikaudelle.', 'Now the rivals learn too: a city of three brings at least one science a day. The floor makes sure nobody is stuck in the stone age.'),
       x('Osoitteen perään voi kirjoittaa ?seed ja numeron, niin maailma on joka kerta sama. Vian voi toistaa eikä vain muistella.', 'Add ?seed and a number to the address and the world is the same every time. A bug can be repeated, not just remembered.'),
       x('Pelin säännöt on erotettu piirtämisestä, joten ne testataan Nodessa ilman selainta. Yhden päivän voi simuloida näkemättä pikseliäkään.', 'The rules are separated from the drawing, so they are tested in Node without a browser. A day can be simulated without a single pixel.'),
       x('Selaintestit ajetaan GitHubissa ilman näytönohjainta, ohjelmallisella piirrolla. Jos planeetta näkyy siellä, se näkyy missä vain.', 'The browser tests run on GitHub without a graphics card, with software rendering. If the planet shows there, it shows anywhere.') ],
@@ -45,24 +45,24 @@ export const COMMENTS: Record<string, Comments> = {
       x('Aloitat sumusta ja näet vain sen, minkä olet itse tutkinut. Historia on aina ollut sellainen, kartat piirrettiin jälkikäteen.', 'You start in the fog and see only what you have explored. History was always like that; the maps were drawn afterwards.'),
       x('Sokea pelitestaaja ei näe suunnitelmia, vain pelin. Jokainen tekijä tarvitsisi sellaisen, mutta harva uskaltaa pyytää.', 'A blind playtester sees no plans, only the game. Every maker needs one, but few dare to ask.'),
       x('Viisi agenttia rakentaa uutta nopeammin kuin yksi ihminen ehtii pelata. Kuka päättää, milloin peli on valmis?', 'Five agents build faster than one person can play. Who decides when the game is finished?'),
-      x('Seuraava taso aukeaa, kun yli puolet kotiseudusta on kartoitettu. Harva johtaja on joutunut tuntemaan oman kylänsä ennen kuin saa maan.', 'The next level opens once more than half of your home region is mapped. Few leaders have had to know their own village before being given a country.') ] },
+      x('Ydinsota on nyt mahdollinen, ja kaatunut kilpailija pysyy kaatuneena. Toivottavasti tämä jää ainoaksi paikaksi, jossa sitä kokeillaan.', 'Nuclear war is now possible, and a fallen rival stays fallen. Let us hope this remains the only place where anyone tries it.') ] },
   '3dihminen': {
     loiste: [
       x('Klikkaa kohtaa, johon sattuu. Koodarilla se on niska. Aina se on niska.', 'Click where it hurts. For a coder it is the neck. It is always the neck.'),
       x('Kun zoomaat, iho väistyy ja lihakset tulevat esiin. Sama tapahtuu minulle saunassa, mutta hitaammin.', 'Zoom in and the skin steps aside to show the muscles. The same happens to me in the sauna, only slower.'),
       x('Mallilla on täydellinen ryhti. Se ei ole koskaan istunut etätöissä keittiön jakkaralla.', 'The model has perfect posture. It has never worked from home on a kitchen stool.'),
       x('Lihastohtori tuntee lihaksesi latinaksi. Minä tunnen ne nimillä ”tuo” ja ”AI”.', 'The muscle doctor knows your muscles in Latin. I know them as “that one” and “ouch”.'),
-      x('Luuranko osaa tanssia. Se on ainoa meistä, jolla ei mene lihas kipeäksi seuraavana päivänä.', 'The skeleton can dance. It is the only one of us who will not have sore muscles the next day.') ],
+      x('Luuranko tanssii diskoa, robottia ja valssia. Se on ainoa meistä, jolla ei mene lihas kipeäksi seuraavana päivänä.', 'The skeleton dances disco, robot and waltz. It is the only one of us whose muscles are not sore the next day.') ],
     hionta: [
       x('Anatomiamalli kulkee kahden pakkauksen läpi, Dracon ja meshoptimizerin, ennen kuin se tulee puhelimeesi. Muuten odottaisit.', 'The anatomy model goes through two compressors, Draco and meshoptimizer, before it reaches your phone. Otherwise you would be waiting.'),
       x('Kerrokset kuoriutuvat zoomin mukaan, joten erillistä valikkoa ei tarvita. Kamera on samalla käyttöliittymä.', 'The layers peel away with the zoom, so no separate menu is needed. The camera doubles as the interface.'),
       x('Mallinkäsittelylle on oma testattu putkensa. README:n puuttuminen on silti mittaustulos: nolla merkkiä.', 'The model processing has its own tested pipeline. The missing README is still a measurement: zero characters.'),
-      x('Vasen ja oikea puoli ovat sama malli peilattuna. Ladattavaa on puolet vähemmän, ja virhe korjautuu kerralla molemmille puolille.', 'Left and right are the same model mirrored. There is half as much to download, and a mistake is fixed on both sides at once.'),
+      x('Verisuonet lisättiin luurangon tanssiin ja poistettiin seuraavana aamuna. Kun kokeilu on halpa ja peruminen helppoa, huonokin idea on hyödyllinen.', 'Blood vessels were added to the skeleton’s dance and removed the next morning. When trying is cheap and undoing easy, even a bad idea is useful.'),
       x('Anatomiamallilla on eri lisenssi kuin koodilla, ja ne pidetään eri kansioissa. Tylsä yksityiskohta, joka ratkaisee, voiko työtä käyttää uudelleen.', 'The anatomy model has a different licence from the code, and they live in separate folders. A dull detail that decides whether the work can be reused.') ],
     kirkkaus: [
       x('Kipu on tunne, jota kukaan muu ei näe. Tässä sille annetaan paikka ja nimi, ja jo se helpottaa puhumista.', 'Pain is a feeling nobody else can see. Here it gets a place and a name, and that alone makes it easier to talk about.'),
       x('Sovellus sanoo selvästi, ettei se ole lääkäri. Rajan piirtäminen on osa hyvää suunnittelua, ei pienellä präntättyä tekstiä.', 'The app says clearly that it is not a doctor. Drawing that line is part of good design, not small print.'),
-      x('Lihas on usein viaton. Kipu voi tulla muualta, ja juuri siinä kohdassa sovelluksen pitäisi ohjata ihmisen luo.', 'The muscle is often innocent. Pain can come from elsewhere, and that is exactly where the app should send you to a person.'),
+      x('Lihas on usein viaton. Kipukohdassa näkyvät nyt myös hermot, jänteet ja limapussit, joten epäiltyjä on enemmän ja tuomio varovaisempi.', 'The muscle is often innocent. The pain point now also shows nerves, tendons and bursae, so there are more suspects and a more careful verdict.'),
       x('Jokaisella lihaksella ja kipuyhteydellä on lähde. Terveysaiheessa se on kohteliaisuutta: lukija saa epäillä ja tarkistaa.', 'Every muscle and pain link has a source. In a health topic that is a courtesy: the reader may doubt and check.'),
       x('Kipukohdan valintaa näppäimistöllä ei tehty, ja se on kirjattu tietoiseksi päätökseksi. Rehellistä, mutta juuri kipeä käsi olisi tarvinnut sitä eniten.', 'Picking the painful spot with a keyboard was left out, and that is written down as a deliberate decision. Honest, but a sore hand would have needed it the most.') ] },
   bandrock: {
@@ -90,11 +90,11 @@ export const COMMENTS: Record<string, Comments> = {
       x('Jos et kävele, Tyhjyys vie alueesi takaisin. Sohva on siis virallisesti kosmisen pahan puolella.', 'If you stop walking, the Void takes your land back. The sofa is officially on the side of cosmic evil.'),
       x('Lovecraftin hirviöt olivat sanoin kuvaamattomia. Näiden kosketusalue on tasan 44 pikseliä.', 'Lovecraft’s monsters were beyond description. These have a touch target of exactly 44 pixels.'),
       x('README väittää, ettei karttaa vielä ole. Kartta ei ole kuullut tästä ja jatkaa piirtämistä.', 'The README claims there is no map yet. The map has not heard about this and keeps on drawing.'),
-      x('Epäonnistuneen kortin saa pelata uudelleen 750 askeleella. Paras maksutapa, joka ei löydy pankista.', 'You can replay a failed card for 750 steps. The best payment method no bank offers.') ],
+      x('Peliin tuli kauppa, jossa maksetaan askelilla. Kävelin kolme korttelia ja ostin itselleni syyn kävellä vielä yhden.', 'The game got a shop where you pay with steps. I walked three blocks and bought myself a reason to walk one more.') ],
     hionta: [
       x('Yhdessäkään tiedostossa ei saa olla yli 400 riviä, ja skripti valvoo sitä. Siksi koodi pysyy luettavana, vaikka peli kasvaa.', 'No file may exceed 400 lines, and a script enforces it. That keeps the code readable while the game grows.'),
       x('Päiväbonus lasketaan kalenteripäivistä eikä käynneistä. Kymmenen kierrosta samana iltana on yhä yksi päivä.', 'The day bonus counts calendar days, not visits. Ten laps on the same evening is still one day.'),
-      x('Android-versio tehtiin Capacitorilla: sama React-koodi, mutta sijainti päivittyy, vaikka näyttö on kiinni taskussa.', 'The Android version was made with Capacitor: the same React code, but location keeps updating with the screen off in your pocket.'),
+      x('Androidille on sovellus, iPhonelle ei, ja peli sanoo sen nyt suoraan. Selvä ”ei” auttaa enemmän kuin epämääräinen ”ei vielä”.', 'There is an app for Android but not for iPhone, and the game now says so plainly. A clear “no” helps more than a vague “not yet”.'),
       x('Kartan ruudut ovat H3-heksoja. Kuusikulmion naapurit ovat kaikki yhtä kaukana, ja se tekee leviämisestä helppoa laskea.', 'The map tiles are H3 hexagons. All neighbours of a hexagon are equally far away, which makes spreading easy to compute.'),
       x('Tiketti on valmis, kun neljä asiaa on vihreänä: testit, tyypit, riviraja ja selainajo. Selainajossa kapein puhelin on ensimmäisenä.', 'A ticket is done when four things are green: tests, types, the line limit and the browser run. In the browser run the narrowest phone goes first.') ],
     kirkkaus: [
@@ -202,40 +202,40 @@ export const COMMENTS: Record<string, Comments> = {
     loiste: [
       x('Kolmannesta kerroksesta alkaen kultakasa voi purra. Sama pätee pikavippeihin.', 'From the third floor down, a pile of gold may bite. The same goes for payday loans.'),
       x('Kaupungissa liikkuu yöllä kerjäläisiä ja juoppoja. Fantasiapeli, jonka ensimmäinen kerros on Tampereen rautatieasema.', 'At night the town has beggars and drunks. A fantasy game whose first level is any railway station.'),
-      x('Luolasto on ääretön. Vihdoin peli, joka kestää yhtä kauan kuin suomalainen marraskuu.', 'The dungeon is endless. Finally a game that lasts as long as a Finnish November.'),
-      x('F5 tallentaa ja F9 lataa. Elämässä on vain F5, ja sekin tyhjentää lomakkeen.', 'F5 saves and F9 loads. Life only has F5, and all it does is clear the form.'),
+      x('Jokaisella hirviöllä on vihdoin kasvot. Aiemmin sinut söi kirjain, ja se tuntui henkilökohtaisemmalta.', 'Every monster finally has a face. You used to be eaten by a letter, and it felt more personal.'),
+      x('Kaksikymmentäneljä hirviötä ei ollut koskaan ilmestynyt peliin. Nyt ne ilmestyvät, ja ne ovat odottaneet tätä pitkään.', 'Twenty-four monsters had never appeared in the game. Now they do, and they have been waiting for this for a long time.'),
       x('Kaupungissa on pankki, majatalo ja velhontorni, mutta ei hammaslääkäriä. Örkeistä sen kyllä näkee.', 'The town has a bank, an inn and a wizard’s tower but no dentist. You can tell by the orcs.') ],
     hionta: [
       x('Tasot syntyvät säännöistä: huoneita, käytäviä ja luolia. Vaikeus kasvaa kerroksen numerosta, joten sisältö ei lopu.', 'The levels come from rules: rooms, corridors and caves. Difficulty grows with the floor number, so the content never runs out.'),
       x('Myrkytys, sokeus ja sekaannus ovat kaikki samaa tilakonetta. Uuden vaikutuksen lisääminen on silloin rivi, ei projekti.', 'Poison, blindness and confusion are the same kind of state. Adding a new effect is then a line, not a project.'),
-      x('Yli 800 kilotavua JavaScriptiä ilman TypeScriptiä. Peli toimii, mutta seuraava iso muutos kaipaisi tyyppejä kaiteeksi.', 'Over 800 kilobytes of JavaScript without TypeScript. The game works, but the next big change would like types as a handrail.'),
-      x('Joka luokalla on oma taitopuunsa, ja kykyjä on tarkoituksella vähän. Pieni puu on helpompi tasapainottaa kuin suuri.', 'Each class has its own skill tree, and the skills are few on purpose. A small tree is easier to balance than a big one.'),
+      x('Testejä on 267, ja ne kaikki menevät läpi. Ne pelaavat ilman selainta, joten luolaston voi tarkistaa näkemättä siitä vilaustakaan.', 'There are 267 tests, and all of them pass. They play without a browser, so the dungeon can be checked without seeing a glimpse of it.'),
+      x('Kuvatiedostoja ei ole: hirviöt, esineet ja ruudut piirretään koodilla. Siksi hahmon päällä näkyy juuri se haarniska, joka sillä on.', 'There are no image files: monsters, items and tiles are drawn by code. That is why the hero shows exactly the armour being worn.'),
       x('Kymmenennen kerroksen jälkeen vaikeus on enää kaava. Sellaisen voi testata ilman peliä: laske kerros sata ja katso, onko luku järkevä.', 'After the tenth floor the difficulty is only a formula. You can test that without playing: work out floor one hundred and see if the number makes sense.') ],
     kirkkaus: [
       x('Pelin voi tallentaa ja ladata, joten virheen saa perua. Olisiko luolasto pelottavampi, jos ei saisi?', 'You can save and load, so a mistake can be undone. Would the dungeon be scarier if it could not?'),
       x('Pohjaa ei ole. Mitä pelaaja silloin tavoittelee? Ehkä vain sitä, että seuraava yritys on hiukan viisaampi.', 'There is no bottom. What is the player after, then? Perhaps only that the next try is slightly wiser.'),
-      x('Kehitys pysähtyi kesällä, vaikka peli on hyvä. Joskus tekijä pääsee luolastosta ulos ennen pelaajaa.', 'Development stopped in summer although the game is good. Sometimes the maker gets out of the dungeon before the player does.'),
+      x('Peli makasi kesästä jouluun, ja sitten sen luo palattiin. Tauko ei ollut loppu vaan luolaston hiljaisin kerros.', 'The game lay still from summer to Christmas, and then someone came back to it. The break was not the end but the quietest floor of the dungeon.'),
       x('Violetin seinän takana on aarre, ja avain on muualla. Hyvä peli näyttää oven ennen kuin antaa syyn etsiä avainta.', 'There is treasure behind the purple wall, and the key is elsewhere. A good game shows the door before it gives you a reason to look for the key.'),
       x('Balrog kohdataan viidessä osassa. Vanha tarina toimii, koska vihollinen saa aikaa kasvaa pelaajan mielessä.', 'The Balrog is met in five parts. The old story works because the enemy gets time to grow in the player’s mind.') ] },
   webshop: {
     loiste: [
-      x('Täydellinen kauppa: maksu toimii, haku toimii, eikä mitään tarvitse palauttaa, koska mitään ei myydä.', 'The perfect shop: payment works, search works and nothing needs returning, because nothing is sold.'),
-      x('Haku ymmärtää tarkoituksen. Kirjoitin ”jotain kivaa”, ja se katsoi minua pitkään.', 'The search understands intent. I typed “something nice” and it looked at me for a long time.'),
-      x('Hyllyt odottavat. Ehdotan tuotteeksi ylimääräisiä haalarinnappeja. Kysyntä on tasaista ja kilpailu vähäistä.', 'The shelves are waiting. I suggest selling spare overall buttons. Demand is steady and competition low.'),
-      x('Ostoskorini on tyhjä, mutta se on erittäin hyvin toteutettu tyhjyys.', 'My shopping basket is empty, but it is a very well-implemented emptiness.'),
-      x('Kirjautuminen toimii, joten voit luoda tilin ja nähdä kaikki tilauksesi. Lista on lyhyt.', 'Signing in works, so you can create an account and see all your orders. The list is short.') ],
+      x('Hyllyt täyttyivät: 24 tuotetta, ja muki leijuu keskellä huonetta. Olen odottanut tätä kesäkuusta.', 'The shelves filled up: 24 products, and a mug floats in the middle of the room. I have waited for this since June.'),
+      x('Aurinko kulkee kaupassa oikean kellon mukaan. Kolmelta yöllä ostoskorini näytti surullisemmalta kuin minä.', 'The sun in the shop follows the real clock. At three in the morning my cart looked sadder than I did.'),
+      x('Haku ymmärtää sanat ”lahja alle 50 €”. Se on myös tarkka kuvaus minusta syntymäpäivänäni.', 'The search understands “gift under €50”. That is also an accurate description of me on my birthday.'),
+      x('Maksoin testikortilla, ja tilaus vahvistettiin. Mitään ei tule, mutta tilaushistoria näyttää siltä kuin olisin varakas.', 'I paid with the test card, and the order was confirmed. Nothing will come, but my order history makes me look wealthy.'),
+      x('Mukin nimi on Usva. Minulla on kotona muki, jonka nimi on Se toinen.', 'The mug is called Usva, Mist. At home I have a mug called The Other One.') ],
     hionta: [
-      x('Semanttinen haku muuttaa tuotetekstin lukujonoksi ja etsii lähimmät. ”Talvikengät” löytää silloin saappaat, vaikka sana puuttuu.', 'Semantic search turns a product text into a list of numbers and finds the nearest. “Winter shoes” then finds boots without the word.'),
-      x('Maksu on Stripellä ja kirjautuminen NextAuthilla. Ne ovat kaksi kohtaa, joita ei kannata kirjoittaa itse.', 'Payment is on Stripe and login on NextAuth. Those are the two parts you should not write yourself.'),
-      x('README on yhä kehyksen oletuspohja. Pohja näyttää hyvältä koodissa, mutta kukaan ei löydä käyttöohjetta.', 'The README is still the framework’s default. The base looks good in code, but nobody will find the instructions.'),
-      x('Maksun tila kannattaa lukea Stripen webhookista eikä selaimen paluuosoitteesta. Asiakas voi sulkea välilehden, mutta raha liikkuu silti.', 'Read the payment status from Stripe’s webhook, not from the browser’s return address. A customer can close the tab, but the money still moves.'),
-      x('Kaupan testit aloittaisin yhdestä polusta: hae, lisää koriin, maksa. Jos se on vihreä, muu on viimeistelyä.', 'I would start a shop’s tests with one path: search, add to basket, pay. If that is green, the rest is polish.') ],
+      x('3D kevenee hitaalla laitteella ja vaihtuu kuvaan, jos se ei toimi lainkaan. Kaupassa tuotteen pitää näkyä aina.', 'The 3D gets lighter on a slow device and turns into an image if it does not work at all. In a shop the product must always be visible.'),
+      x('Testimaksu ei kysy eikä lähetä korttitietoja. Demossa paras tietoturva on tieto, jota ei koskaan pyydetä.', 'The test payment neither asks for nor sends card details. In a demo the best security is data you never request.'),
+      x('Maksun tila kannattaa lukea Stripen webhookista eikä selaimen paluuosoitteesta. Asiakas voi sulkea välilehden, mutta raha liikkuu silti.', 'Read the payment status from Stripe’s webhook, not from the browser’s return address. The customer may close the tab, but the money still moves.'),
+      x('Prisma, Supabase ja semanttinen haku odottavat kansioissaan, eikä demo käytä niitä. README sanoo sen, joten kukaan ei etsi vikaa väärästä paikasta.', 'Prisma, Supabase and semantic search wait in their folders, and the demo does not use them. The README says so, so nobody looks for a bug in the wrong place.'),
+      x('Sama kellonaika ohjaa sekä 3D-valoja että sivun värejä. Yksi lähde ja kaksi näkymää, jotka eivät voi olla eri mieltä.', 'The same time of day drives both the 3D lights and the page colours. One source and two views that cannot disagree.') ],
     kirkkaus: [
-      x('Kauppapohja on vastaus ilman kysymystä. Joku tarvitsee tätä, mutta hän ei vielä tiedä, että se on olemassa.', 'A shop template is an answer without a question. Someone needs this, but does not yet know it exists.'),
-      x('Haku, joka ymmärtää tarkoituksen, voi myös ohjata sitä. Kauppias päättää, kumpi on tärkeämpää.', 'A search that understands intent can also steer it. The shopkeeper decides which matters more.'),
-      x('Hyvä pohja säästää viikkoja, mutta vasta ensimmäinen oikea tuote kertoo, mitkä valinnat olivat turhia.', 'A good base saves weeks, but only the first real product tells which choices were needless.'),
-      x('Verkkokaupassa kukaan ei tervehdi. Ehkä siksi hyvä haku tuntuu ystävälliseltä.', 'Nobody greets you in an online shop. Perhaps that is why a good search feels friendly.'),
-      x('Mitä tässä kaupassa pitäisi myydä, jotta sen puuttuminen huomattaisiin? Siitä kysymyksestä tuote alkaa.', 'What would this shop have to sell for anyone to miss it? A product starts from that question.') ] },
+      x('Tuotteet seisovat samassa valossa eivätkä laatikoissa vierekkäin. Esinettä katsoo toisin, kun sillä on varjo.', 'The products stand in the same light instead of boxes side by side. You look at a thing differently when it has a shadow.'),
+      x('Kauppa, jossa mitään ei veloiteta, on lähellä museota. Siellä saa ihastua ilman seurauksia.', 'A shop where nothing is charged is close to a museum. You may fall in love there without consequences.'),
+      x('Verkkokaupassa kukaan ei tervehdi. Ehkä siksi hyvä haku tuntuu ystävälliseltä.', 'Nobody greets you in a web shop. Perhaps that is why good search feels friendly.'),
+      x('Pohja odotti puoli vuotta jotakin myytävää, ja sitten tuli muki. Arkinen esine teki siitä kaupan.', 'The template waited half a year for something to sell, and then came a mug. An everyday object made it a shop.'),
+      x('Selaimessa laskettuun summaan ei saa luottaa, sanoo ohje. Luottamuksesta puhutaan harvoin kaupassa noin suoraan.', 'A sum computed in the browser must not be trusted, says the guide. Trust is rarely discussed so openly in a shop.') ] },
   vaihtokaupat: {
     loiste: [
       x('Kauppa ilman rahaa. Kuulostaa opiskelijabudjetilta, mutta on ihan oikea palvelu.', 'Trading without money. Sounds like a student budget but is an actual service.'),
@@ -390,22 +390,22 @@ export const COMMENTS: Record<string, Comments> = {
       x('Mitä jää käteen, kun peli loppuu? Tässä kuvio, joka jatkuu hetken silmäluomien alla.', 'What stays with you when the game ends? Here it is a pattern that goes on for a moment behind your eyelids.') ] },
   'nlp-ai': {
     loiste: [
-      x('Kahdeksan terapeuttia. Freud kysyi äidistä, Rogers nyökkäsi ja Jung näki unta koko istunnon.', 'Eight therapists. Freud asked about mother, Rogers nodded and Jung dreamed through the whole session.'),
-      x('Demotilassa vastaukset ovat valmiita. Niin olivat isänikin: ”Mene ulos.”', 'In demo mode the answers are ready-made. So were my father’s: “Go outside.”'),
-      x('Puheentunnistus kuulee, mitä sanot. Kahdeksas persoona kuulee, mitä jätit sanomatta. Se on vähän pelottava.', 'Speech recognition hears what you say. The eighth persona hears what you left out. It is slightly scary.'),
-      x('Terapia-ajan sai heti eikä puolen vuoden päästä. Epäilin huijausta.', 'I got a therapy slot right away instead of in six months. I suspected a scam.'),
-      x('Istunto päättyy, kun suljet välilehden. Freudilla olisi ollut siitäkin mielipide.', 'The session ends when you close the tab. Freud would have had an opinion about that too.') ],
+      x('Terapeutit ovat nyt tarotkortteja. Valitsin Kuun, ja Freud kysyi heti, miksi en valinnut Aurinkoa.', 'The therapists are now tarot cards. I picked the Moon, and Freud asked at once why I had not picked the Sun.'),
+      x('Narri on Kalle, kotipsykiatri 80-luvulta, ja hän teitittelee. Noin kohteliaasti minulle on puhunut viimeksi pankinjohtaja.', 'The Fool is Kalle, a home psychiatrist from the 80s, and he is very formal. The last one to address me so politely was a bank manager.'),
+      x('Kuolema ja Hirtetty mies jätettiin pakasta pois. Kumpikaan ei ole tunnettu hyvänä kuuntelijana.', 'Death and the Hanged Man were left out of the deck. Neither is known as a good listener.'),
+      x('Terapia-ajan sai heti eikä puolen vuoden päästä. Epäilin huijausta.', 'I got a therapy appointment at once, not in six months. I suspected a scam.'),
+      x('Lopuksi saa kolme korttia mukaan. Hammaslääkäriltä olen saanut vain tarran.', 'At the end you get three cards to take with you. All I ever got from the dentist was a sticker.') ],
     hionta: [
-      x('API-avain tallentuu vain omaan selaimeesi. Hyvä ratkaisu staattiselle sivulle: palvelinta, josta avain voisi vuotaa, ei ole.', 'The API key is stored only in your own browser. A good choice for a static site: there is no server to leak it.'),
-      x('Persoona on pohjimmiltaan pitkä ohje mallille. Kahdeksan erilaista ohjetta samalla rajapinnalla tekee kahdeksan sovellusta.', 'A persona is basically a long instruction to the model. Eight instructions on one API make eight apps.'),
-      x('Puheentunnistus toimii Chromessa ja Edgessä. Muissa selaimissa on hyvä, että kirjoittaminenkin käy.', 'Speech recognition works in Chrome and Edge. In other browsers it is good that typing works too.'),
-      x('Mallit tulevat OpenRouterin kautta, joten mallin voi vaihtaa muuttamatta muuta koodia. Yksi rajapinta, monta ääntä.', 'The models come through OpenRouter, so one can be swapped without touching the rest of the code. One interface, many voices.'),
-      x('Demotila toimii ilman avainta. Jokaisessa tekoälysovelluksessa pitäisi olla sellainen, jotta kävijä näkee edes ajatuksen.', 'The demo mode works without a key. Every AI app should have one, so that a visitor sees at least the idea.') ],
+      x('Oletuksena vastaa pieni ohjelma laitteella, ilman avainta ja ilman verkkoa. Tekoäly on lisäosa eikä edellytys.', 'By default a small program answers on the device, with no key and no network. The AI is an add-on, not a requirement.'),
+      x('Kriisintunnistus mitattiin myös lauseilla, joita sääntöjä tehdessä ei käytetty: 30 hätäviestistä löytyi 11. Luku on heikko, ja siksi on tärkeää, että se on kirjattu.', 'Crisis detection was also measured with sentences not used in making the rules: 11 of 30 distress messages were found. The figure is poor, and that is why it matters that it is written down.'),
+      x('Turhat hälytykset putosivat 13:sta yhteen. Testi kaatuu, jos tulos heikkenee, joten parannus ei hiivu huomaamatta.', 'False alarms fell from 13 to one. A test fails if the result gets worse, so the improvement cannot fade unnoticed.'),
+      x('Riippuvuuksia ja käännösvaihetta ei ole, ja korttien kuvitus on koodilla piirrettyä SVG:tä. Kerran ladattu sovellus toimii myös ilman verkkoa.', 'There are no dependencies and no build step, and the card art is SVG drawn by code. Once loaded, the app also works offline.'),
+      x('Kallen alkuperäiset kysymykset on lukittu testillä sanasta sanaan. Harva teksti saa yhtä hyvän suojan.', 'Kalle’s original questions are locked word for word by a test. Few texts get protection this good.') ],
     kirkkaus: [
-      x('Kone ei väsy kuuntelemaan, mutta se ei myöskään huolestu. Juuri huoli erottaa terapeutin seinästä.', 'A machine never tires of listening, but it never worries either. Worry is what separates a therapist from a wall.'),
-      x('Raja pitää kirjoittaa isolla: tämä ei korvaa ihmistä, ja kriisissä soitetaan ihmiselle.', 'The limit must be written large: this does not replace a person, and in a crisis you call a person.'),
-      x('Kahdeksan koulukuntaa on yhtä mieltä vain siitä, että keskustelu auttaa. Ehkä se riittää lähtökohdaksi.', 'Eight schools of thought agree only that talking helps. Perhaps that is enough of a start.'),
-      x('Kone muistaa sanasi sanasta sanaan ja ymmärtää ne joka kerta alusta. Ihminen tekee toisin päin.', 'A machine remembers your words exactly and understands them from scratch each time. A human does it the other way round.'),
+      x('Kone ei väsy kuuntelemaan, mutta se ei myöskään huolestu. Juuri huoli erottaa terapeutin seinästä.', 'A machine never tires of listening, but it never worries either. Worry is exactly what separates a therapist from a wall.'),
+      x('Kriisiapu on nyt punaisena nappina sivun ylälaidassa. Raja ihmisen ja koneen välillä näkyy ennen ensimmäistä sanaa.', 'Crisis help is now a red button at the top of the page. The line between human and machine shows before the first word.'),
+      x('Kotipolku on pakka ihmiselle, jonka muisti on hauras. Siinä mikään ei testaa muistia, ja se on hoivaa pienimmässä muodossaan.', 'Kotipolku is a deck for someone whose memory is fragile. Nothing in it tests memory, and that is care in its smallest form.'),
+      x('Kortti ei ennusta mitään, se vain antaa kuvan, josta aloittaa. Moni keskustelu tarvitsee juuri sen verran apua.', 'A card predicts nothing; it only gives a picture to start from. Many conversations need exactly that much help.'),
       x('Puhuminen auttaa, vaikka kukaan ei vastaisi viisaasti. Mitä se kertoo vastauksista?', 'Talking helps even if nobody answers wisely. What does that say about answers?') ] },
   'ai-pasianssi': {
     loiste: [
@@ -434,13 +434,13 @@ export const COMMENTS: Record<string, Comments> = {
       x('README ilmoittaa projektin tietoisuuden tason. Minulla se kenttä on tyhjä ennen aamukahvia.', 'The README states the project’s level of consciousness. Mine is an empty field before morning coffee.'),
       x('Nimestä puuttuu yksi t-kirjain. Muinaiset jumalat söivät sen.', 'One letter t is missing from the name. The ancient gods ate it.') ],
     hionta: [
-      x('Mukana on jo sijainti ja kartta, mutta ei yhtään testiä. Eldritchissä testitiedostoja on satoja, eikä se ole sattumaa.', 'Location and map are already here, but not a single test. Eldritch has hundreds of test files, and that is no accident.'),
+      x('Karttamerkit jumittuivat kulmaan, koska animaatio ja kartta siirsivät samaa ominaisuutta. Korjaus odottaa omassa haarassaan, joten pelaaja ei näe sitä vielä.', 'Map markers got stuck in the corner because the animation and the map moved the same property. The fix waits on its own branch, so players do not see it yet.'),
       x('Kartta, sijainti ja karttamerkit ovat kukin omassa tiedostossaan. Rakenne oli kunnossa jo luonnoksessa.', 'Map, location and map markers each have their own file. The structure was already sound in the sketch.'),
       x('Puhelimen sijainti heittää helposti kymmeniä metrejä. Jokainen GPS-peli on ensin kohinansuodatin ja vasta sitten peli.', 'A phone’s location is easily off by tens of metres. Every GPS game is first a noise filter and only then a game.'),
       x('Projektin tiedoissa on kentät myös vaikutukselle ja tarkoitukselle. Koneluettava otsake on hyvä tapa, vaikka arvot olisivat runoutta.', 'The project’s metadata has fields for impact and purpose too. A machine-readable header is a good habit even when the values are poetry.'),
       x('Seuraajassa kartta vaihtui heksoihin ja säännöt eristettiin omaan pakettiin. Juuri ne kaksi asiaa tästä puuttuivat.', 'In the successor the map moved to hexes and the rules got a package of their own. Those are the two things this one lacked.') ],
     kirkkaus: [
-      x('Luonnos, josta idea jäi eloon ja koodi ei. Useimmat hyvät asiat syntyvät juuri näin.', 'A sketch whose idea survived and whose code did not. Most good things are born exactly like this.'),
+      x('Yli vuoden hiljaisuuden jälkeen luonnokseen palattiin jouluaattona. Vanhaan kirjeeseen voi vastata myöhäänkin.', 'After more than a year of silence, someone returned to the sketch on Christmas Eve. An old letter can be answered late.'),
       x('Tuttu kadunkulma muuttuu oudoksi, kun joku kertoo siitä tarinan. Siihen ei tarvita grafiikkaa.', 'A familiar street corner turns strange when someone tells a story about it. No graphics needed.'),
       x('Kannattaa säilyttää vanhat repot. Ne ovat ainoa todiste siitä, että tekijä on muuttanut mieltään.', 'Old repos are worth keeping. They are the only proof that a maker has changed their mind.'),
       x('Kävelijä kerää täällä tietoisuutta ja seuraajassa alueita. Kiinnostavaa, kumpi jäi eloon.', 'Here the walker gathers consciousness, in the successor territory. Interesting, which of the two survived.'),
@@ -468,19 +468,19 @@ export const COMMENTS: Record<string, Comments> = {
     loiste: [
       x('Lupaukset ja toteumat vierekkäin. Vähän kuin uudenvuodenlupaukset, mutta asetuksella.', 'Promises and results side by side. A bit like New Year’s resolutions, but with legislation.'),
       x('Infografiikka on ainoa muoto, jossa budjettiriihi näyttää iloiselta.', 'An infographic is the only form in which a budget session looks cheerful.'),
-      x('Sivulla voi kysyä analyytikolta. Se ei vastaa, joten sillä on selvästi poliittinen koulutus.', 'You can ask the page’s analyst. It does not answer, so it has clearly had media training.'),
-      x('Kolme lupausta piti. Ne on varmaan kehystetty eduskunnan käytävälle.', 'Three promises were kept. They must be framed in a corridor of the parliament.'),
+      x('Hallitus sai joulutodistuksen, ja keskiarvo on 6,3. Minun todistuksessani luki vain ”osallistuu”.', 'The government got a Christmas report card with an average of 6.3. Mine only said “takes part”.'),
+      x('Neljä lupausta 25:stä toteutui kokonaan. Ne on varmaan kehystetty eduskunnan käytävälle.', 'Four promises out of 25 were kept in full. They are probably framed in a corridor of Parliament.'),
       x('Rivejä voi suodattaa hallituksen mukaan. Kokeile ensin omaa suosikkiasi, niin tiedät, miltä nöyryys tuntuu.', 'You can filter by government. Try your favourite first and you will know what humility feels like.') ],
     hionta: [
-      x('Koko projekti on yksi HTML-tiedosto. Vain Kysy analyytikolta ei toimi: kutsusta puuttuu API-avain, eikä avainta saa laittaa sivulle.', 'The whole project is one HTML file. Only Ask the analyst fails: the call lacks an API key, and a key must not be put on a page.'),
-      x('Lähteet on nimetty, mutta linkkejä niihin ei ole. Yhdellä linkillä väitettä kohden kaiken voisi tarkistaa itse.', 'The sources are named, but there are no links to them. With one link per claim you could check everything yourself.'),
-      x('Data ja kuva ovat samassa tiedostossa. Erillinen JSON tekisi päivittämisestä turvallisempaa.', 'Data and picture live in the same file. A separate JSON would make updating safer.'),
-      x('Aineistossa on 25 päätöstä vuosilta 2003–2025, ja jokaisella on tila. Tila on yksi sana, joten sen perusteen pitäisi olla kirjoitettu viereen.', 'The data has 25 decisions from 2003 to 2025, each with a status. The status is one word, so its reason should be written next to it.'),
-      x('Lupausprosentti lasketaan pienestä joukosta. Yksi päätös siirtää sitä neljä prosenttiyksikköä, ja se kannattaisi kertoa lukijalle.', 'The promise percentage comes from a small set. One decision moves it by four points, and the reader should be told.') ],
+      x('Sisältö on JSON-tiedostoissa, ja lukumäärät ja keskiarvo lasketaan niistä. Käsin päivitetty summa on lopulta aina väärä.', 'The content is in JSON files, and the counts and the average are computed from them. A sum updated by hand always ends up wrong.'),
+      x('Jokaisella väitteellä on linkki lähteeseen. Jos lähteestä on luettu vain tiivistelmä, datassa on siitä merkintä, ja sellaisia on vielä 28.', 'Every claim links to its source. If only a summary of the source has been read, the data marks it, and 28 such marks remain.'),
+      x('Tulos arvioidaan hallituksen omaa tavoitetta vasten eikä arvioijan. Se on ainoa mitta, jonka lukija voi tarkistaa.', 'The outcome is judged against the government’s own goal, not the judge’s. It is the only measure a reader can check.'),
+      x('Näytön vahvuus on oma kenttänsä: vahva, kohtalainen tai heikko. Epävarmuus kuuluu dataan eikä alaviitteeseen.', 'The strength of evidence has its own field: strong, moderate or weak. Uncertainty belongs in the data, not in a footnote.'),
+      x('Yksi päätös 25:stä on neljä prosenttiyksikköä. Näin pienessä aineistossa yksi ruutu kertoo enemmän kuin keskiarvo.', 'One decision out of 25 is four percentage points. In a set this small, a single square tells more than the average.') ],
     kirkkaus: [
       x('Kuka päättää, milloin lupaus on täytetty? Mittarin valinta on politiikkaa, vaikka grafiikka näyttää neutraalilta.', 'Who decides when a promise is kept? Choosing the measure is politics, even when the graphic looks neutral.'),
       x('Muistaminen on kansalaisen hiljaisin valta. Tämä sivu muistaa puolestasi.', 'Remembering is a citizen’s quietest power. This page remembers for you.'),
-      x('Neljännesvuosisata lupauksia samalla sivulla. Hallitukset vaihtuvat, mutta tapa seurata lupauksia voisi jäädä.', 'A quarter of a century of promises on one page. Governments change, but the habit of tracking promises could stay.'),
+      x('Mielipide on omassa kentässään, erillään siitä, mitä tapahtui. Keskustelu muuttuisi paljon, jos ihmisetkin puhuisivat niin.', 'Opinion has a field of its own, apart from what happened. Conversation would change a lot if people talked that way too.'),
       x('Osittain toteutunut on arvosanoista kiinnostavin. Siinä joku yritti ja jokin tuli vastaan.', 'Partly kept is the most interesting grade. Someone tried, and something got in the way.'),
       x('Mitä luvattiin niille, jotka eivät äänestäneet? Sitä saraketta ei ole missään.', 'What was promised to those who did not vote? No table has that column.') ] },
   resonance: {
@@ -525,21 +525,21 @@ export const COMMENTS: Record<string, Comments> = {
     loiste: [
       x('Suomi simulaattorina. Laitoin kaikki säätimet nollaan, ja siitä tuli helmikuu.', 'Finland as a simulator. I set every slider to zero and got February.'),
       x('Väestöpyramidi on nykyään enemmän väestöpäärynä. Hedelmä se on silti.', 'The population pyramid is more of a population pear these days. Still a fruit, though.'),
-      x('Yritin tasapainottaa budjetin. Kaksi vuosisataa myöhemmin se on yhä käsittelyssä.', 'I tried to balance the budget. Two centuries later it is still being processed.'),
+      x('Johdin Suomea ja nostin eläkeikää. Vaalit tulivat neljän vuoden päästä, ja kiitos oli lyhyt.', 'I led Finland and raised the retirement age. The election came four years later, and the thanks were brief.'),
       x('Aikajana alkaa vuodesta 1800. Silloinkin joku kysyi, milloin remontti valmistuu.', 'The timeline starts in 1800. Even then someone was asking when the roadworks would be finished.'),
-      x('Nostin tuloveron tappiin, ja kansa muuttui hyvin hiljaiseksi. Paitsi että se oli hiljainen jo valmiiksi.', 'I pushed income tax to the limit and the people went very quiet. Then again, they were quiet to begin with.') ],
+      x('Seurasin yhtä pistettä koko sen elämän ajan. Se ei tiennyt, että joku katsoi, ja silti se käyttäytyi oikein hyvin.', 'I followed one dot for its whole life. It did not know anyone was watching, and still it behaved very well.') ],
     hionta: [
-      x('Väestö jaetaan lapsiin, tulotasoihin ja eläkeläisiin, ja valtion kassa reagoi niihin. Kaksi mallia, jotka vetävät toisiaan.', 'The population is split into children, income levels and pensioners, and the state treasury reacts to them. Two models pulling at each other.'),
-      x('Mallin oletuksia ei ole kirjattu. Ne ovat simulaation tärkein osa, koska tulos on aina niiden näköinen.', 'The model’s assumptions are not written down. They are the key part of a simulation, because the result always looks like them.'),
-      x('Hyvä testi olisi palauttaa historia: osuuko malli vuoden 1950 väkilukuun, jos se aloittaa vuodesta 1900?', 'A good test would be to replay history: starting from 1900, does the model hit the population of 1950?'),
-      x('Yhdessä tilassa jokainen hahmo edustaa sataa ihmistä. Mittakaava on hyvä kompromissi: tarpeeksi tarkka, eikä selain hyydy.', 'In one mode each figure stands for a hundred people. The scale is a good compromise: accurate enough, and the browser does not choke.'),
+      x('Testit vertaavat väkilukua tilastoon joka vuosi 1800–2024. Toinen testi varmistaa, ettei kukaan asu järvessä.', 'Tests compare the population with the statistics for every year from 1800 to 2024. Another test makes sure nobody lives in a lake.'),
+      x('Oletukset on nyt kirjattu: mikä osa ohjataan tilastolla ja mikä syntyy mallista. Tulosta voi siis epäillä oikeasta kohdasta.', 'The assumptions are now written down: what is steered by statistics and what comes from the model. So you can doubt the result in the right place.'),
+      x('Sama siemenluku antaa saman historian. Ilman sitä kahden vaihtoehdon vertailu olisi vain kahden sattuman vertailua.', 'The same seed gives the same history. Without it, comparing two alternatives would only be comparing two coincidences.'),
+      x('Yksi piste on sata ihmistä, joten nyky-Suomi on noin 56 000 pistettä. Näytönohjain piirtää ne, ja varalla on tavallinen piirtopinta.', 'One dot is a hundred people, so present-day Finland is about 56,000 dots. The graphics card draws them, with a plain canvas in reserve.'),
       x('Tilastoarviot ovat omassa JSON-tiedostossaan. Luvut voi päivittää koskematta malliin, ja vanhan version voi aina verrata uuteen.', 'The statistical estimates are in a JSON file of their own. You can update the numbers without touching the model and always compare old with new.') ],
     kirkkaus: [
       x('Tilastossa jokainen piste oli joku. Simulaatio on hyvä renki, jos sen muistaa.', 'In statistics every point was somebody. A simulation is a good servant if you remember that.'),
       x('Säätimet antavat vallan tunteen, jota yhdelläkään hallituksella ei ole ollut. Oppi on siinä, miten vähän ne auttavat.', 'Sliders give a sense of power no government has ever had. The lesson is how little they help.'),
       x('Mitä tästä mallista puuttuu? Kaikki, mitä ei voi laskea: luottamus, häpeä ja sauna.', 'What is missing from this model? Everything you cannot count: trust, shame and the sauna.'),
-      x('Kahdessasadassa vuodessa ehtii vaihtua valtio, valuutta ja käsitys siitä, kuka lasketaan. Viimeinen on tärkein.', 'In two hundred years the state, the currency and the idea of who counts all change. The last matters most.'),
-      x('Tukisäädin on yksi viiva ruudulla ja jonkun koko kuukausi. Etäisyys on simulaation vahvuus ja vaara.', 'The benefits slider is one line on a screen and someone’s whole month. Distance is a simulation’s strength and its danger.') ] },
+      x('Vuoden 1939 voi valita toisin, ja todellinen historia kulkee vieressä vertailuna. Se ei lohduta, mutta se näyttää, kuinka kapeita hetket olivat.', 'You can choose 1939 differently, and real history runs alongside for comparison. It does not comfort, but it shows how narrow the moments were.'),
+      x('Sodan aikana pisteet siirtyvät rajalle, ja osa ei palaa. Kartta sanoo sen hiljempaa kuin mikään luku.', 'During the war dots move to the border, and some do not return. The map says it more quietly than any number.') ] },
   'factory-ultra': {
     loiste: [
       x('Tehdaspohja, jossa tekoälyt tekevät töitä vuoroissa. Pilli puuttuu, mutta kahvitauko on dokumentoitu.', 'A factory template where AIs work in shifts. There is no whistle, but the coffee break is documented.'),
@@ -588,7 +588,7 @@ export const COMMENTS: Record<string, Comments> = {
     hionta: [
       x('Tekstit muutetaan vektoreiksi ja tallennetaan Chromaan, josta haetaan kysymystä lähimmät palat. Malli vastaa niiden pohjalta.', 'Texts become vectors stored in Chroma, and the pieces nearest to the question are fetched. The model answers from those.'),
       x('Haun laatu ratkaisee enemmän kuin mallin koko. Väärästä palasta ei synny oikeaa vastausta.', 'Retrieval quality matters more than model size. No right answer comes from the wrong piece.'),
-      x('Avainta ei tarvita: ilman sitä demo vastaa valmiilla vastauksilla. Julkinen versio puuttuu silti, vaikka este on pieni.', 'No key is needed: without one the demo falls back to ready-made answers. There is still no public version, though the hurdle is small.'),
+      x('Avainta ei tarvita: ilman sitä demo vastaa valmiilla vastauksilla. Oikeasti selaimessa toimiva versio aiheesta on nyt RAG-leikkikentässä.', 'No key is needed: without one the demo gives prepared answers. A version of the idea that really runs in the browser is now in the RAG playground.'),
       x('Vaiheet näytetään yksi kerrallaan: kysymys, haku, osumat ja vastaus. Samaa näkymää kaipaisi moni tuotantojärjestelmä vianetsintään.', 'The steps are shown one at a time: question, search, matches and answer. Many production systems could use the same view for debugging.'),
       x('Palan pituus on säädöistä tärkein. Liian lyhyt kadottaa yhteyden, ja liian pitkä hukuttaa vastauksen.', 'Chunk length is the setting that matters most. Too short loses the context, too long drowns the answer.') ],
     kirkkaus: [
@@ -679,19 +679,19 @@ export const COMMENTS: Record<string, Comments> = {
       x('Kysyin Muistilta, missä avaimeni ovat. Se ei löytänyt hetkeä, mutta tiesi, mitä Mika pyysi.', 'I asked Muisti where my keys are. It could not find the moment, but it knew what Mika had asked for.'),
       x('Vuonna 2030 ikkunoita ei enää ole. Siivouspäivä lyhenee saman tien.', 'In 2030 there are no windows any more. Cleaning day just got shorter.'),
       x('Siksak kumoaa edellisen teon. Elämään sama ele on luvassa ehkä vuonna 2031.', 'A zigzag undoes the last thing you did. For the rest of life the gesture may arrive in 2031.'),
-      x('Tulevaisuuden seinänäyttö tietää etäisyytesi, valon ja melun. Silti sen tärkein viesti on, että pyykit ovat koneessa.', 'The wall display of the future knows your distance, the light and the noise. Its most important message is still that the laundry is in the machine.') ],
+      x('Toimivassa työtilassa on pasianssi ja miinaharava. Vuosi 2030 on siis kuin 1995, mutta kauniimpi.', 'The working desktop has solitaire and minesweeper. So 2030 is like 1995, only prettier.') ],
     hionta: [
       x('Eleet tunnistaa laskukaava, ei tekoäly. Viivan käännökset lasketaan yhteen: yli 250 astetta ja päät lähekkäin tarkoittaa ympyrää.', 'A formula recognises the gestures, not AI. The turns of the line are added up: over 250 degrees with the ends close together means a circle.'),
       x('Jokainen konsepti ladataan vasta, kun sen avaa. Etusivulla ei ole vielä lainkaan Three.js:ää.', 'Each concept loads only when you open it. The front page has no Three.js at all yet.'),
       x('Puhelimessa valoa taittava lasi vaihtuu pelkkään läpikuultavaan pintaan. Näyttää lähes samalta, ja akku kiittää.', 'On a phone the light-bending glass is swapped for a plain translucent surface. It looks almost the same, and the battery is grateful.'),
-      x('Fontit ovat mukana paketissa, eikä sivu hae mitään ulkoisista palveluista. Agentit ja anturit ovat simulaatioita.', 'The fonts are in the bundle, and the page fetches nothing from outside services. The agents and sensors are simulations.'),
-      x('Jokainen konsepti on oma pakettinsa, ja yhteiset osat, kuten lasipaneeli, ladataan vain kerran. Ensimmäisen demon jälkeen seuraavat aukeavat siksi nopeammin.', 'Each concept is a bundle of its own, and shared parts such as the glass panel load only once. That is why the next demos open faster after the first one.') ],
+      x('API-avain lähtee selaimesta vain Anthropicille ja säilyy oletuksena välilehden ajan. Ohje neuvoo silti käyttämään avainta, jolla on pieni kulukatto.', 'The API key leaves the browser only for Anthropic and by default lasts as long as the tab. The guide still advises a key with a small spending limit.'),
+      x('Työtilan säännöt, laskin, eleet ja auringon korkeus ovat puhtaita funktioita, ja niillä on testit. Näkymä saa olla villi, kun logiikka on tylsää.', 'The desktop’s rules, calculator, gestures and sun height are pure functions, and they have tests. The view may be wild when the logic is boring.') ],
     kirkkaus: [
       x('Seitsemän vastausta samaan kysymykseen: mitä jää jäljelle, kun ikkunat ja valikot otetaan pois? Ehkä huomio.', 'Seven answers to one question: what is left when windows and menus are taken away? Attention, perhaps.'),
       x('Ympäristö kertoo, miksi näyttö näyttää siltä kuin näyttää. Laite, joka mukautuu perustelematta, olisi vain arvaamaton.', 'Ympäristö explains why the display looks the way it does. A device that adapts without giving reasons would only be unpredictable.'),
       x('Piirretty ele on kaunis, kunnes käsi vapisee. Onneksi samat teot löytyvät yhä napeista.', 'A drawn gesture is beautiful until the hand trembles. Luckily the same actions are still there as buttons.'),
-      x('Sisältö on esimerkkiä, joten kukaan ei ole vielä tehnyt täällä oikeaa työpäivää. Kumpi väsyttää enemmän, valikko vai kiertorata?', 'The content is an example, so nobody has done a real working day here yet. Which is more tiring, a menu or an orbit?'),
-      x('Repossa on valmis tulos mutta ei lähdekoodia. Tulevaisuuden voi nähdä, mutta sen rakentamista ei voi vielä oppia.', 'The repo has the finished result but not the source code. You can see the future, but you cannot learn how it was built yet.') ] },
+      x('Agentti kysyy sinulta, kun päätös on sinun. Vaikeinta on tietää, mitkä päätökset haluaa pitää itsellään.', 'The agent asks you when the decision is yours. The hardest part is knowing which decisions you want to keep.'),
+      x('Työtilassa jokainen teko on hetki, johon voi palata. Kumoaminen on koneen tapa antaa anteeksi.', 'In the desktop every action is a moment you can return to. Undo is a machine’s way of forgiving.') ] },
   angelicwaves: {
     loiste: [
       x('Hyräilin 432 hertsiä. Sovellus sanoi ”Grounding”, naapuri sanoi ”hiljaa”.', 'I hummed 432 hertz. The app said “Grounding”, the neighbour said “quiet”.'),
@@ -711,6 +711,101 @@ export const COMMENTS: Record<string, Comments> = {
       x('Sovellus ei arvioi, laulatko hyvin. Se kertoo, missä olet ja kumpaan suuntaan liikkua. Harva opettaja malttaa pysyä siinä.', 'The app does not judge whether you sing well. It tells you where you are and which way to move. Few teachers manage to stop there.'),
       x('Sävel lasketaan mukaan, kun sitä pitää puoli sekuntia. Kuinka moni ajatus saa sinulta yhtä kauan?', 'A tone counts once you hold it for half a second. How many of your thoughts get that long?'),
       x('Projekti poistettiin portfoliosta kesällä ja palasi jouluna uudelleen tehtynä. Joskus luopuminen on korjaamisen ensimmäinen vaihe.', 'The project was removed from the portfolio in summer and came back at Christmas, made anew. Sometimes letting go is the first step of repairing.') ] },
+  'toisen-nahoissa': {
+    loiste: [
+      x('Valitsin koiran. Se tietää jokaisen salaisuuden, eikä kukaan kysy siltä mitään. Unelmatyö.', 'I chose the dog. It knows every secret and nobody asks it anything. A dream job.'),
+      x('Vauvan maailma on puoli metriä korkea. Sieltä löytyi kaikki, mitä minulta on kadonnut vuodesta 2009.', 'The baby’s world is half a metre high. That is where I found everything I have lost since 2009.'),
+      x('Palaverissa pysytään hereillä räpäyttämällä silmiä välilyönnillä. Harjoittelin tätä vuosia ennen kuin siitä tehtiin peli.', 'In the meeting you stay awake by blinking with the space bar. I practised this for years before anyone made it a game.'),
+      x('Kolmas avaamaton kirje on häätö. Siksi avaan kaikki kirjeet, paitsi ne, joissa on ikkuna.', 'The third unopened letter is an eviction. That is why I open every letter, except the ones with a window.'),
+      x('Jouluun pääsee yhdellä napilla. Oikeasti siihen menee vuosi ja kolme palaveria pikkujouluista.', 'One button takes you to Christmas. In real life it takes a year and three meetings about the office party.') ],
+    hionta: [
+      x('Noin puolitoista megatavua koodia ilman käännösvaihetta ja ilman testejä. Ensimmäisestä kannattaa pitää kiinni, toisesta ei.', 'About one and a half megabytes of code with no build step and no tests. The first is worth keeping, the second is not.'),
+      x('Jokaisella on oma käsityksensä jokaisesta, eikä se ole sama molempiin suuntiin. Tietorakenteena se on taulukko, jossa rivi katsoo ja sarake on katsottavana.', 'Everyone has their own view of everyone, and it is not the same in both directions. As a data structure it is a table where the row looks and the column is looked at.'),
+      x('Kun käännös puuttuu, peli näyttää suomenkielisen tekstin. Virhe näkyy pelaajalle vieraana sanana eikä tyhjänä nappina.', 'When a translation is missing, the game shows the Finnish text. The player sees a foreign word instead of an empty button.'),
+      x('Tallennuksessa on aina suomi, ja muut kielet tulevat vasta näytölle. Siksi kielen voi vaihtaa kesken pelin.', 'The saved game is always in Finnish, and other languages appear only on screen. That is why you can change the language mid-game.'),
+      x('Taksin reitin laskee reitinhaku, mutta rattia kääntää pelaaja. Laskenta ja ohjaus on pidetty erillään, joten kumpaakin voi korjata rikkomatta toista.', 'A route search works out the taxi’s way, but the player turns the wheel. Calculation and steering are kept apart, so either can be fixed without breaking the other.') ],
+    kirkkaus: [
+      x('Keskustelun jälkeen voi hypätä toisen päähän ja kuulla saman hetken sieltä. Harvoin saa tietää niin tarkasti, mitä jätti huomaamatta.', 'After a conversation you can jump into the other head and hear the same moment from there. One rarely learns so exactly what one missed.'),
+      x('Toimitusjohtaja allekirjoittaa listan, ja joku muu saa kirjeen. Peli antaa käydä kummankin nahoissa saman päivän aikana.', 'The CEO signs a list, and someone else gets a letter. The game lets you be in both skins on the same day.'),
+      x('Kukaan kaupungissa ei tiedä koko tarinaa, koska jokainen askel kuuluu eri ihmiselle. Niin on kaikissa kaupungeissa.', 'Nobody in the town knows the whole story, because each step belongs to a different person. It is so in every town.'),
+      x('Edellinen ihminen jatkaa päiväänsä, kun lähdet hänestä. Se on pelin hiljaisin ajatus ja ehkä tärkein.', 'The previous person goes on with their day when you leave them. It is the quietest idea in the game and perhaps the most important.'),
+      x('Asema vaihtuu, ja samalla vaihtuu se, mitä muut sinussa näkevät. Kuinka monta ihmistä olet itse nähnyt vain aseman läpi?', 'Your position changes, and so does what others see in you. How many people have you seen only through their position?') ] },
+  venho: {
+    loiste: [
+      x('Kääntymishetki lasketaan soutunopeudella 3,5 kilometriä tunnissa. Minulla se on myös juoksunopeus.', 'The turning point is calculated at a rowing speed of 3.5 kilometres an hour. For me that is also running speed.'),
+      x('Veneen lukko avataan pitämällä sitä painettuna. Sama ote kuin kaupan viimeisestä suklaapatukasta.', 'The boat lock opens when you press and hold. The same grip as on the last chocolate bar in the shop.'),
+      x('Veneet ovat keksittyjä, joten yksikään niistä ei vuoda. Parempaa venekauppaa ei ole tehty.', 'The boats are made up, so not one of them leaks. There has never been a better boat deal.'),
+      x('Kun omistajalla ei ole murheita, sivulla lukee ”Kaikki on kunnossa”. Haluan saman tekstin kotioveen.', 'When the owner has no worries, the page says “Everything is fine”. I want the same sign on my front door.'),
+      x('Jos tuulesta ei ole tietoa, sovellus ei sano siitä mitään. Sukujuhlissa olen nähnyt, mitä muuten tapahtuu.', 'If nothing is known about the wind, the app says nothing about it. At family parties I have seen what happens otherwise.') ],
+    hionta: [
+      x('Toiveen voi kirjoittaa omin sanoin, ja säännöt tulkitsevat sen laitteessa. Aika, henkilömäärä ja hinta ovat niin rajattu sanasto, ettei kielimallia tarvita.', 'You can write a wish in your own words, and rules interpret it on the device. Time, headcount and price are such a narrow vocabulary that no language model is needed.'),
+      x('Vene tulee kartalle vasta, kun siinä on lukko. Liiketoimintamalli ja tietomalli ovat tässä sama sääntö.', 'A boat appears on the map only once it has a lock. Here the business model and the data model are the same rule.'),
+      x('Testit käyttävät oikeaa PostgreSQL-tietokantaa eivätkä jäljitelmää. Päällekkäinen varaus on juuri se kohta, jossa jäljitelmä valehtelisi.', 'The tests use a real PostgreSQL database, not an imitation. A double booking is exactly where an imitation would lie.'),
+      x('Vuokralla olevan veneen sijainnin näkee kaksi ihmistä, ja reitti poistetaan 30 päivän jälkeen. Yksityisyys on kirjattu sääntöihin eikä lupauksiin.', 'Two people can see where a rented boat is, and the route is deleted after 30 days. Privacy is written into the rules, not into promises.'),
+      x('Repossa asuu käyttötestaaja, joka ei saa lukea koodia eikä README:tä. Se kertoo vain, mitä näki, ja kahden kierroksen löydöt on jo korjattu.', 'A usability tester lives in the repo and may not read the code or the README. It tells only what it saw, and the findings of two rounds are already fixed.') ],
+    kirkkaus: [
+      x('Vesillä näytöllä on yksi asia kerrallaan, tavallisesti hetki, jolloin pitää kääntyä. Järvelle mennään, jotta kaikki muu unohtuisi.', 'On the water the screen shows one thing at a time, usually the moment to turn back. People go out on a lake to forget everything else.'),
+      x('Rannalla makaa vene, jota kukaan ei souda, ja vähän kauempana asuu ihminen, joka haluaisi soutaa. Välistä puuttui vain lukko.', 'A boat nobody rows lies on the shore, and a little further away lives someone who would like to row. Only a lock was missing between them.'),
+      x('Kokeellinen rajapinta antaa tekoälyn täyttää ehdotuksen, mutta varauksen vahvistaa ihminen. Raja on vedetty oikeaan kohtaan.', 'An experimental interface lets an AI fill in the suggestion, but a person confirms the booking. The line is drawn in the right place.'),
+      x('Omistaja päättää hinnan ja saa vuokran itselleen. Alusta myy lukon eikä asetu väliin.', 'The owner sets the price and keeps the rent. The platform sells a lock and does not step in between.'),
+      x('Palvelu alkaa toimia, kun ensimmäinen naapuri antaa veneensä vieraalle. Sitä kohtaa ei voi ohjelmoida.', 'The service starts to work when the first neighbour lends a boat to a stranger. That part cannot be programmed.') ] },
+  ajanvaraus: {
+    loiste: [
+      x('Kirjoitin ”sauna perjantaina kuudelta”, ja botti ymmärsi heti. Taloyhtiön ilmoitustaulu ei ole vastannut minulle kertaakaan.', 'I wrote “sauna on Friday at six”, and the bot understood at once. The notice board in the hallway has never answered me.'),
+      x('Teemat ovat Timantti, Titaani ja Kulta. Pesutupa ei ole koskaan tuntunut näin kalliilta.', 'The themes are Diamond, Titanium and Gold. The laundry room has never felt this expensive.'),
+      x('Peräkärryn voi varata lauantaiksi. Niin ajattelivat kaikki muutkin, ja siksi tämä botti on olemassa.', 'You can book the trailer for Saturday. So thought everyone else, and that is why this bot exists.'),
+      x('Botti pyytää aina vahvistuksen napilla. Se ei luota minuun, ja me molemmat tiedämme syyn.', 'The bot always asks for confirmation with a button. It does not trust me, and we both know why.'),
+      x('Etusivu kysyy ”Mitä varataan?”. Varasin kerhohuoneen ja mietin vasta sitten, mitä kerho tekee.', 'The front page asks “What shall we book?”. I booked the clubroom and only then wondered what the club does.') ],
+    hionta: [
+      x('Tarkistus ja tallennus ovat yksi jakamaton toimenpide, ja tietokanta torjuu päällekkäisyyden vielä itsekin. Kaksi lukkoa samassa ovessa on tässä oikea määrä.', 'Checking and saving are one indivisible step, and the database rejects an overlap on its own as well. Two locks on the same door is the right number here.'),
+      x('Riippuvuuksia on nolla: palvelin, tietokanta ja testit tulevat Noden mukana. Päivitettävää on siis tasan yksi asia.', 'There are zero dependencies: server, database and tests come with Node. So there is exactly one thing to update.'),
+      x('Kaikki ajat ovat Suomen aikaa, ja kellojen siirto on otettu huomioon. Kaksi kertaa vuodessa se on varauksen ja riidan välinen ero.', 'All times are Finnish time, and daylight saving is taken into account. Twice a year that is the difference between a booking and an argument.'),
+      x('Kokeiluversio käyttää samaa ydintä kuin palvelin. Kun demo toimii, tiedetään samalla jotain oikeasta ohjelmasta.', 'The trial version uses the same core as the server. When the demo works, you also learn something about the real program.'),
+      x('README kertoo, miten henkilökohtaisen rajan voi kiertää toisella selaimella. Heikko kohta on helpompi korjata, kun se on kirjoitettu muistiin.', 'The README tells how a second browser gets around the personal limit. A weak spot is easier to fix once it is written down.') ],
+    kirkkaus: [
+      x('Teksti ei koskaan varaa yksin, vaan ihminen vahvistaa. Kone saa ymmärtää väärin, kun se ei saa päättää.', 'Text never books on its own; a person confirms. A machine may misunderstand as long as it may not decide.'),
+      x('Yhteinen sauna vaatii enemmän luottamusta kuin oma. Kalenteri on tapa kirjoittaa se muistiin.', 'A shared sauna takes more trust than your own. A calendar is a way to write that down.'),
+      x('Jos ylläpitäjä peruu ajan, varaaja näkee sen etusivullaan. Pieni kohteliaisuus, joka puuttuu monesta isommasta järjestelmästä.', 'If the admin cancels a time, the booker sees it on the front page. A small courtesy that many larger systems lack.'),
+      x('Lista siitä, mitä puuttuu, on yhtä selvä kuin lista siitä, mikä toimii. Keskeneräisen voi näyttää, kun sen sanoo ääneen.', 'The list of what is missing is as clear as the list of what works. You can show something unfinished when you say so aloud.'),
+      x('Mitä samassa talossa voisi vielä jakaa, jos varaaminen on näin helppoa? Porakone, tikkaat, ehkä yksi vapaailta.', 'What else could one building share if booking is this easy? A drill, a ladder, perhaps a free evening.') ] },
+  retrogames: {
+    loiste: [
+      x('Räsymattoa kudotaan polkan tahdissa, ja vihollisena ovat koit. Kukaan ei ole ennen uskaltanut kertoa mummolasta totuutta.', 'A rag rug is woven to a polka, and the enemies are moths. Nobody has dared to tell the truth about grandma’s house before.'),
+      x('Loikkarissa jänis matkustaa ilman lippua ja väistää tarkastajaa. Tunnen kolme ihmistä, joille tämä on simulaattori.', 'In Loikkari a hare travels without a ticket and dodges the inspector. I know three people for whom this is a simulator.'),
+      x('Saunatonttu vangitsee pakkasolennot höyrypilviin. Meillä sama hoituu huutamalla ”ovi kiinni”.', 'A sauna elf traps frost creatures in clouds of steam. At our place shouting “shut the door” does the job.'),
+      x('Jokkiksessa voi ostaa naapurin auton. Se tulee halvemmaksi kuin naapurin ohittaminen.', 'In Jokkis you can buy your neighbour’s car. It is cheaper than overtaking the neighbour.'),
+      x('Yökissassa matkustetaan imurin päällä ja etsitään jääkaapin koodia. Kissalla on tismalleen sama ilta kuin minulla.', 'In Yökissa you ride a vacuum cleaner and hunt for the fridge code. The cat is having exactly the same evening as I am.') ],
+    hionta: [
+      x('Jokainen peli on yksi HTML-tiedosto ilman riippuvuuksia. Sellainen avautuu kymmenen vuoden päästä samalla tavalla kuin tänään.', 'Each game is one HTML file without dependencies. Such a file opens in ten years the same way it does today.'),
+      x('Uudemmat pelit jakavat tallennuksen, äänen ja kosketusohjauksen. Runko kannattaa erottaa vasta, kun samaa on kirjoitettu pari kertaa, ja niin tässä tehtiin.', 'The newer games share saving, sound and touch controls. A frame is worth extracting only after writing the same thing a few times, and that is how it was done here.'),
+      x('Äänet lasketaan selaimessa WebAudiolla, joten äänitiedostoja ei ladata. Koko kokoelman koodi mahtuu alle puoleen megatavuun.', 'Sounds are computed in the browser with WebAudio, so no sound files are downloaded. The code of the whole collection fits in under half a megabyte.'),
+      x('Jokaisella pelillä on oma manifesti, joten sen saa kotinäytölle omana sovelluksenaan. Katalogi on vain ovi.', 'Every game has its own manifest, so it can go on the home screen as an app of its own. The catalogue is only a door.'),
+      x('Ennätykset jäävät pelaajan selaimeen. Ensimmäisen testin kirjoittaisin juuri tallennukseen, koska kadonnut ennätys on virheistä ikävin.', 'High scores stay in the player’s browser. I would write the first test for saving, because a lost high score is the saddest bug.') ],
+    kirkkaus: [
+      x('Osa peleistä tehtiin kerran toisella alustalla ja rakennettiin nyt uudelleen. Leikkiin palaaminen on eri asia kuin sen jatkaminen.', 'Some of the games were once made on another platform and have now been rebuilt. Returning to play is not the same as continuing it.'),
+      x('Revontulessa kettu sytyttää taivaan. Vanha tarina toimii, koska joku on aina katsonut samaa taivasta ja kysynyt, kuka sen teki.', 'In Revontuli a fox lights up the sky. The old story works because someone has always looked at the same sky and asked who did it.'),
+      x('Lumisodassa osuma tekee vastustajasta lumiukon, jonka taakse pääsee suojaan. Kauniimpaa sääntöä en ole vähään aikaan nähnyt.', 'In Lumisota a hit turns your opponent into a snowman you can shelter behind. I have not seen a more beautiful rule in a while.'),
+      x('Aiheiksi riittivät sauna, räsymatto, romuauto ja kaamos. Kaukomaita ei tarvittu.', 'A sauna, a rag rug, an old banger and the polar night were enough for themes. No distant lands were needed.'),
+      x('Kaksi ihmistä voi ajaa samalla puhelimella. Olkapäät koskettavat, ja se on moninpelin vanhin muoto.', 'Two people can race on the same phone. Shoulders touch, and that is the oldest form of multiplayer.') ] },
+  ragplayground: {
+    loiste: [
+      x('Kysyin, missä talvirenkaat ovat. Se vastasi: kellarin häkissä numero 12. Vuosien etsintä ja yksi lause.', 'I asked where the winter tyres are. It answered: in cellar cage number 12. Years of searching and one sentence.'),
+      x('Malli painaa 397 megatavua ja mahtuu selaimeen. Minun koulumuistoni mahtuisivat samaan kuin pasianssi.', 'The model weighs 397 megabytes and fits in a browser. My school memories would fit in the space of a solitaire game.'),
+      x('Esimerkissä Musti syö aamulla seitsemältä ja illalla kuudelta. Koiralla on parempi rytmi kuin kenelläkään tässä talossa.', 'In the example Musti the dog eats at seven in the morning and six in the evening. The dog keeps better hours than anyone in this house.'),
+      x('Pikkumalli yritti jutella suomeksi, ja tulokseen kirjattiin ”ei kelpaa”. Minulle ei ole koskaan annettu yhtä selvää palautetta.', 'The little model tried to chat in Finnish, and the result was recorded as “not good enough”. Nobody has ever given me such clear feedback.'),
+      x('Opetusohjelman nimi on Oma tekoäly. Kasvatusvastuu tulee samassa paketissa.', 'The tutorial is called Your Own AI. Parental responsibility comes in the same package.') ],
+    hionta: [
+      x('Opetus nosti oikeat vastaukset tutuissa aiheissa 11:stä 19:ään ja uusissa 9:stä 15:een, kun kysymyksiä oli 20. Jälkimmäinen luku on se, johon kannattaa katsoa.', 'Training raised correct answers from 11 to 19 on familiar topics and from 9 to 15 on new ones, out of 20 questions. The latter is the number to look at.'),
+      x('Lauseet muuttuvat merkitysvektoreiksi ja jäävät selaimen omaan tietokantaan. Vain muuttuneet lauseet lasketaan uudelleen, joten toinen kerta on nopea.', 'Sentences turn into vectors of meaning and stay in the browser’s own database. Only changed sentences are computed again, so the second time is fast.'),
+      x('Malli puhuu, mutta peli päättää: vastaus ei koskaan muuta kultaa, esineitä tai sääntöjä. Sama raja sopisi moneen muuhunkin ohjelmaan.', 'The model talks but the game decides: an answer never changes gold, items or rules. The same line would suit many other programs.'),
+      x('Yksi lataus riittää kaikille saman osoitteen peleille. Lähes 400 megatavua kannattaa hakea vain kerran, ja lupa siihen kysytään ensin.', 'One download is enough for every game at the same address. Almost 400 megabytes are worth fetching only once, and permission is asked first.'),
+      x('Kahden ja kolmen opetuskierroksen eroa ohje ei ylistä, vaan sanoo sen voivan olla sattumaa. Neljälläkymmenellä kysymyksellä se on oikea johtopäätös.', 'The guide does not praise the difference between two and three rounds of training but says it may be chance. With forty questions that is the right conclusion.') ],
+    kirkkaus: [
+      x('Kaikki tapahtuu omassa laitteessa, eikä yksikään lause lähde mihinkään. Pienelle mallille voi kertoa sen, mitä isolle ei kertoisi.', 'Everything happens on your own device, and not one sentence leaves it. You can tell a small model what you would not tell a big one.'),
+      x('Malli opetetaan myöntämään, ettei tietoa ole. Se on taidoista vaikein, eikä vain koneelle.', 'The model is taught to admit when it does not know. That is the hardest of skills, and not only for a machine.'),
+      x('Portfolion karkkikauppa selitti vuonna 2025, miten tekoäly hakee tietoa. Nyt saman saa rakentaa itse, ja se on eri tapa ymmärtää.', 'In 2025 the candy store in this portfolio explained how an AI looks things up. Now you can build it yourself, and that is another way to understand.'),
+      x('Kun koneen sisään näkee, se ei enää tunnu taikuudelta. Menetys on pieni ja hyöty suuri.', 'Once you can see inside the machine, it no longer feels like magic. The loss is small and the gain is great.'),
+      x('Kourallinen lauseita riittää, että kone alkaa näyttää siltä kuin tuntisi sinut. Hyvä syy miettiä, mitä muut ovat jo kirjoittaneet meistä.', 'A handful of sentences is enough for a machine to seem to know you. A good reason to think about what others have already written about us.') ] },
 };
 
 // Osioiden omat repliikit klikkauksille. Osion esittely tulee POINTS-listasta (content.ts).
@@ -751,14 +846,14 @@ export const SECTION_COMMENTS: Record<string, Comments> = {
       x('Kaava ja tekijä ovat eri mieltä järjestyksestä. Kumpaa uskot, on kysymys sinusta eikä projekteista.', 'The formula and the maker disagree on the order. Which one you believe says something about you, not the projects.'),
       x('Suosikin valitseminen on pieni tunnustus: tämän haluan, että minusta muistetaan.', 'Choosing a favourite is a small confession: this is what I want to be remembered for.'),
       x('Listalta puuttuu projekti, joka tehtiin tunnissa lapsen kanssa. Kaavalla se on lopussa, minun listallani kärjessä.', 'The list lacks the project made in an hour with a child. By the formula it is near the bottom; on my list it is at the top.'),
-      x('Listalla on nyt projekti, joka kerran poistettiin, ja toinen, joka jäi kesken. Toinen mahdollisuus kertoo valitsijasta enemmän kuin ensimmäinen.', 'The list now has a project that was once removed and another that was left unfinished. A second chance says more about the chooser than the first one.'),
+      x('Listalla on projekti, joka kerran poistettiin, ja toinen, joka makasi puoli vuotta. Molemmat palasivat jouluna parempina. Moni meistäkin yrittää samaa.', 'The list has a project that was once removed and another that lay still for half a year. Both came back better at Christmas. Many of us try the same.'),
       x('Kymmenen projektia, eikä yhtäkään yhteistä käyttäjää. Yhteistä on se, että joku halusi nähdä, onnistuuko tämä.', 'Ten projects and not one user in common. What they share is that someone wanted to see whether it could be done.') ] },
   projektit: {
     loiste: [
-      x('Kolmekymmentäseitsemän projektia. Toiset keräävät postimerkkejä, mutta niitä ei tarvitse päivittää.', 'Thirty-seven projects. Some people collect stamps, but stamps never need updating.'),
+      x('Neljäkymmentäkaksi projektia. Toiset keräävät postimerkkejä, mutta niitä ei tarvitse päivittää.', 'Forty-two projects. Some people collect stamps, but stamps never need updating.'),
       x('Joukossa on peli, terapeutti, pankkiiri ja planeetta. Kuin huono vitsi, joka alkaa baarissa.', 'There is a game, a therapist, a bookmaker and a planet. Like a bad joke that starts in a bar.'),
-      x('Uusimmat tulokkaat ovat Käli 2030, Ihanus ja Nekapool. Olkaa kilttejä, ne jännittävät.', 'The newest arrivals are Käli 2030, Ihanus and Nekapool. Be kind, they are nervous.'),
-      x('Kuusi lukua ja monta sivujuonta. Murhaajaa ei paljasteta, mutta epäilen kovasti CSS:ää.', 'Six chapters and many subplots. The murderer is not revealed, but I strongly suspect CSS.'),
+      x('Uusimmat tulokkaat löytyivät joulupaketeista: soutuvene, saunavuoro ja pelihalli. Kuitteja ei ollut mukana.', 'The newest arrivals were found in the Christmas presents: a rowing boat, a sauna turn and an arcade. No receipts were included.'),
+      x('Seitsemän lukua ja monta sivujuonta. Murhaajaa ei paljasteta, mutta epäilen kovasti CSS:ää.', 'Seven chapters and many subplots. The murderer is not revealed, but I strongly suspect CSS.'),
       x('Aikajanalla on nyt lippuja. Klikkaa sellaista, niin projekti juoksee luoksesi.', 'There are flags on the timeline now. Click one and the project comes running.') ],
     hionta: [
       x('Painikkeen luku kertoo valmiiksi, montako osumaa jää. Nollaan ei voi klikata, joten umpikujaa ei tule.', 'The number on a button tells how many matches remain. You cannot click a zero, so there are no dead ends.'),
@@ -771,7 +866,7 @@ export const SECTION_COMMENTS: Record<string, Comments> = {
       x('Keskeneräinen projekti ei ole epäonnistuminen, jos siitä jäi kysymys, johon seuraava vastasi.', 'An unfinished project is not a failure if it left a question the next one answered.'),
       x('Etsi kaksi projektia, joilla ei näytä olevan mitään yhteistä. Tekijä löytyy siitä, mikä niissä on samaa.', 'Find two projects that seem to have nothing in common. You will find the maker in what they share.'),
       x('Lue tarina kerran lopusta alkuun. Silloin näkee, mitkä ideat olivat mukana jo ennen kuin niille oli nimeä.', 'Read the story once from the end to the beginning. Then you see which ideas were there before they had a name.'),
-      x('Kolmekymmentäseitsemän alkua. Lopettaminen on oma taitonsa, eikä sitä näy yhdessäkään kortissa.', 'Thirty-seven beginnings. Finishing is a skill of its own, and no card shows it.') ] },
+      x('Neljäkymmentäkaksi alkua. Lopettaminen on oma taitonsa, eikä sitä näy yhdessäkään kortissa.', 'Forty-two beginnings. Finishing is a skill of its own, and no card shows it.') ] },
   artefaktipankki: {
     loiste: [
       x('Pankki, jossa ei jonoteta eikä kysytä henkilötunnusta. Tallelokerossa on yksi logo, ja se sykkii.', 'A bank with no queue and no questions about your ID. There is one logo in the vault, and it pulses.'),
@@ -824,7 +919,7 @@ export const SECTION_COMMENTS: Record<string, Comments> = {
       x('Bugista kannattaa kertoa selain, laite ja mitä teit juuri ennen. Kuvakaappaus korvaa kolme kysymystä.', 'When reporting a bug, tell the browser, the device and what you did just before. A screenshot replaces three questions.'),
       x('Koodia koskevan asian voi kirjata suoraan GitHubiin projektin kohdalle. Siellä vastauksesta hyötyy seuraavakin kysyjä.', 'Anything about the code can go straight to the project on GitHub. There the answer also helps whoever asks next.') ],
     kirkkaus: [
-      x('Kolmekymmentäseitsemän projektia on pitkä monologi. Tästä alkaa se osa, jossa joku vastaa.', 'Thirty-seven projects make a long monologue. This is where someone answers.'),
+      x('Neljäkymmentäkaksi projektia on pitkä monologi. Tästä alkaa se osa, jossa joku vastaa.', 'Forty-two projects make a long monologue. This is where someone answers.'),
       x('Paras yhteydenotto on usein eri mieltä. Siitä oppii enemmän kuin kiitoksesta.', 'The best message often disagrees. You learn more from it than from praise.'),
       x('Mikä sinulta jäi puuttumaan tältä sivulta? Se olisi arvokkain viesti.', 'What did you miss on this page? That would be the most valuable message of all.'),
       x('Tuntemattomalle kirjoittaminen vaatii hetken rohkeutta. Vastaanottaja harvoin tietää, kuinka pitkään viesti odotti.', 'Writing to a stranger takes a moment of courage. The recipient seldom knows how long the message waited.'),
