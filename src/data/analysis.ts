@@ -66,9 +66,9 @@ export const ANALYSIS: Record<string, Analysis> = {
     philo: x('Jokainen sarja alkaa versiosta, joka ei tiedä olevansa ensimmäinen.', 'Every series begins with a version that does not know it is the first.'),
     fun: x('Löysin mantereen, perustin kaupungin ja unohdin ruokkia sen. Historia toistaa itseään, nyt myös 3D:nä.', 'I found a continent, founded a city and forgot to feed it. History repeats itself, now also in 3D.') },
   glow: {
-    tech: x('27 committia kahdessa päivässä, ja silti mukana on Playwright-savutesti. AI-avustajana oli Sol (DeepSeek V4 Pro).', '27 commits in two days, and still with a Playwright smoke test. The AI assistant was Sol (DeepSeek V4 Pro).'),
-    philo: x('Rytmipeli opettaa, että oikea hetki on taito. Liian aikaisin ja liian myöhään ovat yhtä väärin.', 'A rhythm game teaches that the right moment is a skill. Too early and too late are equally wrong.'),
-    fun: x('Testit rytmipelille. Ainakin koodi pysyy tahdissa.', 'Tests for a rhythm game. At least the code keeps time.') },
+    tech: x('TypeScript ja Web Audio ilman pelikirjastoa. Säännöt ovat erillään piirrosta, joten 18 testiä ajetaan ilman selainta. Selaintesti pelaa ensimmäisen ikkunan läpi oikealla kellolla.', 'TypeScript and Web Audio with no game library. The rules are separate from the drawing, so 18 tests run without a browser. A browser test plays the first window through on the real clock.'),
+    philo: x('Rytmipeli opettaa, että oikea hetki on taito. Ikkuna lisää siihen, että oikeat hetket jäävät näkyviin.', 'A rhythm game teaches that the right moment is a skill. The window adds that the right moments stay in sight.'),
+    fun: x('Lasimaalaus, jota saa näpäyttää. Vartija katsoi pois päin.', 'A stained-glass window you are allowed to tap. The guard looked the other way.') },
   'nlp-ai': {
     tech: x('Paikallinen keskustelumoottori ilman riippuvuuksia, ja halutessa OpenRouter tai oma palvelin. Kriisintunnistus mitataan 288 esimerkkilauseella, ja testi kaatuu, jos tulos heikkenee.', 'A local conversation engine without dependencies, with OpenRouter or your own server as an option. Crisis detection is measured with 288 example sentences, and a test fails if the result gets worse.'),
     philo: x('Yhdeksän korttia ja yksi puhuja. Ehkä keskustelun ydin ei ole vastaus vaan se, että joku kuuntelee.', 'Nine cards and one speaker. Perhaps the heart of a conversation is not the answer but that someone listens.'),
@@ -94,9 +94,9 @@ export const ANALYSIS: Record<string, Analysis> = {
     philo: x('Autonominen sivilisaatio ei tarvitse pelaajaa. Se kysyy, mitä varten pelaaja sitten on.', 'An autonomous civilisation does not need a player. It asks what the player is for, then.'),
     fun: x('Kansalaiset hoitavat kaiken itse. Pelaajan tehtävä on nyökytellä ja näyttää viisaalta.', 'The citizens handle everything themselves. The player’s job is to nod and look wise.') },
   resonance: {
-    tech: x('Ääni syntyy Web Audiolla, ja kuva on geometrista. AI-avustajana oli Aavistus (DeepSeek V4 Pro).', 'The sound is made with Web Audio, and the visuals are geometric. The AI assistant was Aavistus (DeepSeek V4 Pro).'),
-    philo: x('Taajuus on vain luku, kunnes joku kuuntelee sitä. Meditaatio tekee luvusta kokemuksen.', 'A frequency is just a number until someone listens to it. Meditation turns the number into an experience.'),
-    fun: x('963 hertsiä. Naapuri ei meditoi.', '963 hertz. The neighbours are not meditating.') },
+    tech: x('Kaksi oskillaattoria soi yhtä aikaa, ja niiden huojunta on oikea. Jyvät vierivät kuvion nollaviivoille Canvasissa, eikä ulkoisia kirjastoja ole.', 'Two oscillators sound together, and the beating between them is real. The grains roll to the figure’s zero lines on a canvas, with no external libraries.'),
+    philo: x('Taajuus on vain luku, kunnes joku kuuntelee sitä. Tässä se muuttuu myös kuvaksi, mutta vasta kun kuuntelija pysähtyy.', 'A frequency is just a number until someone listens to it. Here it also becomes a picture, but only once the listener stops.'),
+    fun: x('963 hertsiä. Naapuri ei meditoi, mutta koira on kiinnostunut.', '963 hertz. The neighbours are not meditating, but the dog is interested.') },
   'j-rjestelm-nvarjot': {
     tech: x('Lähteinä ovat Finlex, Kilpailu- ja kuluttajavirasto ja FINE. Commiteja on kaksi.', 'The sources are Finlex, the Competition and Consumer Authority and FINE. There are two commits.'),
     philo: x('Varjo kertoo, mistä valo tulee. Epäkohtien kartta on myös kartta siitä, mitä yhteiskunnalta odotetaan.', 'A shadow tells you where the light comes from. A map of grievances is also a map of what we expect from society.'),

@@ -1423,60 +1423,61 @@
   "repo": "Glow",
   "name": "Glow",
   "top": 0,
-  "score": 66,
+  "score": 91,
   "parts": {
-   "R": 0.61,
-   "L": 0.8,
+   "R": 1.0,
+   "L": 0.79,
    "D": 1.0,
-   "Doc": 0.0,
+   "Doc": 0.57,
    "T": 1.0,
-   "K": 0.02
+   "K": 1.0
   },
   "review": {
-   "fi": "Nopea kokeilu (27 committia kahdessa päivässä), jossa on Playwright-savutesti. Heikkous: Vitest on asennettu mutta sen testikansio puuttuu, README:tä ei ole, eikä pisteytystä tai tasoja ole kuvattu.",
-   "en": "A quick experiment (27 commits in two days) with a Playwright smoke test. Weakness: Vitest is installed but its test folder is missing, there is no README, and scoring and levels are not described."
+   "fi": "Kirjoitettu kokonaan uudestaan tapaninpäivänä 2026. Vanhassa versiossa kuviot sykkivät omaa tahtiaan. Nyt musiikki, valonsäde ja osumat käyttävät samaa kelloa. Säännöillä on 18 testiä, ja selaintesti pelaa ensimmäisen ikkunan läpi. Heikkous: ikkunoita on vain neljä, eikä ajoitusta ole vielä kokeiltu Bluetooth-kuulokkeilla, joissa ääni tulee myöhässä.",
+   "en": "Rewritten from scratch on Boxing Day 2026. In the old version the shapes pulsed at their own pace. Now the music, the beam and the hits share one clock. The rules have 18 tests, and a browser test plays the first window through. Weakness: there are only four windows, and the timing has not yet been tried with Bluetooth headphones, where the sound arrives late."
   },
   "recs": {
    "fi": [
-    "Kirjoita README ja lisää kuvakaappaus.",
-    "Synkronoi rytmi musiikkiin Web Audiolla, kuten Resonancessa."
+    "Kokeile ajoitusta Bluetooth-kuulokkeilla ja lisää tarvittaessa viiveen säätö.",
+    "Tee viides ikkuna, jonka pelaaja saa säveltää itse."
    ],
    "en": [
-    "Write a README and add a screenshot.",
-    "Sync the rhythm to music with Web Audio, as in Resonance."
+    "Try the timing with Bluetooth headphones and add a delay setting if needed.",
+    "Make a fifth window that players can compose themselves."
    ]
   },
   "start": "2026-08-03",
-  "last": "2026-08-04",
-  "commits": 27,
+  "last": "2026-12-26",
+  "commits": 29,
   "techAt": "2026-08-03",
   "one": {
-   "fi": "Rytmipeli: napauta pulssaavia geometrisia kuvioita oikealla ajoituksella.",
-   "en": "Rhythm game: tap pulsing geometric shapes with the right timing."
+   "fi": "Rytmipeli lasimaalauksessa: napauta, kun valonsäde osuu ruutuun, ja ikkuna alkaa soida.",
+   "en": "A rhythm game in a stained-glass window: tap when the beam of light meets a pane, and the window starts to play."
   },
   "result": {
    "fi": "",
    "en": ""
   },
   "note": {
-   "fi": "",
-   "en": ""
+   "fi": "Ensimmäinen versio 3.8.2026, kirjoitettu uudelleen 26.12.2026.",
+   "en": "First version 3 Aug 2026, rewritten on 26 Dec 2026."
   },
   "tags": [
    "p-peli",
    "p-taide",
    "t-ts",
    "t-test",
-   "a-ds"
+   "a-ds",
+   "a-claude"
   ],
   "evidence": {
    "p-peli": {
-    "src": "P",
-    "q": "Sacred Geometry Rhythm Game"
+    "src": "R",
+    "q": "Rytmipeli lasimaalauksessa"
    },
    "p-taide": {
-    "src": "P",
-    "q": "napauta pulssaavia geometrisia kuvioita oikealla ajoituksella"
+    "src": "R",
+    "q": "Musiikki syntyy selaimessa Web Audiolla"
    },
    "t-ts": {
     "src": "L",
@@ -1489,9 +1490,13 @@
    "a-ds": {
     "src": "A",
     "q": "malli: DeepSeek V4 Pro"
+   },
+   "a-claude": {
+    "src": "G",
+    "q": "Co-Authored-By: Claude"
    }
   },
-  "pair": "Sol · DeepSeek V4 Pro",
+  "pair": "Sol · DeepSeek V4 Pro, Claude",
   "agent": "3.8.2026",
   "agentEdits": {
    "fi": "3",
@@ -1505,9 +1510,9 @@
    "fi": "",
    "en": ""
   },
-  "image": "",
-  "imageW": 0,
-  "imageH": 0,
+  "image": "glow.jpg",
+  "imageW": 1200,
+  "imageH": 760,
   "demoUrl": "https://samppafin.github.io/Glow/",
   "repoUrl": "https://github.com/SamppaFIN/Glow"
  },
@@ -2166,65 +2171,75 @@
   "repo": "Resonance",
   "name": "Resonance",
   "top": 0,
-  "score": 47,
+  "score": 90,
   "parts": {
-   "R": 0.45,
-   "L": 0.77,
+   "R": 1.0,
+   "L": 0.72,
    "D": 1.0,
-   "Doc": 0.0,
-   "T": 0.0,
-   "K": 0.05
+   "Doc": 0.59,
+   "T": 1.0,
+   "K": 1.0
   },
   "review": {
-   "fi": "Visuaalinen ja äänellinen kokeilu Solfeggio-taajuuksilla ja Web Audiolla. Heikkous: README puuttuu, ja commiteja on viisi.",
-   "en": "A visual and audio experiment with Solfeggio frequencies and Web Audio. Weakness: there is no README, and it has five commits."
+   "fi": "Kirjoitettu kokonaan uudestaan tapaninpäivänä 2026. Sormi etsii levyn oman sävelen (396–963 Hz, mukana Solfeggio-taajuuksia), ja kahden sävelen huojunta kuuluu oikeasti. Kuviot lasketaan levyn muodosta, ja säännöillä ja kuvioilla on 11 testiä. Sovellus sanoo itse, ettei terveysvaikutuksista ole vahvaa näyttöä. Heikkous: huojunnan kuuluvuutta ei ole vielä kokeiltu puhelimen omalla kaiuttimella.",
+   "en": "Rewritten from scratch on Boxing Day 2026. Your finger looks for the plate’s own tone (396–963 Hz, including Solfeggio frequencies), and the beating between two tones is real sound. The figures are calculated from the plate’s shape, and the rules and figures have 11 tests. The app itself says there is no strong evidence of health effects. Weakness: whether the beating can be heard from a phone’s own speaker has not been tried yet."
   },
   "recs": {
    "fi": [
-    "Lisää README ja ääniohje (kuulokkeet ja äänenvoimakkuus).",
-    "Lisää reduced motion -tila ja äänen mykistys."
+    "Kokeile, kuuluuko huojunta puhelimen omasta kaiuttimesta.",
+    "Anna soittajan tallentaa valmis levy kuvana."
    ],
    "en": [
-    "Add a README and audio guidance (headphones and volume).",
-    "Add a reduced motion mode and a mute control."
+    "Check whether the beating can be heard from a phone’s own speaker.",
+    "Let the player save a finished plate as a picture."
    ]
   },
   "start": "2026-06-05",
-  "last": "2026-06-08",
-  "commits": 5,
+  "last": "2026-12-26",
+  "commits": 7,
   "techAt": "2026-06-05",
   "one": {
-   "fi": "Geometrinen audiovisuaalinen meditaatio Solfeggio-taajuuksilla (432/528/963 Hz).",
-   "en": "Geometric audiovisual meditation with Solfeggio frequencies (432/528/963 Hz)."
+   "fi": "Soiva levy ja hiekkaa: etsi sävel, lakkaa pakottamasta sitä, ja hiekka asettuu kuvioksi.",
+   "en": "A sounding plate and sand: find the tone, stop forcing it, and the sand settles into a figure."
   },
   "result": {
    "fi": "",
    "en": ""
   },
   "note": {
-   "fi": "",
-   "en": ""
+   "fi": "Ensimmäinen versio 5.6.2026, kirjoitettu uudelleen 26.12.2026.",
+   "en": "First version 5 Jun 2026, rewritten on 26 Dec 2026."
   },
   "tags": [
    "p-hyv",
    "p-taide",
-   "a-ds"
+   "t-test",
+   "a-ds",
+   "a-claude"
   ],
   "evidence": {
    "p-hyv": {
-    "src": "V",
-    "q": "audiovisuaalinen meditaatiokokemus"
+    "src": "R",
+    "q": "viimeisessä riittää, että olet paikallasi"
    },
    "p-taide": {
-    "src": "V",
-    "q": "Solfeggio-taajuuksilla (432/528/963 Hz)"
+    "src": "R",
+    "q": "hiekka asettuu kuvioksi"
+   },
+   "t-test": {
+    "src": "R",
+    "q": "npm test    # säännöt, kuviot ja hiekka"
    },
    "a-ds": {
     "src": "A",
     "q": "malli: DeepSeek V4 Pro"
+   },
+   "a-claude": {
+    "src": "G",
+    "q": "Co-Authored-By: Claude"
    }
   },
-  "pair": "Aavistus · DeepSeek V4 Pro",
+  "pair": "Aavistus · DeepSeek V4 Pro, Claude",
   "agent": "5.6.2026",
   "agentEdits": {
    "fi": "1",
@@ -2239,8 +2254,8 @@
    "en": ""
   },
   "image": "resonance.jpg",
-  "imageW": 1280,
-  "imageH": 720,
+  "imageW": 1200,
+  "imageH": 760,
   "demoUrl": "https://samppafin.github.io/Resonance/",
   "repoUrl": "https://github.com/SamppaFIN/Resonance"
  },
@@ -3039,8 +3054,8 @@
    ]
   },
   "start": "2026-11-09",
-  "last": "2026-12-25",
-  "commits": 276,
+  "last": "2026-12-26",
+  "commits": 278,
   "techAt": "2026-11-09",
   "one": {
    "fi": "Vakio-arvomoottori: etsii veikkausrivin, jota kukaan muu ei ole pelannut, ja laskee sen odotetun voiton tarkasti.",

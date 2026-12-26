@@ -1,5 +1,5 @@
 {
- "total": 3531,
+ "total": 3540,
  "months": [
   67,
   6,
@@ -22,7 +22,7 @@
   613,
   616,
   563,
-  559
+  568
  ],
  "chapters": [
   {
@@ -196,7 +196,7 @@
   {
    "n": 7,
    "since": "2026-12-23",
-   "commits": 166,
+   "commits": 175,
    "from": 21,
    "to": 21,
    "period": "12/2026–",
@@ -208,18 +208,18 @@
    "paras": {
     "fi": [
      "Jouluviikolla alkoi kuusi uutta projektia neljässä päivässä. Käli 2030 aloitti 23.12.: ensin seitsemän 3D-konseptia, sitten niistä toimiva työtila. Aattona syntyivät Toisen nahoissa, elämäpeli, jossa samaa kaupunkia katsotaan eri ihmisten silmin, Venho, soutuveneiden vuokraus GPS-lukoilla, ja Ajanvarausbotti. Tapaninpäivänä aukesivat Retrogames, pelikokoelma puhelimelle, ja RAG-leikkikenttä, jossa kielimalli toimii selaimen sisällä.",
-     "Samalla viikolla vanhat projektit pantiin kuntoon. Angelic Waves, TerapiaAI, WebShop, Suomisimulaattori ja Hallituspäätökset rakennettiin uudelleen, ja RogueReborn sai kuvan jokaiselle hirviölle. Pohjasta tuli kauppa, simulaatiosta kolmensadan vuoden historia, ja lupauslistaan tulivat lähteet.",
+     "Samalla viikolla vanhat projektit pantiin kuntoon. Angelic Waves, TerapiaAI, WebShop, Suomisimulaattori, Hallituspäätökset, Resonance ja Glow rakennettiin uudelleen, ja RogueReborn sai kuvan jokaiselle hirviölle. Pohjasta tuli kauppa, simulaatiosta kolmensadan vuoden historia, ja lupauslistaan tulivat lähteet. Resonance on nyt soiva levy, jonka hiekka asettuu kuvioksi, ja Glow lasimaalaus, joka syttyy tahdissa.",
      "GlobeCiv3:n keksintöpuu ylsi atomiaikaan, Lihastohtori sai verisuonet ja hermot, AI-Koulu luvun tuotannon valvonnasta, ja Eldritchissä on nyt kauppa. Luku jatkuu vuoden 2027 puolelle."
     ],
     "en": [
      "Six new projects began within four days of Christmas week. Käli 2030 started on 23 December: first seven 3D concepts, then a working desktop built from them. Christmas Eve brought Toisen nahoissa (In Someone Else’s Skin), a life game that shows one town through different people’s eyes, Venho, rowing-boat rental with GPS locks, and Ajanvarausbotti, a booking bot. On Boxing Day came Retrogames, a game collection for the phone, and RAG-leikkikenttä, a playground where a language model runs inside the browser.",
-     "The same week the old projects were put in order. Angelic Waves, TerapiaAI, WebShop, Suomisimulaattori and Hallituspäätökset were rebuilt, and RogueReborn got a picture for every monster. A template became a shop, a simulation became three hundred years of history, and a list of promises got its sources.",
+     "The same week the old projects were put in order. Angelic Waves, TerapiaAI, WebShop, Suomisimulaattori, Hallituspäätökset, Resonance and Glow were rebuilt, and RogueReborn got a picture for every monster. A template became a shop, a simulation became three hundred years of history, and a list of promises got its sources. Resonance is now a sounding plate whose sand settles into figures, and Glow a stained-glass window that lights up in time.",
      "GlobeCiv3’s science tree reached the atomic age, Lihastohtori gained blood vessels and nerves, AI-Koulu a chapter on production monitoring, and Eldritch now has a shop. The chapter continues into 2027."
     ]
    },
    "ai": {
-    "fi": "Claude on merkitty tekijäksi viiden uuden projektin commiteihin ja kaikkiin kuuteen uudistettuun. Venhossa on lisäksi oma käyttötestaaja-agentti, joka ei saa lukea koodia.",
-    "en": "Claude is credited in the commits of five of the new projects and all six rebuilt ones. Venho also has a usability-tester agent of its own that may not read the code."
+    "fi": "Claude on merkitty tekijäksi viiden uuden projektin commiteihin ja kaikkiin kahdeksaan uudistettuun. Venhossa on lisäksi oma käyttötestaaja-agentti, joka ei saa lukea koodia.",
+    "en": "Claude is credited in the commits of five of the new projects and all eight rebuilt ones. Venho also has a usability-tester agent of its own that may not read the code."
    }
   }
  ],
